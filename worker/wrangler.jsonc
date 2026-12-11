@@ -6,9 +6,9 @@
     "ALLOWED_ORIGINS": "https://nicholaswilde.io,https://nicholaswilde.github.io",
     "ALLOWED_OWNER": "nicholaswilde"
   },
-  // "routes": [
-  //   { "pattern": "flash-stats.nicholaswilde.io", "custom_domain": true }
-  // ],
+  "routes": [
+    { "pattern": "flash-stats.nicholaswilde.io", "custom_domain": true }
+  ],
   "d1_databases": [
     {
       "binding": "DB",
