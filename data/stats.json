@@ -1,6 +1,6 @@
 {
   "title": "gh-stats",
-  "updated_at": "2026-12-11T04:02:53Z",
+  "updated_at": "2026-12-11T04:14:52Z",
   "repos": {
     "nicholaswilde/adguardhome-mcp-rs": {
       "full_name": "nicholaswilde/adguardhome-mcp-rs",
@@ -1325,6 +1325,15 @@
       "open_issues": 1,
       "total_downloads": 0,
       "history": {
+        "2021-05-25": {
+          "stars": 1
+        },
+        "2023-05-02": {
+          "stars": 2
+        },
+        "2023-10-13": {
+          "stars": 3
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -1896,6 +1905,9 @@
       "open_issues": 13,
       "total_downloads": 440,
       "history": {
+        "2026-03-02": {
+          "stars": 1
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -3128,6 +3140,9 @@
       "open_issues": 0,
       "total_downloads": 1,
       "history": {
+        "2026-11-15": {
+          "stars": 1
+        },
         "2026-11-25": {
           "views": 2,
           "unique_views": 1,
@@ -3389,6 +3404,60 @@
       "open_issues": 9,
       "total_downloads": 2507,
       "history": {
+        "2022-04-20": {
+          "stars": 1
+        },
+        "2022-04-21": {
+          "stars": 4
+        },
+        "2022-04-22": {
+          "stars": 5
+        },
+        "2022-05-23": {
+          "stars": 6
+        },
+        "2022-05-31": {
+          "stars": 7
+        },
+        "2022-06-24": {
+          "stars": 8
+        },
+        "2022-08-06": {
+          "stars": 9
+        },
+        "2022-08-09": {
+          "stars": 10
+        },
+        "2023-01-23": {
+          "stars": 11
+        },
+        "2023-02-14": {
+          "stars": 12
+        },
+        "2023-02-19": {
+          "stars": 13
+        },
+        "2023-07-05": {
+          "stars": 14
+        },
+        "2024-04-23": {
+          "stars": 15
+        },
+        "2024-10-23": {
+          "stars": 16
+        },
+        "2026-02-01": {
+          "stars": 17
+        },
+        "2026-09-03": {
+          "stars": 18
+        },
+        "2026-10-09": {
+          "stars": 19
+        },
+        "2026-11-16": {
+          "stars": 20
+        },
         "2026-11-25": {
           "views": 2,
           "unique_views": 1,
@@ -3441,7 +3510,8 @@
           "views": 1,
           "unique_views": 1,
           "clones": 4,
-          "unique_clones": 3
+          "unique_clones": 3,
+          "stars": 21
         },
         "2026-12-04": {
           "views": 0,
@@ -4879,6 +4949,9 @@
       "open_issues": 1,
       "total_downloads": 0,
       "history": {
+        "2023-04-27": {
+          "stars": 1
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -4984,6 +5057,12 @@
       "open_issues": 2,
       "total_downloads": 12,
       "history": {
+        "2022-05-03": {
+          "stars": 1
+        },
+        "2026-02-01": {
+          "stars": 2
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -5134,6 +5213,15 @@
       "open_issues": 2,
       "total_downloads": 201,
       "history": {
+        "2026-10-23": {
+          "stars": 1
+        },
+        "2026-11-03": {
+          "stars": 2
+        },
+        "2026-11-14": {
+          "stars": 3
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -5198,7 +5286,8 @@
           "views": 1,
           "unique_views": 1,
           "clones": 8,
-          "unique_clones": 6
+          "unique_clones": 6,
+          "stars": 4
         },
         "2026-12-06": {
           "views": 1,
@@ -5720,11 +5809,30 @@
       "open_issues": 12,
       "total_downloads": 0,
       "history": {
+        "2026-08-10": {
+          "stars": 1
+        },
+        "2026-09-15": {
+          "stars": 2
+        },
+        "2026-10-06": {
+          "stars": 3
+        },
+        "2026-10-18": {
+          "stars": 4
+        },
+        "2026-11-14": {
+          "stars": 5
+        },
+        "2026-11-22": {
+          "stars": 6
+        },
         "2026-11-25": {
           "views": 21,
           "unique_views": 6,
           "clones": 2,
-          "unique_clones": 2
+          "unique_clones": 2,
+          "stars": 7
         },
         "2026-11-26": {
           "views": 3,
@@ -5915,8 +6023,26 @@
       "stars": 7,
       "forks": 0,
       "open_issues": 15,
-      "total_downloads": 244,
+      "total_downloads": 260,
       "history": {
+        "2026-07-19": {
+          "stars": 2
+        },
+        "2026-07-24": {
+          "stars": 3
+        },
+        "2026-10-14": {
+          "stars": 4
+        },
+        "2026-10-29": {
+          "stars": 5
+        },
+        "2026-11-07": {
+          "stars": 6
+        },
+        "2026-11-14": {
+          "stars": 7
+        },
         "2026-11-25": {
           "views": 2,
           "unique_views": 1,
@@ -6005,7 +6131,7 @@
           "stars": 7,
           "forks": 0,
           "open_issues": 15,
-          "downloads": 244
+          "downloads": 260
         }
       },
       "referrers": [
@@ -6083,6 +6209,30 @@
         }
       ],
       "releases": [
+        {
+          "tag": "v0.1.14",
+          "name": "v0.1.14",
+          "published_at": "2026-08-17",
+          "downloads": 16,
+          "assets": [
+            {
+              "name": "cyd-photo-frame-v0.1.14-cyd_28r.zip",
+              "downloads": 4
+            },
+            {
+              "name": "cyd-photo-frame-v0.1.14-cyd_28r_inv.zip",
+              "downloads": 4
+            },
+            {
+              "name": "cyd-photo-frame-v0.1.14-cyd_35c.zip",
+              "downloads": 4
+            },
+            {
+              "name": "cyd-photo-frame-v0.1.14-cyd_35c_inv.zip",
+              "downloads": 4
+            }
+          ]
+        },
         {
           "tag": "v0.1.13",
           "name": "v0.1.13",
@@ -6351,6 +6501,78 @@
       "open_issues": 10,
       "total_downloads": 1407,
       "history": {
+        "2026-07-19": {
+          "stars": 1
+        },
+        "2026-08-21": {
+          "stars": 2
+        },
+        "2026-08-23": {
+          "stars": 3
+        },
+        "2026-08-30": {
+          "stars": 5
+        },
+        "2026-08-31": {
+          "stars": 6
+        },
+        "2026-09-01": {
+          "stars": 7
+        },
+        "2026-09-02": {
+          "stars": 8
+        },
+        "2026-09-03": {
+          "stars": 9
+        },
+        "2026-09-29": {
+          "stars": 10
+        },
+        "2026-10-01": {
+          "stars": 11
+        },
+        "2026-10-05": {
+          "stars": 12
+        },
+        "2026-10-06": {
+          "stars": 13
+        },
+        "2026-10-09": {
+          "stars": 14
+        },
+        "2026-10-19": {
+          "stars": 15
+        },
+        "2026-10-20": {
+          "stars": 16
+        },
+        "2026-10-22": {
+          "stars": 17
+        },
+        "2026-10-25": {
+          "stars": 18
+        },
+        "2026-10-30": {
+          "stars": 19
+        },
+        "2026-11-03": {
+          "stars": 20
+        },
+        "2026-11-07": {
+          "stars": 22
+        },
+        "2026-11-09": {
+          "stars": 23
+        },
+        "2026-11-12": {
+          "stars": 24
+        },
+        "2026-11-21": {
+          "stars": 25
+        },
+        "2026-11-24": {
+          "stars": 26
+        },
         "2026-11-25": {
           "views": 36,
           "unique_views": 22,
@@ -6379,7 +6601,8 @@
           "views": 50,
           "unique_views": 36,
           "clones": 3,
-          "unique_clones": 3
+          "unique_clones": 3,
+          "stars": 27
         },
         "2026-11-30": {
           "views": 33,
@@ -7641,6 +7864,18 @@
       "open_issues": 1,
       "total_downloads": 66,
       "history": {
+        "2026-10-23": {
+          "stars": 1
+        },
+        "2026-11-08": {
+          "stars": 2
+        },
+        "2026-11-14": {
+          "stars": 3
+        },
+        "2026-11-22": {
+          "stars": 4
+        },
         "2026-11-25": {
           "views": 4,
           "unique_views": 2,
@@ -7699,7 +7934,8 @@
           "views": 5,
           "unique_views": 3,
           "clones": 3,
-          "unique_clones": 2
+          "unique_clones": 2,
+          "stars": 5
         },
         "2026-12-05": {
           "views": 5,
@@ -8157,6 +8393,12 @@
       "open_issues": 5,
       "total_downloads": 0,
       "history": {
+        "2022-01-26": {
+          "stars": 1
+        },
+        "2024-11-29": {
+          "stars": 2
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -8451,6 +8693,45 @@
       "open_issues": 7,
       "total_downloads": 0,
       "history": {
+        "2021-04-22": {
+          "stars": 1
+        },
+        "2021-09-18": {
+          "stars": 2
+        },
+        "2021-12-26": {
+          "stars": 3
+        },
+        "2022-05-13": {
+          "stars": 4
+        },
+        "2022-05-15": {
+          "stars": 5
+        },
+        "2022-05-16": {
+          "stars": 6
+        },
+        "2022-05-31": {
+          "stars": 7
+        },
+        "2022-06-30": {
+          "stars": 8
+        },
+        "2022-09-06": {
+          "stars": 9
+        },
+        "2023-01-23": {
+          "stars": 10
+        },
+        "2024-04-26": {
+          "stars": 11
+        },
+        "2024-08-07": {
+          "stars": 12
+        },
+        "2025-03-27": {
+          "stars": 13
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -8830,6 +9111,15 @@
       "open_issues": 6,
       "total_downloads": 0,
       "history": {
+        "2021-02-27": {
+          "stars": 1
+        },
+        "2021-12-29": {
+          "stars": 2
+        },
+        "2024-03-22": {
+          "stars": 3
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -9039,6 +9329,12 @@
       "open_issues": 16,
       "total_downloads": 0,
       "history": {
+        "2022-05-31": {
+          "stars": 1
+        },
+        "2025-02-11": {
+          "stars": 2
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -9739,6 +10035,9 @@
       "open_issues": 5,
       "total_downloads": 0,
       "history": {
+        "2021-02-20": {
+          "stars": 1
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -10113,6 +10412,9 @@
       "open_issues": 6,
       "total_downloads": 0,
       "history": {
+        "2022-06-06": {
+          "stars": 1
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -10247,6 +10549,15 @@
       "open_issues": 6,
       "total_downloads": 0,
       "history": {
+        "2021-10-21": {
+          "stars": 1
+        },
+        "2021-12-11": {
+          "stars": 2
+        },
+        "2022-02-19": {
+          "stars": 3
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -10412,6 +10723,9 @@
       "open_issues": 6,
       "total_downloads": 0,
       "history": {
+        "2022-05-03": {
+          "stars": 1
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -10539,6 +10853,9 @@
       "open_issues": 5,
       "total_downloads": 0,
       "history": {
+        "2023-08-01": {
+          "stars": 1
+        },
         "2026-11-25": {
           "views": 1,
           "unique_views": 1,
@@ -10784,6 +11101,45 @@
       "open_issues": 6,
       "total_downloads": 0,
       "history": {
+        "2021-09-27": {
+          "stars": 1
+        },
+        "2021-10-12": {
+          "stars": 2
+        },
+        "2022-01-04": {
+          "stars": 3
+        },
+        "2022-04-26": {
+          "stars": 4
+        },
+        "2022-05-14": {
+          "stars": 5
+        },
+        "2022-06-25": {
+          "stars": 6
+        },
+        "2022-09-18": {
+          "stars": 7
+        },
+        "2022-12-09": {
+          "stars": 8
+        },
+        "2023-09-14": {
+          "stars": 9
+        },
+        "2023-10-18": {
+          "stars": 10
+        },
+        "2025-10-30": {
+          "stars": 11
+        },
+        "2025-11-13": {
+          "stars": 12
+        },
+        "2025-12-14": {
+          "stars": 13
+        },
         "2026-11-25": {
           "views": 1,
           "unique_views": 1,
@@ -11222,6 +11578,9 @@
       "open_issues": 20,
       "total_downloads": 0,
       "history": {
+        "2024-04-25": {
+          "stars": 1
+        },
         "2026-11-25": {
           "views": 1,
           "unique_views": 1,
@@ -11821,6 +12180,9 @@
       "open_issues": 5,
       "total_downloads": 0,
       "history": {
+        "2021-12-27": {
+          "stars": 1
+        },
         "2026-11-25": {
           "views": 1,
           "unique_views": 1,
@@ -12003,6 +12365,9 @@
       "open_issues": 7,
       "total_downloads": 0,
       "history": {
+        "2022-02-10": {
+          "stars": 1
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -13792,6 +14157,9 @@
       "open_issues": 2,
       "total_downloads": 0,
       "history": {
+        "2026-11-14": {
+          "stars": 1
+        },
         "2026-11-25": {
           "views": 3,
           "unique_views": 2,
@@ -13814,7 +14182,8 @@
           "views": 5,
           "unique_views": 3,
           "clones": 2,
-          "unique_clones": 2
+          "unique_clones": 2,
+          "stars": 2
         },
         "2026-11-29": {
           "views": 7,
@@ -14023,6 +14392,9 @@
       "open_issues": 6,
       "total_downloads": 2,
       "history": {
+        "2025-09-19": {
+          "stars": 1
+        },
         "2026-11-25": {
           "views": 2,
           "unique_views": 1,
@@ -14271,6 +14643,9 @@
       "open_issues": 22,
       "total_downloads": 231,
       "history": {
+        "2026-10-19": {
+          "stars": 1
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -15271,7 +15646,7 @@
     },
     "nicholaswilde/gh-stats": {
       "full_name": "nicholaswilde/gh-stats",
-      "description": "Zero-build static GitHub Pages analytics dashboard with Catppuccin theme and ESP32 Web Flasher tracking",
+      "description": "\ud83d\udcca Zero-build static GitHub Pages analytics dashboard with Catppuccin theme and ESP32 Web Flasher tracking",
       "language": "JavaScript",
       "html_url": "https://github.com/nicholaswilde/gh-stats",
       "stars": 0,
@@ -16104,6 +16479,234 @@
       "open_issues": 32,
       "total_downloads": 3425206,
       "history": {
+        "2020-12-18": {
+          "stars": 1
+        },
+        "2020-12-23": {
+          "stars": 2
+        },
+        "2020-12-26": {
+          "stars": 3
+        },
+        "2020-12-29": {
+          "stars": 4
+        },
+        "2021-01-10": {
+          "stars": 5
+        },
+        "2021-01-27": {
+          "stars": 6
+        },
+        "2021-01-28": {
+          "stars": 7
+        },
+        "2021-02-01": {
+          "stars": 9
+        },
+        "2021-02-02": {
+          "stars": 10
+        },
+        "2021-02-03": {
+          "stars": 11
+        },
+        "2021-02-12": {
+          "stars": 12
+        },
+        "2021-02-17": {
+          "stars": 13
+        },
+        "2021-03-12": {
+          "stars": 14
+        },
+        "2021-03-13": {
+          "stars": 15
+        },
+        "2021-03-14": {
+          "stars": 16
+        },
+        "2021-03-16": {
+          "stars": 17
+        },
+        "2021-03-17": {
+          "stars": 18
+        },
+        "2021-03-22": {
+          "stars": 19
+        },
+        "2021-03-25": {
+          "stars": 20
+        },
+        "2021-04-02": {
+          "stars": 21
+        },
+        "2021-05-04": {
+          "stars": 22
+        },
+        "2021-05-08": {
+          "stars": 23
+        },
+        "2021-05-16": {
+          "stars": 24
+        },
+        "2021-06-13": {
+          "stars": 25
+        },
+        "2021-06-14": {
+          "stars": 26
+        },
+        "2021-07-17": {
+          "stars": 27
+        },
+        "2021-07-21": {
+          "stars": 28
+        },
+        "2021-08-18": {
+          "stars": 29
+        },
+        "2021-09-10": {
+          "stars": 30
+        },
+        "2021-09-11": {
+          "stars": 31
+        },
+        "2021-10-01": {
+          "stars": 32
+        },
+        "2021-10-02": {
+          "stars": 33
+        },
+        "2021-10-11": {
+          "stars": 34
+        },
+        "2021-10-13": {
+          "stars": 35
+        },
+        "2021-11-04": {
+          "stars": 36
+        },
+        "2021-12-10": {
+          "stars": 37
+        },
+        "2021-12-20": {
+          "stars": 38
+        },
+        "2022-01-05": {
+          "stars": 39
+        },
+        "2022-01-07": {
+          "stars": 40
+        },
+        "2022-01-20": {
+          "stars": 41
+        },
+        "2022-01-25": {
+          "stars": 42
+        },
+        "2022-02-04": {
+          "stars": 43
+        },
+        "2022-02-05": {
+          "stars": 44
+        },
+        "2022-02-09": {
+          "stars": 45
+        },
+        "2022-02-26": {
+          "stars": 46
+        },
+        "2022-03-02": {
+          "stars": 47
+        },
+        "2022-04-13": {
+          "stars": 48
+        },
+        "2022-04-26": {
+          "stars": 49
+        },
+        "2022-05-11": {
+          "stars": 50
+        },
+        "2022-05-30": {
+          "stars": 51
+        },
+        "2022-06-06": {
+          "stars": 52
+        },
+        "2022-06-07": {
+          "stars": 53
+        },
+        "2022-06-25": {
+          "stars": 54
+        },
+        "2022-08-01": {
+          "stars": 55
+        },
+        "2022-08-16": {
+          "stars": 56
+        },
+        "2022-09-16": {
+          "stars": 57
+        },
+        "2022-09-30": {
+          "stars": 58
+        },
+        "2022-10-14": {
+          "stars": 59
+        },
+        "2022-11-13": {
+          "stars": 60
+        },
+        "2023-01-16": {
+          "stars": 61
+        },
+        "2023-05-08": {
+          "stars": 62
+        },
+        "2023-05-09": {
+          "stars": 63
+        },
+        "2023-06-01": {
+          "stars": 64
+        },
+        "2023-07-21": {
+          "stars": 65
+        },
+        "2023-10-02": {
+          "stars": 66
+        },
+        "2023-12-26": {
+          "stars": 67
+        },
+        "2024-04-14": {
+          "stars": 68
+        },
+        "2024-04-30": {
+          "stars": 69
+        },
+        "2024-09-28": {
+          "stars": 70
+        },
+        "2024-10-26": {
+          "stars": 71
+        },
+        "2024-11-05": {
+          "stars": 72
+        },
+        "2024-11-30": {
+          "stars": 73
+        },
+        "2025-07-16": {
+          "stars": 74
+        },
+        "2025-08-08": {
+          "stars": 75
+        },
+        "2026-05-25": {
+          "stars": 76
+        },
+        "2026-08-09": {
+          "stars": 77
+        },
         "2026-11-25": {
           "views": 3,
           "unique_views": 2,
@@ -23537,6 +24140,12 @@
       "open_issues": 63,
       "total_downloads": 0,
       "history": {
+        "2023-12-27": {
+          "stars": 1
+        },
+        "2026-06-08": {
+          "stars": 2
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -23714,6 +24323,84 @@
       "open_issues": 20,
       "total_downloads": 0,
       "history": {
+        "2021-04-13": {
+          "stars": 1
+        },
+        "2021-07-09": {
+          "stars": 2
+        },
+        "2021-11-01": {
+          "stars": 3
+        },
+        "2022-04-19": {
+          "stars": 4
+        },
+        "2022-05-30": {
+          "stars": 5
+        },
+        "2022-06-22": {
+          "stars": 6
+        },
+        "2022-08-10": {
+          "stars": 7
+        },
+        "2022-08-21": {
+          "stars": 8
+        },
+        "2023-01-04": {
+          "stars": 9
+        },
+        "2023-01-17": {
+          "stars": 10
+        },
+        "2023-01-23": {
+          "stars": 11
+        },
+        "2023-04-16": {
+          "stars": 12
+        },
+        "2023-05-15": {
+          "stars": 13
+        },
+        "2023-06-02": {
+          "stars": 14
+        },
+        "2023-07-15": {
+          "stars": 15
+        },
+        "2023-07-20": {
+          "stars": 16
+        },
+        "2023-07-21": {
+          "stars": 17
+        },
+        "2024-02-10": {
+          "stars": 18
+        },
+        "2024-05-23": {
+          "stars": 19
+        },
+        "2024-08-22": {
+          "stars": 20
+        },
+        "2024-10-01": {
+          "stars": 21
+        },
+        "2024-11-17": {
+          "stars": 22
+        },
+        "2024-12-05": {
+          "stars": 23
+        },
+        "2024-12-06": {
+          "stars": 24
+        },
+        "2025-01-29": {
+          "stars": 25
+        },
+        "2025-10-11": {
+          "stars": 26
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -23949,6 +24636,24 @@
       "open_issues": 173,
       "total_downloads": 0,
       "history": {
+        "2025-04-23": {
+          "stars": 1
+        },
+        "2025-11-21": {
+          "stars": 2
+        },
+        "2026-01-25": {
+          "stars": 3
+        },
+        "2026-04-16": {
+          "stars": 4
+        },
+        "2026-08-07": {
+          "stars": 5
+        },
+        "2026-09-19": {
+          "stars": 6
+        },
         "2026-11-25": {
           "views": 2,
           "unique_views": 1,
@@ -23965,7 +24670,8 @@
           "views": 0,
           "unique_views": 0,
           "clones": 21,
-          "unique_clones": 10
+          "unique_clones": 10,
+          "stars": 7
         },
         "2026-11-28": {
           "views": 2,
@@ -24236,6 +24942,9 @@
       "open_issues": 21,
       "total_downloads": 0,
       "history": {
+        "2025-10-02": {
+          "stars": 1
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -24840,6 +25549,21 @@
       "open_issues": 3,
       "total_downloads": 78,
       "history": {
+        "2017-08-04": {
+          "stars": 1
+        },
+        "2018-08-02": {
+          "stars": 2
+        },
+        "2021-09-23": {
+          "stars": 3
+        },
+        "2024-03-12": {
+          "stars": 4
+        },
+        "2025-01-28": {
+          "stars": 5
+        },
         "2026-11-25": {
           "views": 1,
           "unique_views": 1,
@@ -25754,6 +26478,9 @@
       "open_issues": 0,
       "total_downloads": 0,
       "history": {
+        "2019-12-30": {
+          "stars": 1
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -25859,6 +26586,15 @@
       "open_issues": 12,
       "total_downloads": 0,
       "history": {
+        "2025-12-11": {
+          "stars": 1
+        },
+        "2025-12-17": {
+          "stars": 2
+        },
+        "2026-01-24": {
+          "stars": 3
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -25978,6 +26714,20 @@
         }
       ],
       "releases": [
+        {
+          "tag": "v0.10.0",
+          "name": "Release v0.10.0",
+          "published_at": "2025-09-08",
+          "downloads": 0,
+          "assets": []
+        },
+        {
+          "tag": "v0.9.0",
+          "name": "Release v0.9.0",
+          "published_at": "2025-09-07",
+          "downloads": 0,
+          "assets": []
+        },
         {
           "tag": "v0.8.0",
           "name": "Release v0.8.0",
@@ -26817,6 +27567,9 @@
       "open_issues": 3,
       "total_downloads": 0,
       "history": {
+        "2024-05-13": {
+          "stars": 1
+        },
         "2026-11-25": {
           "views": 1,
           "unique_views": 1,
@@ -27040,6 +27793,24 @@
       "open_issues": 14,
       "total_downloads": 0,
       "history": {
+        "2021-02-11": {
+          "stars": 1
+        },
+        "2022-04-26": {
+          "stars": 2
+        },
+        "2023-12-12": {
+          "stars": 3
+        },
+        "2024-04-27": {
+          "stars": 4
+        },
+        "2024-10-23": {
+          "stars": 5
+        },
+        "2024-12-30": {
+          "stars": 6
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -27323,6 +28094,9 @@
       "open_issues": 16,
       "total_downloads": 848,
       "history": {
+        "2026-03-29": {
+          "stars": 1
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -29683,7 +30457,7 @@
       "stars": 0,
       "forks": 0,
       "open_issues": 0,
-      "total_downloads": 181,
+      "total_downloads": 209,
       "history": {
         "2026-11-25": {
           "views": 0,
@@ -29773,7 +30547,7 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
-          "downloads": 181
+          "downloads": 209
         }
       },
       "referrers": [
@@ -29808,87 +30582,87 @@
           "tag": "v0.1.7",
           "name": "0.1.7",
           "published_at": "2026-12-11",
-          "downloads": 0,
+          "downloads": 28,
           "assets": [
             {
               "name": "pvectl-0.1.7-aarch64-apple-darwin.tar.gz",
-              "downloads": 0
+              "downloads": 2
             },
             {
               "name": "pvectl-0.1.7-aarch64-apple-darwin.tar.gz.sha256",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "pvectl-0.1.7-aarch64-unknown-linux-musl.tar.gz",
-              "downloads": 0
+              "downloads": 2
             },
             {
               "name": "pvectl-0.1.7-aarch64-unknown-linux-musl.tar.gz.sha256",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "pvectl-0.1.7-arm-unknown-linux-musleabi.tar.gz",
-              "downloads": 0
+              "downloads": 2
             },
             {
               "name": "pvectl-0.1.7-arm-unknown-linux-musleabi.tar.gz.sha256",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "pvectl-0.1.7-armv7-unknown-linux-musleabihf.tar.gz",
-              "downloads": 0
+              "downloads": 2
             },
             {
               "name": "pvectl-0.1.7-armv7-unknown-linux-musleabihf.tar.gz.sha256",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "pvectl-0.1.7-i686-pc-windows-msvc.zip",
-              "downloads": 0
+              "downloads": 2
             },
             {
               "name": "pvectl-0.1.7-i686-pc-windows-msvc.zip.sha256",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "pvectl-0.1.7-x86_64-apple-darwin.tar.gz",
-              "downloads": 0
+              "downloads": 2
             },
             {
               "name": "pvectl-0.1.7-x86_64-apple-darwin.tar.gz.sha256",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "pvectl-0.1.7-x86_64-pc-windows-msvc.zip",
-              "downloads": 0
+              "downloads": 2
             },
             {
               "name": "pvectl-0.1.7-x86_64-pc-windows-msvc.zip.sha256",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "pvectl-0.1.7-x86_64-unknown-linux-musl.tar.gz",
-              "downloads": 0
+              "downloads": 2
             },
             {
               "name": "pvectl-0.1.7-x86_64-unknown-linux-musl.tar.gz.sha256",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "pvectl_0.1.7-1_amd64.deb",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "pvectl_0.1.7-1_arm64.deb",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "pvectl_0.1.7-1_armel.deb",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "pvectl_0.1.7-1_armhf.deb",
-              "downloads": 0
+              "downloads": 1
             }
           ]
         },
@@ -30432,11 +31206,45 @@
       "open_issues": 13,
       "total_downloads": 919,
       "history": {
+        "2026-03-29": {
+          "stars": 1
+        },
+        "2026-04-06": {
+          "stars": 2
+        },
+        "2026-05-01": {
+          "stars": 3
+        },
+        "2026-06-16": {
+          "stars": 4
+        },
+        "2026-06-23": {
+          "stars": 5
+        },
+        "2026-07-18": {
+          "stars": 6
+        },
+        "2026-08-30": {
+          "stars": 7
+        },
+        "2026-09-06": {
+          "stars": 8
+        },
+        "2026-09-29": {
+          "stars": 9
+        },
+        "2026-10-17": {
+          "stars": 10
+        },
+        "2026-11-06": {
+          "stars": 11
+        },
         "2026-11-25": {
           "views": 1,
           "unique_views": 1,
           "clones": 10,
-          "unique_clones": 6
+          "unique_clones": 6,
+          "stars": 12
         },
         "2026-11-26": {
           "views": 1,
@@ -30478,7 +31286,8 @@
           "views": 3,
           "unique_views": 3,
           "clones": 11,
-          "unique_clones": 9
+          "unique_clones": 9,
+          "stars": 13
         },
         "2026-12-03": {
           "views": 1,
@@ -30490,7 +31299,8 @@
           "views": 1,
           "unique_views": 1,
           "clones": 18,
-          "unique_clones": 5
+          "unique_clones": 5,
+          "stars": 14
         },
         "2026-12-05": {
           "views": 7,
@@ -30514,7 +31324,8 @@
           "views": 7,
           "unique_views": 2,
           "clones": 4,
-          "unique_clones": 3
+          "unique_clones": 3,
+          "stars": 15
         },
         "2026-12-11": {
           "stars": 15,
@@ -31675,6 +32486,15 @@
       "open_issues": 0,
       "total_downloads": 0,
       "history": {
+        "2016-03-21": {
+          "stars": 1
+        },
+        "2016-09-20": {
+          "stars": 2
+        },
+        "2016-10-13": {
+          "stars": 3
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -31780,6 +32600,159 @@
       "open_issues": 317,
       "total_downloads": 0,
       "history": {
+        "2022-04-18": {
+          "stars": 1
+        },
+        "2022-04-19": {
+          "stars": 2
+        },
+        "2022-08-27": {
+          "stars": 3
+        },
+        "2022-09-09": {
+          "stars": 4
+        },
+        "2022-09-16": {
+          "stars": 5
+        },
+        "2022-09-21": {
+          "stars": 6
+        },
+        "2022-10-12": {
+          "stars": 7
+        },
+        "2022-12-12": {
+          "stars": 8
+        },
+        "2023-01-21": {
+          "stars": 9
+        },
+        "2023-01-31": {
+          "stars": 10
+        },
+        "2023-02-18": {
+          "stars": 11
+        },
+        "2023-03-22": {
+          "stars": 12
+        },
+        "2023-04-08": {
+          "stars": 13
+        },
+        "2023-05-03": {
+          "stars": 14
+        },
+        "2023-05-05": {
+          "stars": 15
+        },
+        "2023-06-28": {
+          "stars": 16
+        },
+        "2023-07-08": {
+          "stars": 17
+        },
+        "2023-09-26": {
+          "stars": 18
+        },
+        "2023-10-09": {
+          "stars": 19
+        },
+        "2023-12-14": {
+          "stars": 20
+        },
+        "2024-01-01": {
+          "stars": 21
+        },
+        "2024-03-21": {
+          "stars": 22
+        },
+        "2024-04-05": {
+          "stars": 23
+        },
+        "2024-07-25": {
+          "stars": 24
+        },
+        "2024-07-30": {
+          "stars": 25
+        },
+        "2024-10-07": {
+          "stars": 26
+        },
+        "2024-10-23": {
+          "stars": 27
+        },
+        "2024-12-28": {
+          "stars": 28
+        },
+        "2025-02-15": {
+          "stars": 29
+        },
+        "2025-02-16": {
+          "stars": 30
+        },
+        "2025-04-27": {
+          "stars": 31
+        },
+        "2025-05-04": {
+          "stars": 32
+        },
+        "2025-05-14": {
+          "stars": 33
+        },
+        "2025-05-26": {
+          "stars": 34
+        },
+        "2025-07-06": {
+          "stars": 35
+        },
+        "2025-08-28": {
+          "stars": 36
+        },
+        "2025-12-16": {
+          "stars": 37
+        },
+        "2025-12-22": {
+          "stars": 38
+        },
+        "2026-01-02": {
+          "stars": 39
+        },
+        "2026-01-08": {
+          "stars": 40
+        },
+        "2026-01-10": {
+          "stars": 41
+        },
+        "2026-02-01": {
+          "stars": 42
+        },
+        "2026-02-16": {
+          "stars": 43
+        },
+        "2026-03-10": {
+          "stars": 44
+        },
+        "2026-04-10": {
+          "stars": 45
+        },
+        "2026-04-13": {
+          "stars": 46
+        },
+        "2026-05-13": {
+          "stars": 47
+        },
+        "2026-08-19": {
+          "stars": 48
+        },
+        "2026-09-06": {
+          "stars": 49
+        },
+        "2026-10-09": {
+          "stars": 50
+        },
+        "2026-11-16": {
+          "stars": 51
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -31957,6 +32930,9 @@
       "open_issues": 11,
       "total_downloads": 81,
       "history": {
+        "2026-11-01": {
+          "stars": 1
+        },
         "2026-11-25": {
           "views": 2,
           "unique_views": 2,
@@ -33273,6 +34249,30 @@
       "open_issues": 1,
       "total_downloads": 0,
       "history": {
+        "2015-12-22": {
+          "stars": 1
+        },
+        "2016-07-14": {
+          "stars": 2
+        },
+        "2016-11-12": {
+          "stars": 3
+        },
+        "2016-11-23": {
+          "stars": 4
+        },
+        "2018-01-12": {
+          "stars": 5
+        },
+        "2018-12-12": {
+          "stars": 6
+        },
+        "2019-12-30": {
+          "stars": 7
+        },
+        "2020-01-17": {
+          "stars": 8
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -33497,6 +34497,12 @@
       "open_issues": 5,
       "total_downloads": 512,
       "history": {
+        "2026-04-15": {
+          "stars": 1
+        },
+        "2026-11-14": {
+          "stars": 2
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -34425,6 +35431,138 @@
       "open_issues": 6,
       "total_downloads": 0,
       "history": {
+        "2014-07-30": {
+          "stars": 1
+        },
+        "2014-09-12": {
+          "stars": 2
+        },
+        "2014-09-14": {
+          "stars": 3
+        },
+        "2014-09-15": {
+          "stars": 4
+        },
+        "2014-11-18": {
+          "stars": 5
+        },
+        "2014-11-21": {
+          "stars": 6
+        },
+        "2015-01-17": {
+          "stars": 7
+        },
+        "2015-02-03": {
+          "stars": 8
+        },
+        "2015-02-27": {
+          "stars": 9
+        },
+        "2015-03-06": {
+          "stars": 10
+        },
+        "2015-04-03": {
+          "stars": 11
+        },
+        "2015-04-11": {
+          "stars": 12
+        },
+        "2015-04-24": {
+          "stars": 13
+        },
+        "2015-06-02": {
+          "stars": 14
+        },
+        "2015-06-03": {
+          "stars": 15
+        },
+        "2015-06-12": {
+          "stars": 16
+        },
+        "2015-09-03": {
+          "stars": 17
+        },
+        "2015-10-23": {
+          "stars": 18
+        },
+        "2015-10-25": {
+          "stars": 19
+        },
+        "2015-11-28": {
+          "stars": 20
+        },
+        "2015-12-09": {
+          "stars": 21
+        },
+        "2016-01-08": {
+          "stars": 22
+        },
+        "2016-01-09": {
+          "stars": 23
+        },
+        "2016-01-16": {
+          "stars": 24
+        },
+        "2016-02-13": {
+          "stars": 25
+        },
+        "2016-07-26": {
+          "stars": 26
+        },
+        "2016-09-15": {
+          "stars": 27
+        },
+        "2016-11-02": {
+          "stars": 28
+        },
+        "2016-11-29": {
+          "stars": 29
+        },
+        "2016-12-04": {
+          "stars": 30
+        },
+        "2016-12-20": {
+          "stars": 31
+        },
+        "2017-01-27": {
+          "stars": 32
+        },
+        "2017-02-28": {
+          "stars": 33
+        },
+        "2017-04-27": {
+          "stars": 34
+        },
+        "2017-06-02": {
+          "stars": 35
+        },
+        "2017-09-06": {
+          "stars": 36
+        },
+        "2017-10-09": {
+          "stars": 37
+        },
+        "2017-12-14": {
+          "stars": 38
+        },
+        "2018-11-23": {
+          "stars": 39
+        },
+        "2019-01-16": {
+          "stars": 40
+        },
+        "2019-05-13": {
+          "stars": 41
+        },
+        "2020-03-23": {
+          "stars": 42
+        },
+        "2021-01-19": {
+          "stars": 43
+        },
+        "2021-11-22": {
+          "stars": 44
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
@@ -34543,6 +35681,12 @@
       "open_issues": 21,
       "total_downloads": 0,
       "history": {
+        "2022-03-04": {
+          "stars": 1
+        },
+        "2022-03-13": {
+          "stars": 2
+        },
         "2026-11-25": {
           "views": 1,
           "unique_views": 1,
@@ -38776,6 +39920,9 @@
       "open_issues": 4,
       "total_downloads": 87,
       "history": {
+        "2026-11-17": {
+          "stars": 1
+        },
         "2026-11-25": {
           "views": 1,
           "unique_views": 1,
@@ -38804,7 +39951,8 @@
           "views": 0,
           "unique_views": 0,
           "clones": 2,
-          "unique_clones": 2
+          "unique_clones": 2,
+          "stars": 2
         },
         "2026-11-30": {
           "views": 1,
@@ -39343,6 +40491,12 @@
       "open_issues": 8,
       "total_downloads": 0,
       "history": {
+        "2025-08-28": {
+          "stars": 1
+        },
+        "2025-09-06": {
+          "stars": 2
+        },
         "2026-11-25": {
           "views": 1,
           "unique_views": 1,
@@ -39516,6 +40670,96 @@
       "open_issues": 1,
       "total_downloads": 0,
       "history": {
+        "2020-09-27": {
+          "stars": 1
+        },
+        "2020-09-28": {
+          "stars": 3
+        },
+        "2020-09-29": {
+          "stars": 4
+        },
+        "2020-10-03": {
+          "stars": 5
+        },
+        "2020-10-04": {
+          "stars": 6
+        },
+        "2020-10-19": {
+          "stars": 7
+        },
+        "2020-10-25": {
+          "stars": 8
+        },
+        "2020-11-01": {
+          "stars": 9
+        },
+        "2020-11-09": {
+          "stars": 10
+        },
+        "2020-12-19": {
+          "stars": 11
+        },
+        "2020-12-26": {
+          "stars": 12
+        },
+        "2021-01-05": {
+          "stars": 13
+        },
+        "2021-01-07": {
+          "stars": 14
+        },
+        "2021-01-13": {
+          "stars": 15
+        },
+        "2021-01-14": {
+          "stars": 16
+        },
+        "2021-01-31": {
+          "stars": 17
+        },
+        "2021-02-28": {
+          "stars": 18
+        },
+        "2021-04-01": {
+          "stars": 19
+        },
+        "2021-04-08": {
+          "stars": 20
+        },
+        "2021-07-10": {
+          "stars": 21
+        },
+        "2021-08-25": {
+          "stars": 22
+        },
+        "2021-10-03": {
+          "stars": 23
+        },
+        "2021-11-07": {
+          "stars": 24
+        },
+        "2022-03-05": {
+          "stars": 25
+        },
+        "2022-04-24": {
+          "stars": 26
+        },
+        "2022-05-05": {
+          "stars": 27
+        },
+        "2022-06-17": {
+          "stars": 28
+        },
+        "2022-07-04": {
+          "stars": 29
+        },
+        "2023-04-13": {
+          "stars": 30
+        },
+        "2026-03-18": {
+          "stars": 31
+        },
         "2026-11-25": {
           "views": 1,
           "unique_views": 1,
@@ -39648,6 +40892,15 @@
       "open_issues": 0,
       "total_downloads": 0,
       "history": {
+        "2011-10-03": {
+          "stars": 1
+        },
+        "2017-12-18": {
+          "stars": 2
+        },
+        "2019-05-04": {
+          "stars": 3
+        },
         "2026-11-25": {
           "views": 0,
           "unique_views": 0,
