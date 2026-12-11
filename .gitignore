@@ -3,8 +3,10 @@ __pycache__/
 .venv/
 .env
 .env.*
+!.env.example
 .DS_Store
 _site/
+.task/
 node_modules/
 playwright-report/
 test-results/
@@ -12,6 +14,9 @@ test-results/
 worker/node_modules/
 worker/.wrangler/
 worker/.dev.vars
+.rumdl_cache/
+.coverage
+coverage.lcov
 .codegraph/
 .serena/
 .rtk/*
@@ -20,3 +25,4 @@ worker/.dev.vars
 !.agents/skills/
 !.agents/rules/
 !.agents/skills_catalog.md
+!.agents/design.md

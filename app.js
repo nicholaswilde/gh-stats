@@ -1,0 +1,974 @@
+(() => {
+  const THEME_STORAGE_KEY = "gh_stats_theme";
+  const PASSPHRASE_STORAGE_KEY = "gh_stats_passphrase";
+
+  const state = {
+    rawPayload: null,
+    data: null,
+    encrypted: false,
+    selectedRepo: "all",
+    selectedRange: "30",
+    searchQuery: "",
+    sortKey: "stars",
+    sortDir: "desc",
+    charts: {
+      traffic: null,
+      growth: null,
+      flasher: null,
+    },
+  };
+
+  const els = {};
+
+  function cacheElements() {
+    els.title = document.getElementById("dashboard-title");
+    els.updatedAt = document.getElementById("updated-at");
+    els.repoSelect = document.getElementById("repo-select");
+    els.rangeButtons = Array.from(document.querySelectorAll(".range-btn"));
+    els.themeToggle = document.getElementById("theme-toggle");
+    els.lockBtn = document.getElementById("lock-btn");
+    els.emptyState = document.getElementById("empty-state");
+    els.unlockOverlay = document.getElementById("unlock-overlay");
+    els.unlockForm = document.getElementById("unlock-form");
+    els.passphraseInput = document.getElementById("passphrase-input");
+    els.unlockError = document.getElementById("unlock-error");
+    els.dashboardMain = document.getElementById("dashboard-main");
+
+    els.kpiStarsVal = document.getElementById("kpi-stars-val");
+    els.kpiStarsDelta = document.getElementById("kpi-stars-delta");
+    els.kpiForksVal = document.getElementById("kpi-forks-val");
+    els.kpiForksDelta = document.getElementById("kpi-forks-delta");
+    els.kpiDownloadsVal = document.getElementById("kpi-downloads-val");
+    els.kpiDownloadsDelta = document.getElementById("kpi-downloads-delta");
+    els.kpiViewsVal = document.getElementById("kpi-views-val");
+    els.kpiViewsDelta = document.getElementById("kpi-views-delta");
+    els.kpiClonesVal = document.getElementById("kpi-clones-val");
+    els.kpiClonesDelta = document.getElementById("kpi-clones-delta");
+    els.kpiFlashesCard = document.getElementById("kpi-flashes-card");
+    els.kpiFlashesVal = document.getElementById("kpi-flashes-val");
+    els.kpiFlashesDelta = document.getElementById("kpi-flashes-delta");
+
+    els.flasherChartCard = document.getElementById("flasher-chart-card");
+    els.reposOverviewSection = document.getElementById("repos-overview-section");
+    els.repoSearch = document.getElementById("repo-search");
+    els.reposOverviewBody = document.getElementById("repos-overview-body");
+    els.overviewHeaders = Array.from(
+      document.querySelectorAll("#repos-overview-table th[data-sort]")
+    );
+    els.flasherTableSection = document.getElementById("flasher-table-section");
+    els.flasherTableBody = document.getElementById("flasher-table-body");
+    els.referrersBody = document.getElementById("referrers-body");
+    els.pathsBody = document.getElementById("paths-body");
+    els.releasesBody = document.getElementById("releases-body");
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatNumber(value) {
+    return Number(value || 0).toLocaleString();
+  }
+
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i += 1) {
+      bytes[i] = bin.charCodeAt(i);
+    }
+    return bytes;
+  }
+
+  async function decryptEnvelope(envelope, passphrase) {
+    const enc = new TextEncoder();
+    const salt = b64ToBytes(envelope.salt);
+    const iv = b64ToBytes(envelope.iv);
+    const ciphertext = b64ToBytes(envelope.ciphertext);
+    const iterations = Number(envelope.iterations) || 250000;
+
+    const keyMaterial = await crypto.subtle.importKey(
+      "raw",
+      enc.encode(passphrase),
+      "PBKDF2",
+      false,
+      ["deriveKey"]
+    );
+
+    const key = await crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt, iterations, hash: "SHA-256" },
+      keyMaterial,
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["decrypt"]
+    );
+
+    const decrypted = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv },
+      key,
+      ciphertext
+    );
+
+    return JSON.parse(new TextDecoder().decode(decrypted));
+  }
+
+  function applyTheme(theme) {
+    const resolved = theme === "latte" ? "latte" : "mocha";
+    if (resolved === "latte") {
+      document.documentElement.dataset.theme = "latte";
+      els.themeToggle.textContent = "Mocha Mode";
+    } else {
+      delete document.documentElement.dataset.theme;
+      els.themeToggle.textContent = "Latte Mode";
+    }
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, resolved);
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  function initTheme() {
+    let saved = "mocha";
+    try {
+      saved = localStorage.getItem(THEME_STORAGE_KEY) || "mocha";
+    } catch {
+      saved = "mocha";
+    }
+    applyTheme(saved);
+  }
+
+  function readUrlState() {
+    const params = new URLSearchParams(window.location.search);
+    const repo = params.get("repo");
+    const range = params.get("range");
+    if (repo) {
+      state.selectedRepo = repo;
+    }
+    if (range && ["14", "30", "90", "all"].includes(range)) {
+      state.selectedRange = range;
+    }
+  }
+
+  function syncUrlState() {
+    const url = new URL(window.location.href);
+    if (state.selectedRepo && state.selectedRepo !== "all") {
+      url.searchParams.set("repo", state.selectedRepo);
+    } else {
+      url.searchParams.delete("repo");
+    }
+    if (state.selectedRange && state.selectedRange !== "30") {
+      url.searchParams.set("range", state.selectedRange);
+    } else {
+      url.searchParams.delete("range");
+    }
+    window.history.replaceState(null, "", url);
+  }
+
+  function getSelectedReposMap() {
+    const allRepos = (state.data && state.data.repos) || {};
+    if (state.selectedRepo !== "all" && allRepos[state.selectedRepo]) {
+      return { [state.selectedRepo]: allRepos[state.selectedRepo] };
+    }
+    return allRepos;
+  }
+
+  function getSortedDates(reposMap) {
+    const dateSet = new Set();
+    for (const repo of Object.values(reposMap)) {
+      for (const day of Object.keys(repo.history || {})) {
+        dateSet.add(day);
+      }
+    }
+    if (state.data && state.data.flasher && state.data.flasher.daily) {
+      for (const day of Object.keys(state.data.flasher.daily)) {
+        dateSet.add(day);
+      }
+    }
+    return Array.from(dateSet).sort();
+  }
+
+  function sliceDates(allDates) {
+    if (state.selectedRange === "all") {
+      return { current: allDates, previous: [] };
+    }
+    const n = Number(state.selectedRange) || 30;
+    const current = allDates.slice(-n);
+    const startPrev = Math.max(0, allDates.length - n * 2);
+    const endPrev = Math.max(0, allDates.length - n);
+    const previous = allDates.slice(startPrev, endPrev);
+    return { current, previous };
+  }
+
+  function computeDailySeries(reposMap, dates) {
+    const repoList = Object.values(reposMap);
+    const lastKnown = {};
+    for (const repo of repoList) {
+      lastKnown[repo.full_name] = {
+        stars: 0,
+        forks: 0,
+        open_issues: 0,
+        downloads: 0,
+      };
+    }
+
+    const flasher = state.data && state.data.flasher;
+
+    return dates.map((day) => {
+      let stars = 0;
+      let forks = 0;
+      let downloads = 0;
+      let views = 0;
+      let uniqueViews = 0;
+      let clones = 0;
+      let uniqueClones = 0;
+
+      for (const repo of repoList) {
+        const prev = lastKnown[repo.full_name];
+        const entry = (repo.history || {})[day];
+        if (entry) {
+          if (entry.stars !== undefined) prev.stars = Number(entry.stars) || 0;
+          if (entry.forks !== undefined) prev.forks = Number(entry.forks) || 0;
+          if (entry.downloads !== undefined) prev.downloads = Number(entry.downloads) || 0;
+          views += Number(entry.views) || 0;
+          uniqueViews += Number(entry.unique_views) || 0;
+          clones += Number(entry.clones) || 0;
+          uniqueClones += Number(entry.unique_clones) || 0;
+        }
+        stars += prev.stars;
+        forks += prev.forks;
+        downloads += prev.downloads;
+      }
+
+      let flashes = 0;
+      if (flasher) {
+        if (state.selectedRepo === "all") {
+          flashes = Number((flasher.daily || {})[day]) || 0;
+        } else {
+          const repoFlash = (flasher.by_repo || {})[state.selectedRepo];
+          flashes = repoFlash ? Number((repoFlash.daily || {})[day]) || 0 : 0;
+        }
+      }
+
+      return {
+        day,
+        stars,
+        forks,
+        downloads,
+        views,
+        uniqueViews,
+        clones,
+        uniqueClones,
+        flashes,
+      };
+    });
+  }
+
+  function renderDelta(el, delta) {
+    el.classList.remove("positive", "negative");
+    if (delta === null || delta === undefined) {
+      el.textContent = "—";
+      return;
+    }
+    if (delta > 0) {
+      el.classList.add("positive");
+      el.textContent = `+${formatNumber(delta)} vs prev period`;
+    } else if (delta < 0) {
+      el.classList.add("negative");
+      el.textContent = `${formatNumber(delta)} vs prev period`;
+    } else {
+      el.textContent = "0 vs prev period";
+    }
+  }
+
+  function renderKpis(reposMap, allDates, currentDates, prevDates) {
+    const fullSeries = computeDailySeries(reposMap, allDates);
+    const byDay = new Map(fullSeries.map((pt) => [pt.day, pt]));
+
+    const currentSeries = currentDates.map((d) => byDay.get(d)).filter(Boolean);
+    const prevSeries = prevDates.map((d) => byDay.get(d)).filter(Boolean);
+
+    const repoValues = Object.values(reposMap);
+    const latestPoint = currentSeries[currentSeries.length - 1];
+    const prevLatest = prevSeries[prevSeries.length - 1] || currentSeries[0];
+
+    const totalStars = repoValues.reduce((acc, r) => acc + (Number(r.stars) || 0), 0);
+    const totalForks = repoValues.reduce((acc, r) => acc + (Number(r.forks) || 0), 0);
+    const totalDownloads = repoValues.reduce((acc, r) => acc + (Number(r.total_downloads) || 0), 0);
+
+    const sumViews = currentSeries.reduce((acc, p) => acc + p.views, 0);
+    const prevViews = prevSeries.length ? prevSeries.reduce((acc, p) => acc + p.views, 0) : null;
+
+    const sumClones = currentSeries.reduce((acc, p) => acc + p.clones, 0);
+    const prevClones = prevSeries.length ? prevSeries.reduce((acc, p) => acc + p.clones, 0) : null;
+
+    els.kpiStarsVal.textContent = formatNumber(totalStars);
+    els.kpiForksVal.textContent = formatNumber(totalForks);
+    els.kpiDownloadsVal.textContent = formatNumber(totalDownloads);
+    els.kpiViewsVal.textContent = formatNumber(sumViews);
+    els.kpiClonesVal.textContent = formatNumber(sumClones);
+
+    renderDelta(
+      els.kpiStarsDelta,
+      latestPoint && prevLatest ? latestPoint.stars - prevLatest.stars : null
+    );
+    renderDelta(
+      els.kpiForksDelta,
+      latestPoint && prevLatest ? latestPoint.forks - prevLatest.forks : null
+    );
+    renderDelta(
+      els.kpiDownloadsDelta,
+      latestPoint && prevLatest ? latestPoint.downloads - prevLatest.downloads : null
+    );
+    renderDelta(els.kpiViewsDelta, prevViews !== null ? sumViews - prevViews : null);
+    renderDelta(els.kpiClonesDelta, prevClones !== null ? sumClones - prevClones : null);
+
+    const hasFlasher = Boolean(state.data && state.data.flasher);
+    els.kpiFlashesCard.hidden = !hasFlasher;
+    if (hasFlasher) {
+      const sumFlashes = currentSeries.reduce((acc, p) => acc + p.flashes, 0);
+      const prevFlashes = prevSeries.length
+        ? prevSeries.reduce((acc, p) => acc + p.flashes, 0)
+        : null;
+      els.kpiFlashesVal.textContent = formatNumber(sumFlashes);
+      renderDelta(
+        els.kpiFlashesDelta,
+        prevFlashes !== null ? sumFlashes - prevFlashes : null
+      );
+    }
+
+    return currentSeries;
+  }
+
+  function destroyChart(key) {
+    if (state.charts[key]) {
+      state.charts[key].destroy();
+      state.charts[key] = null;
+    }
+  }
+
+  function renderCharts(currentSeries) {
+    const hasFlasher = Boolean(state.data && state.data.flasher);
+    els.flasherChartCard.hidden = !hasFlasher;
+
+    if (typeof Chart === "undefined") {
+      return;
+    }
+
+    const textColor = cssVar("--subtext0") || "#a6adc8";
+    const gridColor = cssVar("--surface0") || "#313244";
+    const mauve = cssVar("--mauve") || "#cba6f7";
+    const lavender = cssVar("--lavender") || "#b4befe";
+    const green = cssVar("--green") || "#a6e3a1";
+    const teal = cssVar("--teal") || "#94e2d5";
+    const yellow = cssVar("--yellow") || "#f9e2af";
+    const blue = cssVar("--blue") || "#89b4fa";
+    const peach = cssVar("--peach") || "#fab387";
+
+    const labels = currentSeries.map((p) => p.day);
+    const commonOptions = {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: {
+          labels: { color: textColor, boxWidth: 12 },
+        },
+      },
+      scales: {
+        x: {
+          ticks: { color: textColor, maxTicksLimit: 8 },
+          grid: { color: gridColor },
+        },
+        y: {
+          beginAtZero: true,
+          ticks: { color: textColor },
+          grid: { color: gridColor },
+        },
+      },
+    };
+
+    destroyChart("traffic");
+    const trafficCanvas = document.getElementById("traffic-chart");
+    state.charts.traffic = new Chart(trafficCanvas, {
+      type: "line",
+      data: {
+        labels,
+        datasets: [
+          {
+            label: "Views",
+            data: currentSeries.map((p) => p.views),
+            borderColor: mauve,
+            backgroundColor: mauve,
+            tension: 0.25,
+            pointRadius: 2,
+          },
+          {
+            label: "Unique Views",
+            data: currentSeries.map((p) => p.uniqueViews),
+            borderColor: lavender,
+            backgroundColor: lavender,
+            borderDash: [4, 4],
+            tension: 0.25,
+            pointRadius: 2,
+          },
+          {
+            label: "Clones",
+            data: currentSeries.map((p) => p.clones),
+            borderColor: green,
+            backgroundColor: green,
+            tension: 0.25,
+            pointRadius: 2,
+          },
+          {
+            label: "Unique Clones",
+            data: currentSeries.map((p) => p.uniqueClones),
+            borderColor: teal,
+            backgroundColor: teal,
+            borderDash: [4, 4],
+            tension: 0.25,
+            pointRadius: 2,
+          },
+        ],
+      },
+      options: commonOptions,
+    });
+
+    destroyChart("growth");
+    const growthCanvas = document.getElementById("growth-chart");
+    state.charts.growth = new Chart(growthCanvas, {
+      type: "line",
+      data: {
+        labels,
+        datasets: [
+          {
+            label: "Stars",
+            data: currentSeries.map((p) => p.stars),
+            borderColor: yellow,
+            backgroundColor: yellow,
+            tension: 0.25,
+            pointRadius: 2,
+          },
+          {
+            label: "Forks",
+            data: currentSeries.map((p) => p.forks),
+            borderColor: blue,
+            backgroundColor: blue,
+            tension: 0.25,
+            pointRadius: 2,
+          },
+          {
+            label: "Release Downloads",
+            data: currentSeries.map((p) => p.downloads),
+            borderColor: peach,
+            backgroundColor: peach,
+            tension: 0.25,
+            pointRadius: 2,
+          },
+        ],
+      },
+      options: commonOptions,
+    });
+
+    destroyChart("flasher");
+    if (hasFlasher) {
+      const flasherCanvas = document.getElementById("flasher-chart");
+      state.charts.flasher = new Chart(flasherCanvas, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "Web Flashes",
+              data: currentSeries.map((p) => p.flashes),
+              backgroundColor: teal,
+              borderRadius: 4,
+            },
+          ],
+        },
+        options: commonOptions,
+      });
+    }
+  }
+
+  function renderReposOverview(currentDates) {
+    const showOverview = state.selectedRepo === "all";
+    els.reposOverviewSection.hidden = !showOverview;
+    if (!showOverview) return;
+
+    const allRepos = Object.values((state.data && state.data.repos) || {});
+    const q = state.searchQuery.trim().toLowerCase();
+
+    const rows = allRepos
+      .filter((repo) => {
+        if (!q) return true;
+        return (
+          repo.full_name.toLowerCase().includes(q) ||
+          (repo.description || "").toLowerCase().includes(q) ||
+          (repo.language || "").toLowerCase().includes(q)
+        );
+      })
+      .map((repo) => {
+        let views = 0;
+        let clones = 0;
+        for (const day of currentDates) {
+          const entry = (repo.history || {})[day];
+          if (entry) {
+            views += Number(entry.views) || 0;
+            clones += Number(entry.clones) || 0;
+          }
+        }
+        return {
+          name: repo.full_name,
+          language: repo.language || "—",
+          stars: Number(repo.stars) || 0,
+          forks: Number(repo.forks) || 0,
+          downloads: Number(repo.total_downloads) || 0,
+          views,
+          clones,
+        };
+      });
+
+    rows.sort((a, b) => {
+      const key = state.sortKey;
+      const dir = state.sortDir === "asc" ? 1 : -1;
+      if (key === "name") {
+        return a.name.localeCompare(b.name) * dir;
+      }
+      return (a[key] - b[key]) * dir;
+    });
+
+    for (const th of els.overviewHeaders) {
+      th.classList.remove("sorted-asc", "sorted-desc");
+      if (th.dataset.sort === state.sortKey) {
+        th.classList.add(state.sortDir === "asc" ? "sorted-asc" : "sorted-desc");
+      }
+    }
+
+    if (!rows.length) {
+      els.reposOverviewBody.innerHTML =
+        '<tr><td colspan="7" class="empty-cell">No matching repositories.</td></tr>';
+      return;
+    }
+
+    els.reposOverviewBody.innerHTML = rows
+      .map(
+        (row) => `
+      <tr>
+        <td>
+          <button type="button" class="repo-link-btn" data-select-repo="${escapeHtml(row.name)}">
+            ${escapeHtml(row.name)}
+          </button>
+        </td>
+        <td><span class="lang-pill">${escapeHtml(row.language)}</span></td>
+        <td class="num">${formatNumber(row.stars)}</td>
+        <td class="num">${formatNumber(row.forks)}</td>
+        <td class="num">${formatNumber(row.downloads)}</td>
+        <td class="num">${formatNumber(row.views)}</td>
+        <td class="num">${formatNumber(row.clones)}</td>
+      </tr>`
+      )
+      .join("");
+  }
+
+  function renderFlasherTable() {
+    const flasher = state.data && state.data.flasher;
+    if (!flasher || !flasher.by_repo) {
+      els.flasherTableSection.hidden = true;
+      return;
+    }
+
+    const entries = Object.entries(flasher.by_repo)
+      .filter(([repo]) => state.selectedRepo === "all" || repo === state.selectedRepo)
+      .sort((a, b) => (b[1].total || 0) - (a[1].total || 0));
+
+    if (!entries.length) {
+      els.flasherTableSection.hidden = true;
+      return;
+    }
+
+    els.flasherTableSection.hidden = false;
+    els.flasherTableBody.innerHTML = entries
+      .map(([repo, info], idx) => {
+        const versions = Object.entries(info.versions || {}).sort((a, b) => b[1] - a[1]);
+        const detailId = `flasher-detail-${idx}`;
+        const versionItems = versions.length
+          ? versions
+              .map(
+                ([ver, count]) =>
+                  `<li class="detail-item"><code>${escapeHtml(ver)}</code><span>${formatNumber(count)} flashes</span></li>`
+              )
+              .join("")
+          : '<li class="detail-item"><span>No version breakdown</span></li>';
+
+        return `
+        <tr>
+          <td>${escapeHtml(repo)}</td>
+          <td class="num">${formatNumber(info.total)}</td>
+          <td class="num">
+            <button type="button" class="expand-btn" data-toggle-target="${detailId}" aria-expanded="false">
+              ${versions.length} versions
+            </button>
+          </td>
+        </tr>
+        <tr id="${detailId}" class="detail-row" hidden>
+          <td colspan="3">
+            <ul class="detail-list">${versionItems}</ul>
+          </td>
+        </tr>`;
+      })
+      .join("");
+  }
+
+  function renderReferrersAndPaths(reposMap) {
+    const refTotals = new Map();
+    const pathTotals = new Map();
+
+    for (const repo of Object.values(reposMap)) {
+      for (const ref of repo.referrers || []) {
+        const key = ref.referrer;
+        const cur = refTotals.get(key) || { referrer: key, count: 0, uniques: 0 };
+        cur.count += Number(ref.count) || 0;
+        cur.uniques += Number(ref.uniques) || 0;
+        refTotals.set(key, cur);
+      }
+      for (const item of repo.paths || []) {
+        const key = item.path;
+        const cur = pathTotals.get(key) || { path: key, count: 0, uniques: 0 };
+        cur.count += Number(item.count) || 0;
+        cur.uniques += Number(item.uniques) || 0;
+        pathTotals.set(key, cur);
+      }
+    }
+
+    const refs = Array.from(refTotals.values()).sort((a, b) => b.count - a.count);
+    const paths = Array.from(pathTotals.values()).sort((a, b) => b.count - a.count);
+
+    els.referrersBody.innerHTML = refs.length
+      ? refs
+          .map(
+            (r) => `
+          <tr>
+            <td>${escapeHtml(r.referrer)}</td>
+            <td class="num">${formatNumber(r.count)}</td>
+            <td class="num">${formatNumber(r.uniques)}</td>
+          </tr>`
+          )
+          .join("")
+      : '<tr><td colspan="3" class="empty-cell">No referrer data.</td></tr>';
+
+    els.pathsBody.innerHTML = paths.length
+      ? paths
+          .map(
+            (p) => `
+          <tr>
+            <td><code>${escapeHtml(p.path)}</code></td>
+            <td class="num">${formatNumber(p.count)}</td>
+            <td class="num">${formatNumber(p.uniques)}</td>
+          </tr>`
+          )
+          .join("")
+      : '<tr><td colspan="3" class="empty-cell">No path data.</td></tr>';
+  }
+
+  function renderReleases(reposMap) {
+    const releases = [];
+    for (const repo of Object.values(reposMap)) {
+      for (const rel of repo.releases || []) {
+        releases.push({
+          repo: repo.full_name,
+          tag: rel.tag,
+          name: rel.name || rel.tag,
+          published_at: rel.published_at || "",
+          downloads: Number(rel.downloads) || 0,
+          assets: rel.assets || [],
+        });
+      }
+    }
+
+    releases.sort((a, b) => b.published_at.localeCompare(a.published_at));
+
+    if (!releases.length) {
+      els.releasesBody.innerHTML =
+        '<tr><td colspan="5" class="empty-cell">No releases found.</td></tr>';
+      return;
+    }
+
+    els.releasesBody.innerHTML = releases
+      .map((rel, idx) => {
+        const detailId = `release-detail-${idx}`;
+        const assetItems = rel.assets.length
+          ? rel.assets
+              .map(
+                (asset) =>
+                  `<li class="detail-item"><code>${escapeHtml(asset.name)}</code><span>${formatNumber(asset.downloads)} downloads</span></li>`
+              )
+              .join("")
+          : '<li class="detail-item"><span>No release assets</span></li>';
+
+        return `
+        <tr>
+          <td><strong>${escapeHtml(rel.name)}</strong></td>
+          <td>${escapeHtml(rel.repo)}</td>
+          <td>${escapeHtml(rel.published_at)}</td>
+          <td class="num">${formatNumber(rel.downloads)}</td>
+          <td class="num">
+            <button type="button" class="expand-btn" data-toggle-target="${detailId}" aria-expanded="false">
+              ${rel.assets.length} assets
+            </button>
+          </td>
+        </tr>
+        <tr id="${detailId}" class="detail-row" hidden>
+          <td colspan="5">
+            <ul class="detail-list">${assetItems}</ul>
+          </td>
+        </tr>`;
+      })
+      .join("");
+  }
+
+  function populateRepoSelect() {
+    const repoNames = Object.keys((state.data && state.data.repos) || {}).sort();
+    const current = state.selectedRepo;
+    els.repoSelect.innerHTML =
+      '<option value="all">All Repositories</option>' +
+      repoNames
+        .map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`)
+        .join("");
+
+    if (current !== "all" && repoNames.includes(current)) {
+      els.repoSelect.value = current;
+    } else {
+      state.selectedRepo = "all";
+      els.repoSelect.value = "all";
+    }
+  }
+
+  function updateRangeButtons() {
+    for (const btn of els.rangeButtons) {
+      btn.classList.toggle("active", btn.dataset.range === state.selectedRange);
+    }
+  }
+
+  function renderDashboard() {
+    if (!state.data) return;
+
+    els.title.textContent = state.data.title || "gh-stats";
+    document.title = els.title.textContent;
+    els.updatedAt.textContent = state.data.updated_at
+      ? `Updated ${state.data.updated_at}`
+      : "";
+
+    populateRepoSelect();
+    updateRangeButtons();
+
+    const reposMap = getSelectedReposMap();
+    const allDates = getSortedDates(reposMap);
+    const { current, previous } = sliceDates(allDates);
+
+    const currentSeries = renderKpis(reposMap, allDates, current, previous);
+    renderCharts(currentSeries);
+    renderReposOverview(current);
+    renderFlasherTable();
+    renderReferrersAndPaths(reposMap);
+    renderReleases(reposMap);
+  }
+
+  function showUnlockedDashboard(decryptedData) {
+    state.data = decryptedData;
+    els.emptyState.hidden = true;
+    els.unlockOverlay.hidden = true;
+    els.dashboardMain.hidden = false;
+    els.lockBtn.hidden = !state.encrypted;
+    renderDashboard();
+  }
+
+  function showUnlockScreen() {
+    els.emptyState.hidden = true;
+    els.dashboardMain.hidden = true;
+    els.lockBtn.hidden = true;
+    els.unlockOverlay.hidden = false;
+    els.unlockError.textContent = "";
+    els.passphraseInput.value = "";
+    els.passphraseInput.focus();
+  }
+
+  function showEmptyState() {
+    els.unlockOverlay.hidden = true;
+    els.dashboardMain.hidden = true;
+    els.lockBtn.hidden = true;
+    els.emptyState.hidden = false;
+    els.updatedAt.textContent = "No data";
+  }
+
+  async function tryUnlockWithPassphrase(passphrase) {
+    const decrypted = await decryptEnvelope(state.rawPayload, passphrase);
+    try {
+      sessionStorage.setItem(PASSPHRASE_STORAGE_KEY, passphrase);
+    } catch {
+      // Ignore storage errors
+    }
+    showUnlockedDashboard(decrypted);
+  }
+
+  async function loadData() {
+    try {
+      const resp = await fetch("./data/stats.json", { cache: "no-store" });
+      if (!resp.ok) {
+        showEmptyState();
+        return;
+      }
+      const payload = await resp.json();
+      state.rawPayload = payload;
+      state.encrypted = Boolean(payload && payload.encrypted);
+
+      if (payload && payload.title) {
+        els.title.textContent = payload.title;
+      }
+      if (payload && payload.updated_at) {
+        els.updatedAt.textContent = `Updated ${payload.updated_at}`;
+      }
+
+      if (!state.encrypted) {
+        if (!payload || !payload.repos) {
+          showEmptyState();
+          return;
+        }
+        showUnlockedDashboard(payload);
+        return;
+      }
+
+      let cachedPass = null;
+      try {
+        cachedPass = sessionStorage.getItem(PASSPHRASE_STORAGE_KEY);
+      } catch {
+        cachedPass = null;
+      }
+
+      if (cachedPass) {
+        try {
+          await tryUnlockWithPassphrase(cachedPass);
+          return;
+        } catch {
+          try {
+            sessionStorage.removeItem(PASSPHRASE_STORAGE_KEY);
+          } catch {
+            // Ignore
+          }
+        }
+      }
+
+      showUnlockScreen();
+    } catch {
+      showEmptyState();
+    }
+  }
+
+  function bindEvents() {
+    els.repoSelect.addEventListener("change", () => {
+      state.selectedRepo = els.repoSelect.value;
+      syncUrlState();
+      renderDashboard();
+    });
+
+    for (const btn of els.rangeButtons) {
+      btn.addEventListener("click", () => {
+        state.selectedRange = btn.dataset.range;
+        syncUrlState();
+        renderDashboard();
+      });
+    }
+
+    els.themeToggle.addEventListener("click", () => {
+      const next =
+        document.documentElement.dataset.theme === "latte" ? "mocha" : "latte";
+      applyTheme(next);
+      if (state.data) {
+        renderDashboard();
+      }
+    });
+
+    els.lockBtn.addEventListener("click", () => {
+      try {
+        sessionStorage.removeItem(PASSPHRASE_STORAGE_KEY);
+      } catch {
+        // Ignore
+      }
+      state.data = null;
+      showUnlockScreen();
+    });
+
+    els.unlockForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      els.unlockError.textContent = "";
+      const passphrase = els.passphraseInput.value;
+      try {
+        await tryUnlockWithPassphrase(passphrase);
+      } catch {
+        els.unlockError.textContent = "Incorrect passphrase or corrupted payload.";
+      }
+    });
+
+    els.repoSearch.addEventListener("input", () => {
+      state.searchQuery = els.repoSearch.value;
+      if (state.data) {
+        const reposMap = getSelectedReposMap();
+        const { current } = sliceDates(getSortedDates(reposMap));
+        renderReposOverview(current);
+      }
+    });
+
+    for (const th of els.overviewHeaders) {
+      th.addEventListener("click", () => {
+        const key = th.dataset.sort;
+        if (state.sortKey === key) {
+          state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+        } else {
+          state.sortKey = key;
+          state.sortDir = key === "name" ? "asc" : "desc";
+        }
+        if (state.data) {
+          const reposMap = getSelectedReposMap();
+          const { current } = sliceDates(getSortedDates(reposMap));
+          renderReposOverview(current);
+        }
+      });
+    }
+
+    document.addEventListener("click", (event) => {
+      const repoBtn = event.target.closest("[data-select-repo]");
+      if (repoBtn) {
+        state.selectedRepo = repoBtn.dataset.selectRepo;
+        syncUrlState();
+        renderDashboard();
+        return;
+      }
+
+      const toggleBtn = event.target.closest("[data-toggle-target]");
+      if (toggleBtn) {
+        const target = document.getElementById(toggleBtn.dataset.toggleTarget);
+        if (target) {
+          const willShow = target.hidden;
+          target.hidden = !willShow;
+          toggleBtn.setAttribute("aria-expanded", String(willShow));
+        }
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    cacheElements();
+    initTheme();
+    readUrlState();
+    bindEvents();
+    loadData();
+  });
+})();

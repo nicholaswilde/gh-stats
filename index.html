@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>gh-stats</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e1e2e'/%3E%3Crect x='5' y='17' width='5' height='10' rx='1.5' fill='%23cba6f7' opacity='0.65'/%3E%3Crect x='13.5' y='11' width='5' height='16' rx='1.5' fill='%23cba6f7' opacity='0.85'/%3E%3Crect x='22' y='5' width='5' height='22' rx='1.5' fill='%23cba6f7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#313244" />
+          <rect x="6" y="17" width="4.5" height="10" rx="1.2" fill="#cba6f7" opacity="0.65" />
+          <rect x="13.75" y="11" width="4.5" height="16" rx="1.2" fill="#cba6f7" opacity="0.85" />
+          <rect x="21.5" y="5" width="4.5" height="22" rx="1.2" fill="#cba6f7" />
+        </svg>
+        <div>
+          <h1 id="dashboard-title">gh-stats</h1>
+          <span id="updated-at" class="updated-badge">Loading...</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label for="repo-select" class="sr-only" hidden>Repository</label>
+        <select id="repo-select" class="control-select" aria-label="Select repository">
+          <option value="all">All Repositories</option>
+        </select>
+
+        <div class="range-group" role="group" aria-label="Date range">
+          <button type="button" class="btn range-btn" data-range="14">14d</button>
+          <button type="button" class="btn range-btn active" data-range="30">30d</button>
+          <button type="button" class="btn range-btn" data-range="90">90d</button>
+          <button type="button" class="btn range-btn" data-range="all">All</button>
+        </div>
+
+        <button type="button" id="theme-toggle" class="btn" aria-label="Toggle theme">
+          Latte Mode
+        </button>
+
+        <button type="button" id="lock-btn" class="btn btn-danger" hidden>
+          Lock
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="empty-state" class="card state-card" hidden>
+      <h2>No Analytics Data Yet</h2>
+      <p>
+        Could not load <code>./data/stats.json</code>. Run
+        <code>task mock</code> or the GitHub Actions collector to populate analytics.
+      </p>
+    </section>
+
+    <section id="unlock-overlay" class="card state-card" hidden>
+      <h2>Encrypted Dashboard</h2>
+      <p>Enter the dashboard passphrase to decrypt analytics in your browser.</p>
+      <form id="unlock-form" class="unlock-form">
+        <input
+          type="password"
+          id="passphrase-input"
+          class="control-input"
+          placeholder="Passphrase"
+          autocomplete="current-password"
+          required
+        >
+        <p id="unlock-error" class="error-text" role="alert"></p>
+        <button type="submit" id="unlock-btn" class="btn btn-primary">Unlock</button>
+      </form>
+    </section>
+
+    <div id="dashboard-main" hidden>
+      <section id="kpi-grid" class="kpi-grid" aria-label="Key metrics">
+        <article class="kpi-card" data-kpi="stars">
+          <div class="kpi-label">Stars</div>
+          <div id="kpi-stars-val" class="kpi-value">0</div>
+          <div id="kpi-stars-delta" class="kpi-delta">—</div>
+        </article>
+        <article class="kpi-card" data-kpi="forks">
+          <div class="kpi-label">Forks</div>
+          <div id="kpi-forks-val" class="kpi-value">0</div>
+          <div id="kpi-forks-delta" class="kpi-delta">—</div>
+        </article>
+        <article class="kpi-card" data-kpi="downloads">
+          <div class="kpi-label">Release Downloads</div>
+          <div id="kpi-downloads-val" class="kpi-value">0</div>
+          <div id="kpi-downloads-delta" class="kpi-delta">—</div>
+        </article>
+        <article class="kpi-card" data-kpi="views">
+          <div class="kpi-label">Views</div>
+          <div id="kpi-views-val" class="kpi-value">0</div>
+          <div id="kpi-views-delta" class="kpi-delta">—</div>
+        </article>
+        <article class="kpi-card" data-kpi="clones">
+          <div class="kpi-label">Clones</div>
+          <div id="kpi-clones-val" class="kpi-value">0</div>
+          <div id="kpi-clones-delta" class="kpi-delta">—</div>
+        </article>
+        <article id="kpi-flashes-card" class="kpi-card" data-kpi="flashes" hidden>
+          <div class="kpi-label">Web Flashes</div>
+          <div id="kpi-flashes-val" class="kpi-value">0</div>
+          <div id="kpi-flashes-delta" class="kpi-delta">—</div>
+        </article>
+      </section>
+
+      <section class="charts-grid">
+        <article class="card chart-card">
+          <h2>Traffic (Views &amp; Clones)</h2>
+          <div class="chart-wrap">
+            <canvas id="traffic-chart"></canvas>
+          </div>
+        </article>
+        <article class="card chart-card">
+          <h2>Growth (Stars, Forks &amp; Downloads)</h2>
+          <div class="chart-wrap">
+            <canvas id="growth-chart"></canvas>
+          </div>
+        </article>
+        <article id="flasher-chart-card" class="card chart-card" hidden>
+          <h2>ESP32 Web Flasher Daily Installs</h2>
+          <div class="chart-wrap">
+            <canvas id="flasher-chart"></canvas>
+          </div>
+        </article>
+      </section>
+
+      <section id="repos-overview-section" class="card section-card">
+        <div class="section-header">
+          <h2>Repositories Overview</h2>
+          <input
+            type="search"
+            id="repo-search"
+            class="control-input"
+            placeholder="Filter repositories..."
+            aria-label="Filter repositories"
+          >
+        </div>
+        <div class="table-scroll">
+          <table id="repos-overview-table">
+            <thead>
+              <tr>
+                <th data-sort="name">Repository</th>
+                <th>Language</th>
+                <th class="num sorted-desc" data-sort="stars">Stars</th>
+                <th class="num" data-sort="forks">Forks</th>
+                <th class="num" data-sort="downloads">Downloads</th>
+                <th class="num" data-sort="views">Views</th>
+                <th class="num" data-sort="clones">Clones</th>
+              </tr>
+            </thead>
+            <tbody id="repos-overview-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="flasher-table-section" class="card section-card" hidden>
+        <div class="section-header">
+          <h2>ESP32 Web Flasher Installs</h2>
+        </div>
+        <div class="table-scroll">
+          <table id="flasher-table">
+            <thead>
+              <tr>
+                <th>Repository</th>
+                <th class="num">Total Flashes</th>
+                <th class="num">Versions</th>
+              </tr>
+            </thead>
+            <tbody id="flasher-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tables-two-col">
+        <article class="card">
+          <div class="section-header">
+            <h2>Top Referrers</h2>
+          </div>
+          <div class="table-scroll">
+            <table id="referrers-table">
+              <thead>
+                <tr>
+                  <th>Referrer</th>
+                  <th class="num">Views</th>
+                  <th class="num">Unique</th>
+                </tr>
+              </thead>
+              <tbody id="referrers-body"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="section-header">
+            <h2>Popular Paths</h2>
+          </div>
+          <div class="table-scroll">
+            <table id="paths-table">
+              <thead>
+                <tr>
+                  <th>Path</th>
+                  <th class="num">Views</th>
+                  <th class="num">Unique</th>
+                </tr>
+              </thead>
+              <tbody id="paths-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section id="releases-section" class="card section-card">
+        <div class="section-header">
+          <h2>Releases</h2>
+        </div>
+        <div class="table-scroll">
+          <table id="releases-table">
+            <thead>
+              <tr>
+                <th>Release</th>
+                <th>Repository</th>
+                <th>Published</th>
+                <th class="num">Downloads</th>
+                <th class="num">Assets</th>
+              </tr>
+            </thead>
+            <tbody id="releases-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>gh-stats &middot; Catppuccin Mocha / Latte Analytics Dashboard</span>
+  </footer>
+</body>
+</html>

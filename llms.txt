@@ -1,0 +1,37 @@
+# gh-stats
+
+> Zero-build static GitHub Pages analytics dashboard styled with Catppuccin Mocha and Latte, backed by a uv-managed Python collector and an optional Cloudflare Worker + D1 ESP32 Web Flasher tracker.
+
+Static frontend (`index.html`, `style.css`, `app.js`) reads `data/stats.json` (plain JSON or PBKDF2-SHA256 / AES-256-GCM encrypted). Python scripts (`scripts/collect.py`, `scripts/mock_data.py`, `scripts/add_repo.py`) run via `uv` and `Taskfile.yml`.
+
+## Documentation
+
+- [README](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/README.md): Overview, setup, GitHub Actions secrets, and Cloudflare Worker instructions
+- [AGENTS](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/AGENTS.md): Repository architecture, tooling rules, and agent workflow conventions
+- [Design System](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/.agents/design.md): Catppuccin Mocha/Latte design tokens, typography, and component specs
+- [Project Rules](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/.agents/rules/gh-stats-rules.md): Project invariants for frontend, data contract, tasks, and secrets
+
+## Source
+
+- [Frontend Markup](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/index.html): Static HTML layout and unlock modal
+- [Frontend Styles](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/style.css): Catppuccin Mocha and Latte theme tokens and responsive grid
+- [Frontend App](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/app.js): Chart.js visualizations, sortable table, client-side AES-GCM decryption, and URL sync
+- [Analytics Collector](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/scripts/collect.py): GitHub API collector, star backfill, history merger, and payload encryption
+- [Mock Data Generator](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/scripts/mock_data.py): Deterministic sample `data/stats.json` generator for local previews
+- [Add Repo Helper](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/scripts/add_repo.py): CLI helper to validate, deduplicate, and add repositories to `config.json`
+- [Flasher Worker](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/worker/src/index.js): Cloudflare Worker handling `POST /event` and authenticated `GET /stats`
+- [Flasher Schema](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/worker/schema.sql): Cloudflare D1 SQLite schema for daily flash counts
+
+## Automation
+
+- [Taskfile](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/Taskfile.yml): Task runner definitions (`setup`, `collect`, `mock`, `add-repo`, `serve`, `test`, `lint`, `llms`, `docker:*`, `worker:*`)
+- [Config](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/config.json): Repository discovery settings and explicit target list
+- [Collect Workflow](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/.github/workflows/collect.yml): Daily scheduled GitHub Actions analytics collection
+- [Pages Workflow](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/.github/workflows/pages.yml): Split build and deploy GitHub Pages workflow
+- [Test Workflow](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/.github/workflows/test.yml): CI workflow running pytest and Playwright E2E tests
+
+## Optional
+
+- [Skills Catalog](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/.agents/skills_catalog.md): Repository-local Antigravity skills (`add-repo`, `collect-stats`, `test-fix`)
+- [Python Manifest](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/pyproject.toml): Python 3.12+ dependencies and pytest configuration
+- [License](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/LICENSE): Apache License 2.0

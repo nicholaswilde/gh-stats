@@ -1,0 +1,2 @@
+# Copy to worker/.dev.vars for local `wrangler dev` testing (gitignored)
+STATS_API_TOKEN=replace-with-local-dev-token

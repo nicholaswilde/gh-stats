@@ -11,6 +11,7 @@ Refresh `data/stats.json` with live GitHub/flasher metrics or deterministic mock
 ## Workflow
 
 1. **Collect Live Data** (requires `GH_STATS_TOKEN`; optional `DASHBOARD_PASSPHRASE`, `FLASHER_STATS_URL`, `FLASHER_STATS_TOKEN`):
+
    ```bash
    task collect
    # Backfill historical stargazer counts:
@@ -18,11 +19,13 @@ Refresh `data/stats.json` with live GitHub/flasher metrics or deterministic mock
    ```
 
 2. **Generate Mock Data** (no API token required):
+
    ```bash
    task mock
    ```
 
 3. **Preview & Verify**:
+
    ```bash
    task serve   # http://localhost:8000
    task test

@@ -1,0 +1,19 @@
+{
+  "name": "flash-stats",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "vars": {
+    "ALLOWED_ORIGINS": "https://nicholaswilde.io,https://nicholaswilde.github.io",
+    "ALLOWED_OWNER": "nicholaswilde"
+  },
+  // "routes": [
+  //   { "pattern": "flash-stats.nicholaswilde.io", "custom_domain": true }
+  // ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "flash-stats",
+      "database_id": "a7455972-9c43-4459-a290-1e5a79479d45"
+    }
+  ]
+}

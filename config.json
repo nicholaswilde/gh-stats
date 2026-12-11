@@ -1,0 +1,12 @@
+{
+  "title": "gh-stats",
+  "auto_discover": {
+    "enabled": true,
+    "username": "nicholaswilde",
+    "include_private": false,
+    "exclude_forks": true,
+    "exclude_archived": true,
+    "exclude_repos": []
+  },
+  "repos": []
+}

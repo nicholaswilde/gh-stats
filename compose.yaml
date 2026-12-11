@@ -1,0 +1,13 @@
+---
+services:
+  gh-stats:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gh-stats
+    ports:
+      - "8080:80"
+    volumes:
+      - ./data:/usr/share/nginx/html/data:ro
+      - ./config.json:/usr/share/nginx/html/config.json:ro
+    restart: unless-stopped

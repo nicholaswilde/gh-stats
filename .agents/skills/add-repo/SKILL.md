@@ -11,12 +11,15 @@ Onboard `owner/repo` targets into `config.json`.
 ## Workflow
 
 1. **Add Repository**:
+
    ```bash
    task add-repo -- <owner/repo>
    ```
+
    Multiple repos accepted as space-separated args. Script (`scripts/add_repo.py`) validates `owner/repo` format, deduplicates case-insensitively, and sorts `config.json`.
 
 2. **Verify Tests**:
+
    ```bash
    rtk test uv run pytest -v
    ```

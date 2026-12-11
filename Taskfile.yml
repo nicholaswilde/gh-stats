@@ -1,0 +1,157 @@
+---
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: '3'
+
+tasks:
+  default:
+    desc: Print tasks
+    cmds:
+      - task -l
+    silent: true
+
+  setup:
+    desc: Install Python, Node, and Playwright dependencies
+    cmds:
+      - uv sync --dev
+      - npm install
+      - npx playwright install --with-deps chromium
+
+  collect:
+    desc: Collect GitHub and flasher analytics into data/stats.json
+    cmds:
+      - uv run python scripts/collect.py {{.CLI_ARGS}}
+
+  mock:
+    desc: Generate realistic mock data in data/stats.json
+    cmds:
+      - uv run python scripts/mock_data.py {{.CLI_ARGS}}
+
+  add-repo:
+    desc: Add one or more owner/repo entries to config.json
+    cmds:
+      - uv run python scripts/add_repo.py {{.CLI_ARGS}}
+
+  serve:
+    desc: Serve the static dashboard locally on port 8000
+    cmds:
+      - uv run python -m http.server 8000
+
+  test:python:
+    desc: Run Python unit tests with pytest
+    cmds:
+      - uv run pytest -v
+
+  test:e2e:
+    desc: Run Playwright E2E browser tests
+    cmds:
+      - npx playwright test
+
+  test:
+    desc: Run both Python and Playwright E2E tests
+    cmds:
+      - task: test:python
+      - task: test:e2e
+
+  docker:build:
+    desc: Build the Docker image via Docker Compose
+    cmds:
+      - docker compose build
+
+  docker:up:
+    desc: Start the Docker container in detached mode
+    cmds:
+      - docker compose up -d
+
+  docker:down:
+    desc: Stop and remove the Docker container
+    cmds:
+      - docker compose down
+
+  docker:logs:
+    desc: Tail Docker container logs
+    cmds:
+      - docker compose logs -f
+
+  docker:test:
+    desc: Build, verify HTTP 200 on /index.html, and tear down container
+    cmds:
+      - |
+        trap 'docker compose down' EXIT
+        docker compose up -d --build
+        for i in $(seq 1 15); do
+          code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/index.html || true)
+          if [ "$code" = "200" ]; then
+            echo "HTTP 200 OK"
+            exit 0
+          fi
+          sleep 1
+        done
+        echo "Expected HTTP 200 on /index.html, got $code" >&2
+        exit 1
+
+  worker:dev:
+    desc: Start local Wrangler dev server for Cloudflare Worker
+    dir: worker
+    cmds:
+      - npm run dev
+
+  worker:deploy:
+    desc: Deploy Cloudflare Worker via Wrangler
+    dir: worker
+    cmds:
+      - npm run deploy
+
+  lint:md:
+    desc: Lint Markdown files with rumdl
+    cmds:
+      - rumdl check .
+
+  fmt:md:
+    desc: Format Markdown files with rumdl
+    cmds:
+      - rumdl fmt .
+
+  lint:yaml:
+    desc: Lint YAML files with yamllint-rs
+    cmds:
+      - yamllint-rs .
+
+  lint:toml:
+    desc: Lint and check formatting of TOML files with taplo
+    cmds:
+      - taplo lint
+      - taplo fmt --check
+
+  fmt:toml:
+    desc: Format TOML files with taplo
+    cmds:
+      - taplo fmt
+
+  lint:
+    desc: Run Markdown, YAML, and TOML linters
+    cmds:
+      - task: lint:md
+      - task: lint:yaml
+      - task: lint:toml
+
+  llms:
+    desc: Generate llms-full.txt from llms.txt and project Markdown docs
+    cmds:
+      - |
+        {
+          cat llms.txt
+          for f in README.md AGENTS.md .agents/design.md .agents/rules/gh-stats-rules.md .agents/skills_catalog.md; do
+            printf '\n\n---\n\n\043 Source: %s\n\n' "$f"
+            cat "$f"
+          done
+        } > llms-full.txt
+    sources:
+      - llms.txt
+      - README.md
+      - AGENTS.md
+      - .agents/design.md
+      - .agents/rules/gh-stats-rules.md
+      - .agents/skills_catalog.md
+    generates:
+      - llms-full.txt

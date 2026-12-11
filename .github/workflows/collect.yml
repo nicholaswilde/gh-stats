@@ -1,0 +1,75 @@
+---
+name: Collect GitHub Analytics
+
+on:
+  schedule:
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+    inputs:
+      backfill_stars:
+        description: Backfill historical star counts
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: collect-analytics
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sync Python dependencies
+        run: uv sync --frozen
+
+      - name: Run analytics collector
+        env:
+          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          DASHBOARD_PASSPHRASE: ${{ secrets.DASHBOARD_PASSPHRASE }}
+          FLASHER_STATS_URL: ${{ secrets.FLASHER_STATS_URL }}
+          FLASHER_STATS_TOKEN: ${{ secrets.FLASHER_STATS_TOKEN }}
+        run: |
+          if [ "${{ inputs.backfill_stars }}" = "true" ]; then
+            uv run python scripts/collect.py --backfill-stars
+          else
+            uv run python scripts/collect.py
+          fi
+
+      - name: Commit updated stats
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git status --porcelain data/stats.json | grep -q .; then
+            git add data/stats.json
+            git commit -m "chore: update analytics data"
+            git push
+          else
+            echo "No changes to data/stats.json"
+          fi
+
+      - name: Open issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create analytics-alert --color f38ba8 --description "Analytics collection workflow failure" || true
+          open_count=$(gh issue list --label analytics-alert --state open --json number --jq 'length')
+          if [ "$open_count" -eq 0 ]; then
+            gh issue create \
+              --title "Analytics collection failed" \
+              --label "analytics-alert" \
+              --body "The Collect GitHub Analytics workflow run failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi

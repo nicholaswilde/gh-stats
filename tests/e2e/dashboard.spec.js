@@ -1,0 +1,246 @@
+const crypto = require("crypto");
+const { test, expect } = require("@playwright/test");
+
+function buildSampleData() {
+  const historyAlpha = {};
+  const historyBeta = {};
+  const flashDaily = {};
+  const flashAlphaDaily = {};
+
+  for (let i = 1; i <= 40; i += 1) {
+    const day = `2026-01-${String(i).padStart(2, "0")}`;
+    const d = i <= 31 ? day : `2026-02-${String(i - 31).padStart(2, "0")}`;
+    historyAlpha[d] = {
+      stars: 100 + i,
+      forks: 20 + Math.floor(i / 4),
+      open_issues: 3,
+      downloads: 500 + i * 5,
+      views: 100,
+      unique_views: 60,
+      clones: 25,
+      unique_clones: 15,
+    };
+    historyBeta[d] = {
+      stars: 50 + i,
+      forks: 10 + Math.floor(i / 5),
+      open_issues: 1,
+      downloads: 200 + i * 2,
+      views: 50,
+      unique_views: 30,
+      clones: 10,
+      unique_clones: 5,
+    };
+    flashDaily[d] = 4;
+    flashAlphaDaily[d] = 4;
+  }
+
+  return {
+    title: "gh-stats",
+    updated_at: "2026-02-09T00:30:00Z",
+    repos: {
+      "alice/alpha-bot": {
+        full_name: "alice/alpha-bot",
+        description: "ESP32 firmware automation",
+        language: "Python",
+        html_url: "https://github.com/alice/alpha-bot",
+        stars: 140,
+        forks: 30,
+        open_issues: 3,
+        total_downloads: 700,
+        history: historyAlpha,
+        referrers: [{ referrer: "github.com", count: 120, uniques: 80 }],
+        paths: [{ path: "/alice/alpha-bot", title: "Alpha Bot", count: 250, uniques: 140 }],
+        releases: [
+          {
+            tag: "v1.2.0",
+            name: "v1.2.0",
+            published_at: "2026-02-01",
+            downloads: 700,
+            assets: [
+              { name: "alpha-v1.2.0.bin", downloads: 500 },
+              { name: "alpha-v1.2.0.sha256", downloads: 200 },
+            ],
+          },
+        ],
+      },
+      "alice/beta-ui": {
+        full_name: "alice/beta-ui",
+        description: "Dashboard UI toolkit",
+        language: "JavaScript",
+        html_url: "https://github.com/alice/beta-ui",
+        stars: 90,
+        forks: 18,
+        open_issues: 1,
+        total_downloads: 280,
+        history: historyBeta,
+        referrers: [{ referrer: "google.com", count: 60, uniques: 45 }],
+        paths: [{ path: "/alice/beta-ui", title: "Beta UI", count: 130, uniques: 90 }],
+        releases: [
+          {
+            tag: "v0.9.0",
+            name: "v0.9.0",
+            published_at: "2026-01-15",
+            downloads: 280,
+            assets: [{ name: "beta-ui.tar.gz", downloads: 280 }],
+          },
+        ],
+      },
+    },
+    flasher: {
+      total_flashes: 160,
+      daily: flashDaily,
+      by_repo: {
+        "alice/alpha-bot": {
+          total: 160,
+          daily: flashAlphaDaily,
+          versions: { "v1.2.0": 110, "v1.1.0": 50 },
+        },
+      },
+    },
+  };
+}
+
+function encryptEnvelope(data, passphrase) {
+  const salt = crypto.randomBytes(16);
+  const iv = crypto.randomBytes(12);
+  const key = crypto.pbkdf2Sync(passphrase, salt, 250000, 32, "sha256");
+  const cipher = crypto.createCipheriv("aes-256-gcm", key, iv);
+  const encrypted = Buffer.concat([
+    cipher.update(JSON.stringify(data), "utf8"),
+    cipher.final(),
+  ]);
+  const tag = cipher.getAuthTag();
+  return {
+    encrypted: true,
+    title: data.title,
+    updated_at: data.updated_at,
+    kdf: "PBKDF2-SHA256",
+    iterations: 250000,
+    salt: salt.toString("base64"),
+    iv: iv.toString("base64"),
+    ciphertext: Buffer.concat([encrypted, tag]).toString("base64"),
+  };
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.route("https://cdn.jsdelivr.net/**", (route) => route.abort());
+});
+
+test("shows empty state when stats.json returns 404", async ({ page }) => {
+  await page.route("**/data/stats.json", (route) =>
+    route.fulfill({ status: 404, contentType: "application/json", body: "{}" })
+  );
+
+  await page.goto("/");
+  await expect(page.locator("#empty-state")).toBeVisible();
+  await expect(page.locator("#dashboard-main")).toBeHidden();
+});
+
+test("renders plaintext dashboard, filters, sorts, expands, and toggles theme", async ({
+  page,
+}) => {
+  const sample = buildSampleData();
+  await page.route("**/data/stats.json", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify(sample),
+    })
+  );
+
+  await page.goto("/");
+  await expect(page.locator("#dashboard-main")).toBeVisible();
+
+  // KPI totals in default 30d window
+  await expect(page.locator("#kpi-stars-val")).toHaveText("230");
+  await expect(page.locator("#kpi-forks-val")).toHaveText("48");
+  await expect(page.locator("#kpi-downloads-val")).toHaveText("980");
+  await expect(page.locator("#kpi-views-val")).toHaveText("4,500");
+  await expect(page.locator("#kpi-clones-val")).toHaveText("1,050");
+  await expect(page.locator("#kpi-flashes-val")).toHaveText("120");
+
+  // Overview table sorting by name ascending then search filtering
+  await page.locator('#repos-overview-table th[data-sort="name"]').click();
+  await expect(
+    page.locator("#repos-overview-body tr").first().locator(".repo-link-btn")
+  ).toHaveText("alice/alpha-bot");
+
+  await page.locator("#repo-search").fill("beta");
+  await expect(page.locator("#repos-overview-body tr")).toHaveCount(1);
+  await expect(page.locator("#repos-overview-body")).toContainText("alice/beta-ui");
+  await page.locator("#repo-search").fill("");
+
+  // Expand release assets & flasher versions
+  const releaseBtn = page.locator("#releases-body .expand-btn").first();
+  await releaseBtn.click();
+  await expect(page.locator("#release-detail-0")).toBeVisible();
+  await expect(page.locator("#release-detail-0")).toContainText("alpha-v1.2.0.bin");
+
+  const flasherBtn = page.locator("#flasher-table-body .expand-btn").first();
+  await flasherBtn.click();
+  await expect(page.locator("#flasher-detail-0")).toBeVisible();
+  await expect(page.locator("#flasher-detail-0")).toContainText("v1.2.0");
+
+  // Filter by single repo and verify URL sync + KPI update
+  await page.locator("#repo-select").selectOption("alice/beta-ui");
+  await expect(page).toHaveURL(/repo=alice%2Fbeta-ui/);
+  await expect(page.locator("#kpi-stars-val")).toHaveText("90");
+  await expect(page.locator("#repos-overview-section")).toBeHidden();
+
+  // Switch date range to All
+  await page.locator('.range-btn[data-range="all"]').click();
+  await expect(page).toHaveURL(/range=all/);
+  await expect(page.locator("#kpi-views-val")).toHaveText("2,000");
+
+  // Toggle Mocha <-> Latte theme
+  await page.locator("#theme-toggle").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "latte");
+  await expect(page.locator("#theme-toggle")).toHaveText("Mocha Mode");
+  const storedTheme = await page.evaluate(() => localStorage.getItem("gh_stats_theme"));
+  expect(storedTheme).toBe("latte");
+
+  await page.locator("#theme-toggle").click();
+  await expect(page.locator("html")).not.toHaveAttribute("data-theme", "latte");
+});
+
+test("handles encrypted payload unlock, wrong passphrase error, and re-lock", async ({
+  page,
+}) => {
+  const sample = buildSampleData();
+  const envelope = encryptEnvelope(sample, "secret-passphrase");
+
+  await page.route("**/data/stats.json", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify(envelope),
+    })
+  );
+
+  await page.goto("/");
+  await expect(page.locator("#unlock-overlay")).toBeVisible();
+  await expect(page.locator("#dashboard-main")).toBeHidden();
+
+  // Wrong passphrase shows error
+  await page.locator("#passphrase-input").fill("wrong-passphrase");
+  await page.locator("#unlock-btn").click();
+  await expect(page.locator("#unlock-error")).toContainText("Incorrect passphrase");
+  await expect(page.locator("#dashboard-main")).toBeHidden();
+
+  // Correct passphrase unlocks dashboard
+  await page.locator("#passphrase-input").fill("secret-passphrase");
+  await page.locator("#unlock-btn").click();
+  await expect(page.locator("#dashboard-main")).toBeVisible();
+  await expect(page.locator("#unlock-overlay")).toBeHidden();
+  await expect(page.locator("#kpi-stars-val")).toHaveText("230");
+
+  // Lock button re-locks and clears sessionStorage
+  await expect(page.locator("#lock-btn")).toBeVisible();
+  await page.locator("#lock-btn").click();
+  await expect(page.locator("#unlock-overlay")).toBeVisible();
+  await expect(page.locator("#dashboard-main")).toBeHidden();
+  const cached = await page.evaluate(() =>
+    sessionStorage.getItem("gh_stats_passphrase")
+  );
+  expect(cached).toBeNull();
+});

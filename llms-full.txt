@@ -1,0 +1,513 @@
+# gh-stats
+
+> Zero-build static GitHub Pages analytics dashboard styled with Catppuccin Mocha and Latte, backed by a uv-managed Python collector and an optional Cloudflare Worker + D1 ESP32 Web Flasher tracker.
+
+Static frontend (`index.html`, `style.css`, `app.js`) reads `data/stats.json` (plain JSON or PBKDF2-SHA256 / AES-256-GCM encrypted). Python scripts (`scripts/collect.py`, `scripts/mock_data.py`, `scripts/add_repo.py`) run via `uv` and `Taskfile.yml`.
+
+## Documentation
+
+- [README](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/README.md): Overview, setup, GitHub Actions secrets, and Cloudflare Worker instructions
+- [AGENTS](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/AGENTS.md): Repository architecture, tooling rules, and agent workflow conventions
+- [Design System](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/.agents/design.md): Catppuccin Mocha/Latte design tokens, typography, and component specs
+- [Project Rules](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/.agents/rules/gh-stats-rules.md): Project invariants for frontend, data contract, tasks, and secrets
+
+## Source
+
+- [Frontend Markup](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/index.html): Static HTML layout and unlock modal
+- [Frontend Styles](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/style.css): Catppuccin Mocha and Latte theme tokens and responsive grid
+- [Frontend App](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/app.js): Chart.js visualizations, sortable table, client-side AES-GCM decryption, and URL sync
+- [Analytics Collector](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/scripts/collect.py): GitHub API collector, star backfill, history merger, and payload encryption
+- [Mock Data Generator](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/scripts/mock_data.py): Deterministic sample `data/stats.json` generator for local previews
+- [Add Repo Helper](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/scripts/add_repo.py): CLI helper to validate, deduplicate, and add repositories to `config.json`
+- [Flasher Worker](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/worker/src/index.js): Cloudflare Worker handling `POST /event` and authenticated `GET /stats`
+- [Flasher Schema](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/worker/schema.sql): Cloudflare D1 SQLite schema for daily flash counts
+
+## Automation
+
+- [Taskfile](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/Taskfile.yml): Task runner definitions (`setup`, `collect`, `mock`, `add-repo`, `serve`, `test`, `lint`, `llms`, `docker:*`, `worker:*`)
+- [Config](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/config.json): Repository discovery settings and explicit target list
+- [Collect Workflow](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/.github/workflows/collect.yml): Daily scheduled GitHub Actions analytics collection
+- [Pages Workflow](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/.github/workflows/pages.yml): Split build and deploy GitHub Pages workflow
+- [Test Workflow](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/.github/workflows/test.yml): CI workflow running pytest and Playwright E2E tests
+
+## Optional
+
+- [Skills Catalog](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/.agents/skills_catalog.md): Repository-local Antigravity skills (`add-repo`, `collect-stats`, `test-fix`)
+- [Python Manifest](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/pyproject.toml): Python 3.12+ dependencies and pytest configuration
+- [License](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/LICENSE): Apache License 2.0
+
+
+---
+
+# Source: README.md
+
+# :bar_chart: gh-stats
+
+[![Collect GitHub Analytics](https://img.shields.io/github/actions/workflow/status/nicholaswilde/gh-stats/collect.yml?branch=main&label=collect&style=for-the-badge&logo=github-actions)](https://github.com/nicholaswilde/gh-stats/actions/workflows/collect.yml)
+[![Deploy to GitHub Pages](https://img.shields.io/github/actions/workflow/status/nicholaswilde/gh-stats/pages.yml?branch=main&label=pages&style=for-the-badge&logo=github-actions)](https://github.com/nicholaswilde/gh-stats/actions/workflows/pages.yml)
+[![Test](https://img.shields.io/github/actions/workflow/status/nicholaswilde/gh-stats/test.yml?branch=main&label=test&style=for-the-badge&logo=github-actions)](https://github.com/nicholaswilde/gh-stats/actions/workflows/test.yml)
+[![Task](https://img.shields.io/badge/Task-Enabled-brightgreen?style=for-the-badge&logo=task&logoColor=white)](https://taskfile.dev/#/)
+
+Zero-build static GitHub Pages analytics dashboard styled with Catppuccin Mocha and Latte. Tracks long-term repository stars, forks, release downloads, traffic views/clones, referrers, popular paths, and ESP32 Web Flasher install metrics.
+
+## :sparkles: Features
+
+- **Automatic Repository Discovery**: Discovers owned repositories with fork, archive, and name exclusions alongside explicit entries in `config.json`.
+- **Optional AES-256-GCM Encryption**: Encrypts `data/stats.json` with PBKDF2-SHA256 (250,000 iterations) so private traffic metrics can be unlocked client-side in the browser.
+- **Historical Star Backfill**: Supports `--backfill-stars` to populate historical cumulative star counts from stargazer timestamps.
+- **ESP32 Web Flasher Tracking**: Includes a Cloudflare Worker + D1 backend (`worker/`) to record firmware flash counts by repository and version.
+- **Catppuccin Theme**: Mocha default with persistent Latte light-mode toggle, sortable/searchable overview table, expandable release assets and flasher versions, period-over-period KPI deltas, and URL state sync.
+
+## :rocket: Quick Start
+
+```bash
+# Install Python, Node, and Playwright dependencies
+task setup
+
+# Generate mock analytics data
+task mock
+
+# Serve dashboard locally on http://localhost:8000
+task serve
+
+# Run Python and Playwright tests
+task test
+```
+
+## :hammer_and_wrench: Task Commands
+
+- `task setup` — Install `uv`, `npm`, and Playwright Chromium dependencies.
+- `task mock` — Generate sample data in `data/stats.json`.
+- `task collect` — Run `scripts/collect.py` (pass `-- --backfill-stars` to backfill stars).
+- `task add-repo -- owner/repo` — Add repositories to `config.json`.
+- `task serve` — Serve the dashboard locally at `http://localhost:8000`.
+- `task test` — Run `pytest` and Playwright E2E tests.
+- `task lint` — Run Markdown (`rumdl`), YAML (`yamllint-rs`), and TOML (`taplo`) linters.
+- `task llms` — Regenerate `llms-full.txt` from `llms.txt` and project Markdown docs.
+- `task docker:up` / `task docker:down` / `task docker:test` — Build, run, and test the `nginx:alpine` container on port `8080`.
+- `task worker:dev` / `task worker:deploy` — Run or deploy the Cloudflare Worker.
+
+## :gear: GitHub Actions & Pages Setup
+
+1. Enable **Settings → Pages → Source: GitHub Actions**.
+2. Add repository secrets as needed:
+   - `GH_STATS_TOKEN`: Personal Access Token with `repo` (or `public_repo` + push access for traffic metrics) scope.
+   - `DASHBOARD_PASSPHRASE` *(optional)*: Passphrase to encrypt `data/stats.json`.
+   - `FLASHER_STATS_URL` *(optional)*: Worker `/stats` endpoint URL.
+   - `FLASHER_STATS_TOKEN` *(optional)*: Bearer token matching `STATS_API_TOKEN` on the Worker.
+3. Update `config.json` with your username or run `task add-repo -- owner/repo`.
+
+## :cloud: Cloudflare Worker Setup
+
+Located in [`worker/`](worker/):
+
+```bash
+cd worker
+npm install
+npx wrangler login --device --browser=false
+
+# Create D1 database and apply schema
+npx wrangler d1 create flash-stats
+npx wrangler d1 execute flash-stats --remote --file=./schema.sql
+
+# Local dev vars (gitignored)
+cp .dev.vars.example .dev.vars
+
+# Set production secret token and deploy
+npx wrangler secret put STATS_API_TOKEN
+npx wrangler deploy
+```
+
+### `esp32-web-flasher` Integration
+
+Send flash events from the browser with `navigator.sendBeacon`:
+
+```javascript
+navigator.sendBeacon(
+  "https://flash-stats.nicholaswilde.io/event",
+  JSON.stringify({ repo: "nicholaswilde/esp32-web-flasher", version: "v1.4.2" })
+);
+```
+
+## :robot: AI Context
+
+- [llms.txt](llms.txt) — Concise LLM index per the [llmstxt.org](https://llmstxt.org/) specification.
+- [llms-full.txt](llms-full.txt) — Consolidated full-text Markdown documentation generated by `task llms`.
+
+## :handshake: Contributing
+
+Contributions, issues, and feature requests are welcome via GitHub Issues and Pull Requests. Run `task test` and `task lint` before submitting changes.
+
+## :balance_scale: License
+
+​[Apache License 2.0](LICENSE)
+
+## :writing_hand: Author
+
+​This project was started in 2026 by [Nicholas Wilde][2].
+
+[2]: <https://github.com/nicholaswilde/>
+
+
+---
+
+# Source: AGENTS.md
+
+# gh-stats
+
+Zero-build static GitHub Pages analytics dashboard (`index.html`, `app.js`, `style.css`, Catppuccin Mocha/Latte, [design spec](.agents/design.md)) consuming `data/stats.json`. Python collector (`scripts/collect.py`, `scripts/mock_data.py`, `scripts/add_repo.py`) managed by `uv` (`pyproject.toml`, `uv.lock`) with optional AES-256-GCM encryption + Cloudflare Worker/D1 flasher backend (`worker/`). Task runner: `Taskfile.yml` (`task test`, `task mock`, `task collect`, `task serve`, `task lint`, `task llms`). LLM context index: `llms.txt` and generated `llms-full.txt`.
+
+<!-- rtk-begin -->
+## RTK Command Guidelines
+
+- **Git Operations**: Prefix `git` commands with `rtk` (e.g., `rtk git status`, `rtk git diff`, `rtk git log`, `rtk git commit`, `rtk git push`).
+- **GitHub CLI**: Prefix `gh` commands with `rtk` and pipe to `cat` (e.g., `rtk gh issue list | cat`, `rtk gh pr status | cat`). Always pipe to bypass interactive pagers.
+- **File & Directory Inspection**: Use `rtk ls`, `rtk tree`, `rtk find`, `rtk fd`, or `rtk read` when listing or reading files for token-optimized output.
+- **Searching**: Use `rtk rg` or `rg` (ripgrep) for line search pattern matching to save tokens.
+- **Node/JS Tools**: Prefix `npx` with `rtk` (`rtk npx <cmd>`).
+- **Ripwire Operations**: Prefix `ripwire` commands with `rtk` (e.g., `rtk ripwire <dir> --for="<task>"`). Always invoke via CLI, never register or use MCP.
+- **Python & UV Operations**: Prefix Python scripts and commands with `uv run`, and prefix `uv` commands with `rtk` (e.g., `rtk uv run <script.py>`, `rtk uv run <command>`, `rtk uv add`, `rtk uv sync`). Never run bare `python` or bare `uv`.
+- **Build & Test Outputs**: Use `rtk err` or `rtk test` when running build/test commands to filter output to errors/failures only (e.g., `rtk test uv run pytest`).
+- **Exceptions**: Inside `ctx_execute` / `ctx_batch` sandbox code, skip `rtk` (only printed output enters context). Drop `rtk` when exact raw bytes or patch required (`git diff` patch).
+<!-- rtk-end -->
+
+<!-- context-mode-begin -->
+## Context-Mode Routing Guidelines
+
+- **Derive, Do Not Dump**: Do NOT use `ctx_execute` (with or without `file`) to dump whole file or full config. Print only specific value, matches, count, or known line range needed.
+- **Tool Call Surface**: When using MCP wrappers, call `call_mcp_tool` with `ServerName: "context-mode_context-mode"` (or `"context-mode"`) and `ToolName: "ctx_execute"`, `"ctx_batch"`, `"ctx_index"`, `"ctx_search"`, `"ctx_resume"`, `"ctx_stats"`, or `"ctx_doctor"`.
+- **Plugin MCP Server**: Retain plugin MCP server; do not duplicate `context-mode` in `mcp_config.json`.
+- **Mandatory Routing**:
+  - For analyze/count/filter/compare/search/parse/transform tasks, write code with `ctx_execute` and print only final answer.
+  - For analyzing/exploring inside file, use `ctx_execute` with `file` param (pass absolute path if MCP CWD differs from repo root). Use native `read_file` only when editing requires exact bytes or small known range.
+  - Use `ctx_batch` for multi-command repository reconnaissance.
+  - Use `ctx_execute` for shell commands whose output may exceed short fixed answer.
+  - Use `ctx_index` (`url`) for web content, then `ctx_search` to query it.
+  - Return only derived answers, concise summaries, selected snippets, or file paths.
+<!-- context-mode-end -->
+
+<!-- ponytail-begin -->
+## Ponytail (Lazy Senior Dev Mode) Guidelines
+
+- **Stop at first rung that holds**:
+  1. Need to build at all? (YAGNI)
+  2. Already in codebase? Reuse existing helpers/utils/patterns.
+  3. Stdlib does it? Use it.
+  4. Native platform feature covers it? Use it.
+  5. Installed dependency solves it? Use it.
+  6. Can be one line? One line.
+  7. Only then: write minimum working code.
+- **Bug fix = root cause, not symptom**: Fix shared function/path rather than individual callers.
+- **Rules**:
+  - No unrequested abstractions, boilerplate, or avoidable dependencies.
+  - Deletion over addition. Boring over clever. Fewest files possible.
+  - Shortest working diff wins once problem understood.
+  - Mark deliberate simplifications cutting real corner with `ponytail:` comment naming ceiling and upgrade path.
+  - Ensure logic leaves behind ONE runnable check (assert-based demo/self-check or small test file). Trivial one-liners need none.
+<!-- ponytail-end -->
+
+<!-- caveman-begin -->
+## Caveman Guidelines
+
+Respond terse like smart caveman. All technical substance stay. Only fluff die.
+
+Rules:
+
+- Drop: articles (a/an/the), filler (just/really/basically), pleasantries, hedging.
+- Fragments OK. Short synonyms. Technical terms exact. Code unchanged.
+- Pattern: [thing] [action] [reason]. [next step].
+- Not: "Sure! I'd be happy to help you with that."
+- Yes: "Bug in auth middleware. Fix:"
+
+Switch level: /caveman lite|full|ultra|wenyan
+Stop: "stop caveman" or "normal mode"
+
+Auto-Clarity: drop caveman for security warnings, irreversible actions, user confused. Resume after.
+
+Boundaries: code/commits/PRs written normal.
+<!-- caveman-end -->
+
+<!-- codegraph-begin -->
+## CodeGraph
+
+In repositories indexed by CodeGraph (`.codegraph/` directory exists at repo root), reach for it BEFORE grep/find or reading files when exploring code:
+
+- **MCP tool**: `codegraph_explore` answers source + call path + blast radius in one call. Dynamic-dispatch hops included. Name file or symbol in query to read current line-numbered source.
+- **Shell**: `codegraph explore "<symbol names or question>"`.
+
+If no `.codegraph/` directory exists, skip CodeGraph entirely.
+<!-- codegraph-end -->
+
+<!-- serena-begin -->
+## Serena Semantic Navigation & LSP Integration
+
+Use Serena (`serena`) MCP tools for semantic navigation, AST symbol inspection, LSP diagnostics, and project memories:
+
+1. **Map first**: Call `get_symbols_overview` on target file instead of reading entire file.
+2. **Read target symbol only**: Call `find_symbol` with `include_body: true` for target function/class/method.
+3. **Check callers**: Call `find_referencing_symbols` or `find_implementations` before signature or behavior changes.
+4. **Edit by symbol**: Use `replace_symbol_body`, `insert_after_symbol`, `insert_before_symbol`, or `rename_symbol`. Use standard edit for small tweaks or non-code files.
+5. **Verify diagnostics**: Call `get_diagnostics_for_file` after edits to catch LSP errors before full test run.
+<!-- serena-end -->
+
+<!-- headroom-begin -->
+## Headroom MCP (Context Window Compression)
+
+Use Headroom (`headroom`) MCP tools to manage context window consumption on large payloads:
+
+- `headroom_compress`: Shrink large tool outputs or raw data.
+- `headroom_retrieve`: Retrieve original content by hash if specific details needed.
+- `headroom_stats`: Monitor headroom cache usage.
+<!-- headroom-end -->
+
+<!-- ripwire-begin -->
+## Ripwire CLI Guidelines
+
+Use `ripwire` CLI (prefixed with `rtk ripwire`) for AST codebase mapping, call graphs, blast radius, and structural queries:
+
+- **CLI First**: Always invoke `rtk ripwire <dir> [flags]` via CLI; do NOT use MCP server.
+- **Task Orientation**: `rtk ripwire <dir> --for="<task>"` for ranked signatures and bodies.
+- **Task Bundle**: `rtk ripwire <dir> --pack-task="<task>" --legend=compact`.
+- **Stack Trace / Error**: `rtk ripwire <dir> --from-trace=FILE --legend=compact` (`-` for stdin).
+- **Call Graph**: `rtk ripwire <dir> --callers=SYM`, `--callees=SYM`, `--uses=SYM`.
+- **Blast Radius**: `rtk ripwire <dir> --impact=SYM --legend=compact` before changing shared code.
+- **Quality Delta & Gate**: `rtk ripwire <dir> --quality-delta --legend=compact` and `--test-gate --legend=compact`.
+- **Atomic Edits**: `rtk ripwire <dir> --replace-symbol-body=SYM --edit-payload=FILE` without whole-file re-reading.
+<!-- ripwire-end -->
+
+<!-- context7-begin -->
+## Context7 Live Docs CLI (`ctx7`)
+
+Use `ctx7` CLI inside `ctx_execute` (`language: "shell"`) FIRST for library, framework, SDK, and GitHub-indexed project docs before `search_web`:
+
+- **CLI Only**: Invoke `ctx7` (`npx -y ctx7@latest` fallback); no MCP server.
+- **One-Step Search**: `ctx7 search "<query>" --library <name> [--library-version <ver>]`.
+- **Resolve + Query**: `ctx7 library <name> "<query>"` -> `ctx7 docs <libraryId> "<query>"`.
+- **Source / Upgrades**: `ctx7 code <libraryId> "<pattern>"`, `ctx7 get-upgrade-guide <libraryId> <from> [to]`.
+- **Boundary**: Use `ctx_index` (`url`) for arbitrary URLs; `search_web` only if `ctx7` has no match.
+<!-- context7-end -->
+
+<!-- ripgrep-guidelines-begin -->
+## Ripgrep Guidelines
+
+- **Pattern Searching**: Always use `rg` (ripgrep) or `rtk rg` instead of standard `grep` to search text inside files quickly and save token output.
+- **Scope**: Use `-t py` for Python files, `-t js` for JS files, `-l` for file listing, keep context small (`-C 1`).
+<!-- ripgrep-guidelines-end -->
+
+<!-- taplo-rules-begin -->
+## Taplo TOML Rules
+
+- **Format**: Run `rtk taplo fmt` to format TOML files in-place (`pyproject.toml`).
+- **Validation**: Run `rtk taplo lint` to validate TOML syntax and schema.
+<!-- taplo-rules-end -->
+
+<!-- uv-rules-begin -->
+## Python Tooling & Execution with `uv`
+
+Always use `uv` to manage Python dependencies, run workflows, execute scripts, and invoke CLI tools:
+
+- Prefix all Python commands and scripts with `uv run` or `rtk uv run` (e.g., `rtk uv run pytest`, `rtk uv run scripts/collect.py`). Never run bare `python`, `pip`, or bare `uv`.
+- Always keep `uv.lock` and `pyproject.toml` up-to-date and in sync whenever project dependencies or configurations change. Run `rtk uv lock` or `rtk uv sync` after modifying dependencies.
+- Run tests with `rtk test uv run pytest -v` or `task test`.
+<!-- uv-rules-end -->
+
+<!-- issue-management-begin -->
+## GitHub Issue Management
+
+When creating or updating GitHub issues, adhere to naming and labeling scheme:
+
+- **Features**: Prefix title with `[feat]:` (followed by a space) and apply `enhancement` label.
+- **Bugs**: Prefix title with `[bug]:` (followed by a space) and apply `bug` label.
+- **Commit Closing**: GitHub issues only close automatically when commits containing `Fixes #<number>` are pushed to remote repository.
+<!-- issue-management-end -->
+
+<!-- sensitive-information-protection-begin -->
+## Sensitive Information Protection
+
+NEVER commit or stage sensitive personal, financial, or security data to repository:
+
+1. **Secrets & Credentials**: Never commit `.env` files, `worker/.dev.vars`, API keys, bearer tokens, passphrases, or private encryption keys.
+2. **Explicit Staging**: Never use `git add .` or `git add -A` when untracked secret/config files exist; stage explicitly by name and review `rtk git diff --staged`.
+<!-- sensitive-information-protection-end -->
+
+
+---
+
+# Source: .agents/design.md
+
+---
+version: alpha
+name: gh-stats
+description: >-
+  Zero-build static GitHub Pages analytics dashboard using Catppuccin Mocha
+  (default dark) and Catppuccin Latte (light toggle), system-ui typography,
+  subtle card borders, and 12px card radii.
+colors:
+  primary: "#cba6f7"
+  secondary: "#89b4fa"
+  tertiary: "#a6e3a1"
+  neutral: "#1e1e2e"
+  mantle: "#181825"
+  crust: "#11111b"
+  surface0: "#313244"
+  surface1: "#45475a"
+  surface2: "#585b70"
+  overlay0: "#6c7086"
+  text: "#cdd6f4"
+  subtext1: "#bac2de"
+  subtext0: "#a6adc8"
+  yellow: "#f9e2af"
+  peach: "#fab387"
+  red: "#f38ba8"
+  teal: "#94e2d5"
+  lavender: "#b4befe"
+  latte-base: "#eff1f5"
+  latte-mantle: "#e6e9ef"
+  latte-crust: "#dce0e8"
+  latte-surface0: "#ccd0da"
+  latte-surface1: "#bcc0cc"
+  latte-text: "#4c4f69"
+  latte-primary: "#8839ef"
+typography:
+  h1:
+    fontFamily: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif
+    fontSize: 21.6px
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: -0.01em
+  h2:
+    fontFamily: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 1.3
+  kpi-value:
+    fontFamily: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif
+    fontSize: 29.6px
+    fontWeight: 700
+    lineHeight: 1.15
+  body-md:
+    fontFamily: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.5
+  caption:
+    fontFamily: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif
+    fontSize: 12.8px
+    fontWeight: 400
+    lineHeight: 1.4
+rounded:
+  sm: 4px
+  md: 8px
+  lg: 12px
+  full: 9999px
+spacing:
+  xs: 4px
+  sm: 8px
+  md: 16px
+  lg: 24px
+  xl: 32px
+components:
+  button:
+    backgroundColor: "{colors.surface0}"
+    textColor: "{colors.text}"
+    borderColor: "{colors.surface1}"
+    borderRadius: "{rounded.md}"
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.crust}"
+    borderColor: "{colors.primary}"
+    borderRadius: "{rounded.md}"
+  kpi-card:
+    backgroundColor: "{colors.mantle}"
+    textColor: "{colors.text}"
+    borderColor: "{colors.surface0}"
+    borderRadius: "{rounded.lg}"
+    padding: "{spacing.md}"
+  panel:
+    backgroundColor: "{colors.mantle}"
+    textColor: "{colors.text}"
+    borderColor: "{colors.surface0}"
+    borderRadius: "{rounded.lg}"
+    padding: "{spacing.lg}"
+  control:
+    backgroundColor: "{colors.surface0}"
+    textColor: "{colors.text}"
+    borderColor: "{colors.surface1}"
+    borderRadius: "{rounded.md}"
+---
+
+## Overview
+
+`gh-stats` is a zero-build static analytics dashboard for GitHub repositories and ESP32 Web Flasher installs. The interface balances dense operational telemetry with calm readability by pairing Catppuccin surfaces, clear typographic hierarchy, and color-coded KPI accents.
+
+## Colors
+
+Catppuccin Mocha is the default palette (`:root` in `style.css`), with Catppuccin Latte applied via `[data-theme="latte"]` and persisted in `localStorage`.
+
+- **Surfaces**: `base` (`#1e1e2e`), `mantle` (`#181825`) for cards/panels, `surface0` (`#313244`) for interactive controls, and `crust` (`#11111b`) for high-contrast text on primary buttons.
+- **Foregrounds**: `text` (`#cdd6f4`) for primary data and headings, `subtext1` / `subtext0` for labels and metadata, meeting WCAG AA contrast against `base` and `mantle`.
+- **Accents & KPI Semantics**: `mauve` (`#cba6f7`) primary action and focus ring, `yellow` (`#f9e2af`) stars, `blue` (`#89b4fa`) forks, `peach` (`#fab387`) downloads, `green` (`#a6e3a1`) positive deltas/views, `teal` (`#94e2d5`) clones, `red` (`#f38ba8`) negative deltas/errors.
+
+## Typography
+
+The dashboard uses the native `system-ui` sans-serif stack (`system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`) for instant zero-build rendering with no external font requests.
+
+- **Headings**: Header title at `1.35rem` (`~21.6px`), panel titles at `1rem`.
+- **KPIs**: Large tabular numbers (`1.85rem`, weight `700`) paired with compact `0.82rem` labels and delta pills.
+- **Body & Controls**: `0.875rem`–`0.9rem` for controls, tables, and buttons; `0.8rem` for muted timestamps and captions.
+
+## Layout
+
+- **Max Width**: Centered `.container` and `.header-inner` capped at `1320px` with `1.5rem` (`24px`) outer padding.
+- **Sections**: Sticky/clean top header with brand + filter controls (`repo-select`, date range pill group, theme toggle, lock button), followed by the KPI grid, responsive Chart.js visualization grid, sortable repository overview table, and expandable detail panels.
+
+## Elevation & Depth
+
+Depth relies on tonal separation (`base` vs. `mantle` vs. `surface0`), `1px solid` hairline borders (`--surface0` / `--surface1`), and a subtle `--shadow` (`0 8px 24px rgba(0, 0, 0, 0.25)`) on elevated cards and modals.
+
+## Shapes
+
+- **Cards & Panels**: `--radius` (`12px`) with `3px` colored top accent borders on KPI cards.
+- **Interactive Controls & Buttons**: `8px` (`--rounded-md`) on selects, inputs, and buttons; `6px` on nested segmented range buttons; `4px` on inline code badges.
+
+## Components
+
+- **KPI Cards (`.kpi-card`)**: `mantle` background, `surface0` border, `3px` semantic top accent bar, metric value, and period-over-period delta badge.
+- **Controls (`.control-select`, `.control-input`, `.range-group`)**: `surface0` fill, `surface1` border, `2px solid var(--mauve)` `:focus` / `:focus-visible` outline.
+- **Buttons (`.btn`, `.btn-primary`, `.btn-danger`)**: `8px` radius, `0.45rem 0.8rem` padding, `mauve` fill for primary unlock/submit actions and `red` outline/hover fill for re-lock/destructive actions.
+- **Unlock Card (`.unlock-card`)**: Centered `480px` max-width card for client-side PBKDF2-SHA256 + AES-GCM decryption of encrypted `data/stats.json` payloads.
+
+## Do's and Don'ts
+
+- **Do** use CSS custom properties from `style.css` (`--base`, `--mantle`, `--surface0`, `--text`, `--mauve`, etc.) so Mocha and Latte themes stay synchronized.
+- **Do** preserve keyboard focus outlines (`--mauve`) and ARIA labels on interactive controls.
+- **Don't** introduce external CSS frameworks, custom web-font downloads, or build steps.
+- **Don't** hardcode ad-hoc hex colors or inline styles in `app.js` or `index.html`.
+
+
+---
+
+# Source: .agents/rules/gh-stats-rules.md
+
+# gh-stats Project Rules
+
+- **Zero-Build Static Frontend**: `index.html`, `app.js`, `style.css` served directly; no bundlers, transpilers, or build steps. Default theme Catppuccin Mocha with Latte toggle.
+- **Data Contract**: Dashboard consumes `data/stats.json` (plain JSON or AES-256-GCM encrypted with PBKDF2-SHA256 250,000 iterations). Repository discovery and explicit targets live in `config.json`.
+- **Task Automation**: Use `Taskfile.yml` tasks (`task collect`, `task mock`, `task add-repo -- owner/repo`, `task serve`, `task test`, `task docker:test`, `task worker:dev`, `task worker:deploy`) and prefix Python commands with `rtk uv run`.
+- **Secrets Hygiene**: Never commit `.env`, `worker/.dev.vars`, `GH_STATS_TOKEN`, `DASHBOARD_PASSPHRASE`, or `FLASHER_STATS_TOKEN`.
+- **GitHub Pages Workflow**: Keep `.github/workflows/pages.yml` split into separate `build` and `deploy` jobs.
+
+
+---
+
+# Source: .agents/skills_catalog.md
+
+# Agent Skills Catalog
+
+Catalog of Antigravity agent skills available in `gh-stats`.
+
+| Skill | Description | Task / Command |
+|---|---|---|
+| [`add-repo`](skills/add-repo/SKILL.md) | Add one or more `owner/repo` entries to `config.json` and verify with pytest | `task add-repo -- owner/repo` |
+| [`collect-stats`](skills/collect-stats/SKILL.md) | Collect live GitHub/flasher analytics or generate mock data into `data/stats.json` | `task collect` / `task mock` |
+| [`test-fix`](skills/test-fix/SKILL.md) | Run Python pytest and Playwright E2E suites and fix regressions | `task test` |

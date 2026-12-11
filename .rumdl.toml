@@ -1,0 +1,10 @@
+[global]
+respect-gitignore = true
+exclude = [".git", "node_modules", ".venv", "_site"]
+disable = ["MD013", "MD033", "MD041"]
+
+[MD007]
+indent = 2
+
+[MD024]
+siblings-only = true

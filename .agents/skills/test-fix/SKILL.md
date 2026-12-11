@@ -11,10 +11,13 @@ Run full Python unit and Playwright E2E test suites and resolve regressions.
 ## Workflow
 
 1. **Run Full Suite**:
+
    ```bash
    rtk test task test
    ```
+
    Or target individually:
+
    ```bash
    rtk test task test:python   # uv run pytest -v
    rtk test task test:e2e      # npx playwright test
