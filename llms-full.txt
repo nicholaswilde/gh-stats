@@ -113,9 +113,22 @@ npx wrangler d1 execute flash-stats --remote --file=./schema.sql
 # Local dev vars (gitignored)
 cp .dev.vars.example .dev.vars
 
-# Set production secret token and deploy
-npx wrangler secret put STATS_API_TOKEN
+# Deploy Worker
 npx wrangler deploy
+```
+
+### Shared API Token (`STATS_API_TOKEN`)
+
+`STATS_API_TOKEN` is a self-generated shared secret (not issued by Cloudflare or GitHub). The Worker validates `GET /stats` against `STATS_API_TOKEN`, and `scripts/collect.py` sends `FLASHER_STATS_TOKEN` in the `Authorization: Bearer` header—both must match.
+
+From the repository root, generate a random token and upload it to both Cloudflare and GitHub Actions:
+
+```bash
+TOKEN=$(openssl rand -hex 32)
+printf '%s' "$TOKEN" | (cd worker && npx wrangler secret put STATS_API_TOKEN)
+printf '%s' "$TOKEN" | gh secret set FLASHER_STATS_TOKEN --repo nicholaswilde/gh-stats
+gh secret set FLASHER_STATS_URL --repo nicholaswilde/gh-stats --body "https://flash-stats.nicholaswilde.io/stats"
+unset TOKEN
 ```
 
 ### `esp32-web-flasher` Integration
