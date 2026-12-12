@@ -1,4 +1,4 @@
-# :bar_chart: gh-stats
+# :bar_chart: GitHub Stats :star:
 
 [![Collect GitHub Analytics](https://img.shields.io/github/actions/workflow/status/nicholaswilde/gh-stats/collect.yml?branch=main&label=collect&style=for-the-badge&logo=github-actions)](https://github.com/nicholaswilde/gh-stats/actions/workflows/collect.yml)
 [![Deploy to GitHub Pages](https://img.shields.io/github/actions/workflow/status/nicholaswilde/gh-stats/pages.yml?branch=main&label=pages&style=for-the-badge&logo=github-actions)](https://github.com/nicholaswilde/gh-stats/actions/workflows/pages.yml)
