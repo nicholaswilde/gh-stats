@@ -13,6 +13,8 @@ worker/.dev.vars
 .codegraph/
 .serena/
 .rumdl_cache/
+.coverage
+coverage.lcov
 *.md
 llms.txt
 llms-full.txt

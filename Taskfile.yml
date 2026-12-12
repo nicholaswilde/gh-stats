@@ -38,9 +38,9 @@ tasks:
       - uv run python -m http.server -d public 8000
 
   test:python:
-    desc: Run Python unit tests with pytest
+    desc: Run Python unit tests with pytest and coverage
     cmds:
-      - uv run pytest -v
+      - uv run pytest -v --cov=scripts --cov-report=term --cov-report=lcov
 
   test:e2e:
     desc: Run Playwright E2E browser tests
@@ -52,6 +52,12 @@ tasks:
     cmds:
       - task: test:python
       - task: test:e2e
+
+  coveralls:
+    desc: Upload coverage to coveralls.io (requires COVERALLS_REPO_TOKEN in .env)
+    dotenv: ['.env']
+    cmds:
+      - uv run coveralls
 
   docker:build:
     desc: Build the Docker image via Docker Compose

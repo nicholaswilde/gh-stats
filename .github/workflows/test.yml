@@ -39,7 +39,7 @@ jobs:
         run: uv sync --dev
 
       - name: Run Python tests
-        run: uv run pytest -v --cov=scripts
+        run: uv run pytest -v --cov=scripts --cov-report=term --cov-report=lcov
 
       - name: Cache Playwright browsers
         uses: actions/cache@v4
@@ -55,3 +55,9 @@ jobs:
 
       - name: Run Playwright E2E tests
         run: npx playwright test
+
+      - name: Upload coverage to Coveralls
+        uses: coverallsapp/github-action@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          file: coverage.lcov
