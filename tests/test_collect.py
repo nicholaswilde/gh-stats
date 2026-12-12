@@ -2,9 +2,14 @@
 
 from __future__ import annotations
 
+import io
 import json
+import runpy
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -18,8 +23,28 @@ import collect
 import mock_data
 
 
+class _DummyResponse:
+  def __init__(self, body: bytes) -> None:
+    self._body = body
+
+  def __enter__(self) -> _DummyResponse:
+    return self
+
+  def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> bool:
+    return False
+
+  def read(self) -> bytes:
+    return self._body
+
+
+def _clear_collect_env(monkeypatch: pytest.MonkeyPatch) -> None:
+  for var in ("GH_TOKEN", "DASHBOARD_PASSPHRASE", "FLASHER_STATS_URL", "FLASHER_STATS_TOKEN"):
+    monkeypatch.delenv(var, raising=False)
+
+
 def test_filter_discovered_repos() -> None:
   raw = [
+    {"name": "nameless"},
     {"name": "alpha", "full_name": "alice/alpha", "fork": False, "archived": False},
     {"name": "forked", "full_name": "alice/forked", "fork": True, "archived": False},
     {"name": "old", "full_name": "alice/old", "fork": False, "archived": True},
@@ -151,3 +176,622 @@ def test_mock_data_generation(tmp_path: Path) -> None:
 def test_default_paths() -> None:
   assert collect.DEFAULT_OUTPUT_PATH == ROOT_DIR / "public" / "data" / "stats.json"
   assert collect.DEFAULT_CONFIG_PATH == ROOT_DIR / "config.json"
+
+
+def test_add_repo_creates_missing_config_and_main_cli(
+  tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+  cfg_path = tmp_path / "nested" / "config.json"
+  added = add_repo.add_repos(["alice/new"], config_path=cfg_path)
+  assert added == ["alice/new"]
+  created = json.loads(cfg_path.read_text(encoding="utf-8"))
+  assert created == {"title": "GitHub Stats", "repos": ["alice/new"]}
+
+  assert add_repo.main(["--config", str(cfg_path), "alice/second"]) == 0
+  assert "Added: alice/second" in capsys.readouterr().out
+
+  assert add_repo.main(["--config", str(cfg_path), "Alice/Second"]) == 0
+  assert "No new repositories added." in capsys.readouterr().out
+
+
+def test_mock_data_invalid_days(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+  rc = mock_data.main(["--days", "0", "--output", str(tmp_path / "out.json")])
+  assert rc == 1
+  assert "--days must be >= 1" in capsys.readouterr().err
+
+
+def test_api_error_and_utc_today() -> None:
+  err = collect.ApiError(404, "Not Found")
+  assert err.status == 404
+  assert err.message == "Not Found"
+  assert str(err) == "HTTP 404: Not Found"
+
+  today = collect.utc_today()
+  assert len(today) == 10
+  assert today.count("-") == 2
+
+
+def test_encrypt_decrypt_error_cases() -> None:
+  with pytest.raises(ValueError, match="Passphrase must not be empty"):
+    collect.encrypt_payload({}, "")
+
+  with pytest.raises(ValueError, match="Payload is not encrypted"):
+    collect.decrypt_payload({"encrypted": False}, "pw")
+
+  with pytest.raises(ValueError, match="Unsupported KDF"):
+    collect.decrypt_payload({"encrypted": True, "kdf": "scrypt"}, "pw")
+
+
+def test_http_get_json_success_and_headers(monkeypatch: pytest.MonkeyPatch) -> None:
+  captured: list[urllib.request.Request] = []
+
+  def fake_urlopen(req: urllib.request.Request, timeout: int = 30) -> _DummyResponse:
+    captured.append(req)
+    if req.full_url.endswith("/demo"):
+      return _DummyResponse(b'{"ok": true}')
+    return _DummyResponse(b"")
+
+  monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+
+  res = collect.http_get_json("/repos/alice/demo", token="secret", is_github=True)
+  assert res == {"ok": True}
+  req = captured[0]
+  assert req.full_url == "https://api.github.com/repos/alice/demo"
+  assert req.get_header("Authorization") == "Bearer secret"
+  assert req.get_header("X-github-api-version") == collect.API_VERSION
+
+  res_empty = collect.http_get_json(
+    "https://worker.example/stats",
+    token=None,
+    accept="application/json",
+    is_github=False,
+  )
+  assert res_empty is None
+  req2 = captured[1]
+  assert req2.full_url == "https://worker.example/stats"
+  assert req2.get_header("Authorization") is None
+  assert req2.get_header("X-github-api-version") is None
+
+
+def test_http_get_json_errors(monkeypatch: pytest.MonkeyPatch) -> None:
+  def raise_401(req: urllib.request.Request, timeout: int = 30) -> Any:
+    raise urllib.error.HTTPError(
+      req.full_url, 401, "Unauthorized", {}, io.BytesIO(b"bad token")  # type: ignore[arg-type]
+    )
+
+  monkeypatch.setattr(urllib.request, "urlopen", raise_401)
+  with pytest.raises(collect.AuthError, match="Authentication failed"):
+    collect.http_get_json("/repos/alice/demo", token="bad")
+
+  def raise_403(req: urllib.request.Request, timeout: int = 30) -> Any:
+    raise urllib.error.HTTPError(
+      req.full_url, 403, "Forbidden", {}, io.BytesIO(b"rate limited")  # type: ignore[arg-type]
+    )
+
+  monkeypatch.setattr(urllib.request, "urlopen", raise_403)
+  with pytest.raises(collect.ApiError) as exc_info:
+    collect.http_get_json("/repos/alice/demo")
+  assert exc_info.value.status == 403
+  assert "rate limited" in exc_info.value.message
+
+  def raise_url_err(req: urllib.request.Request, timeout: int = 30) -> Any:
+    raise urllib.error.URLError("dns error")
+
+  monkeypatch.setattr(urllib.request, "urlopen", raise_url_err)
+  with pytest.raises(collect.ApiError) as url_exc:
+    collect.http_get_json("/repos/alice/demo")
+  assert url_exc.value.status == 0
+  assert "dns error" in url_exc.value.message
+
+
+def test_github_get_paginated(monkeypatch: pytest.MonkeyPatch) -> None:
+  calls: list[str] = []
+
+  def fake_http_get(
+    path: str, token: str | None = None, accept: str = "application/vnd.github+json", is_github: bool = True
+  ) -> Any:
+    calls.append(path)
+    if path.startswith("/items?"):
+      if path.endswith("&page=1"):
+        return [{"id": i} for i in range(100)]
+      return [{"id": 100}, {"id": 101}]
+    if path.startswith("/user/repos?affiliation=owner&"):
+      return []
+    return {"not": "a list"}
+
+  monkeypatch.setattr(collect, "http_get_json", fake_http_get)
+
+  items = collect.github_get_paginated("/items", token="tok")
+  assert len(items) == 102
+  assert calls[0] == "/items?per_page=100&page=1"
+  assert calls[1] == "/items?per_page=100&page=2"
+
+  assert collect.github_get_paginated("/user/repos?affiliation=owner", token="tok") == []
+  assert calls[2] == "/user/repos?affiliation=owner&per_page=100&page=1"
+
+  assert collect.github_get_paginated("/non-list") == []
+
+
+def test_discover_repos(monkeypatch: pytest.MonkeyPatch) -> None:
+  called_paths: list[tuple[str, str | None]] = []
+
+  def fake_paginated(
+    path: str, token: str | None = None, accept: str = "application/vnd.github+json"
+  ) -> list[dict[str, Any]]:
+    called_paths.append((path, token))
+    return [
+      {"name": "demo", "full_name": "alice/demo", "fork": False, "archived": False},
+      {"name": "forked", "full_name": "alice/forked", "fork": True, "archived": False},
+    ]
+
+  monkeypatch.setattr(collect, "github_get_paginated", fake_paginated)
+
+  assert collect.discover_repos({"enabled": False}, "t") == []
+  assert called_paths == []
+
+  priv = collect.discover_repos({"enabled": True, "include_private": True}, "t")
+  assert priv == ["alice/demo"]
+  assert called_paths[-1] == ("/user/repos?affiliation=owner", "t")
+
+  pub = collect.discover_repos({"enabled": True, "include_private": False, "username": "alice"}, "t")
+  assert pub == ["alice/demo"]
+  assert called_paths[-1] == ("/users/alice/repos?type=owner", "t")
+
+  with pytest.raises(ValueError, match="auto_discover.username is required"):
+    collect.discover_repos({"enabled": True, "include_private": False, "username": "  "}, "t")
+
+
+def test_fetch_flasher_stats(monkeypatch: pytest.MonkeyPatch) -> None:
+  captured_kwargs: dict[str, Any] = {}
+
+  def fake_http_get(
+    url: str, token: str | None = None, accept: str = "application/vnd.github+json", is_github: bool = True
+  ) -> Any:
+    captured_kwargs.update({"url": url, "token": token, "accept": accept, "is_github": is_github})
+    if url.endswith("/bad"):
+      return ["not", "dict"]
+    return {
+      "total_flashes": 3,
+      "daily": {"2026-01-02": 2, "2026-01-01": 1},
+      "by_repo": {},
+    }
+
+  monkeypatch.setattr(collect, "http_get_json", fake_http_get)
+
+  res = collect.fetch_flasher_stats("https://worker.example/stats", token="ftok")
+  assert captured_kwargs == {
+    "url": "https://worker.example/stats",
+    "token": "ftok",
+    "accept": "application/json",
+    "is_github": False,
+  }
+  assert list(res["daily"].keys()) == ["2026-01-01", "2026-01-02"]
+
+  with pytest.raises(ValueError, match="non-object JSON"):
+    collect.fetch_flasher_stats("https://worker.example/bad")
+
+
+def test_collect_repo_full_and_backfill(monkeypatch: pytest.MonkeyPatch) -> None:
+  def fake_http_get(
+    path: str, token: str | None = None, accept: str = "application/vnd.github+json", is_github: bool = True
+  ) -> Any:
+    if path == "/repos/alice/demo":
+      return {
+        "full_name": "alice/demo",
+        "description": "Demo repo",
+        "language": "Python",
+        "html_url": "https://github.com/alice/demo",
+        "stargazers_count": 15,
+        "forks_count": 3,
+        "open_issues_count": 2,
+      }
+    if path == "/repos/alice/demo/traffic/views":
+      return {
+        "views": [
+          {"timestamp": "", "count": 1, "uniques": 1},
+          {"timestamp": "2026-01-09T00:00:00Z", "count": 20, "uniques": 11},
+        ]
+      }
+    if path == "/repos/alice/demo/traffic/clones":
+      return {
+        "clones": [
+          {"timestamp": "", "count": 1, "uniques": 1},
+          {"timestamp": "2026-01-09T00:00:00Z", "count": 6, "uniques": 4},
+        ]
+      }
+    if path == "/repos/alice/demo/traffic/popular/referrers":
+      return [{"referrer": "github.com", "count": 10, "uniques": 7}]
+    if path == "/repos/alice/demo/traffic/popular/paths":
+      return [{"path": "/alice/demo", "title": "Demo", "count": 12, "uniques": 8}]
+    raise AssertionError(f"Unexpected http_get_json path: {path}")
+
+  def fake_paginated(
+    path: str, token: str | None = None, accept: str = "application/vnd.github+json"
+  ) -> list[Any]:
+    if path == "/repos/alice/demo/releases":
+      return [
+        {
+          "tag_name": "v1.1.0",
+          "name": "Release 1.1.0",
+          "published_at": "2026-01-08T12:00:00Z",
+          "assets": [
+            {"name": "app.tar.gz", "download_count": 10},
+            {"name": "app.zip", "download_count": 5},
+          ],
+        },
+        {
+          "tag_name": "v1.0.0",
+          "name": "",
+          "created_at": "2026-01-02T09:00:00Z",
+          "assets": [{"name": "old.zip", "download_count": 3}],
+        },
+      ]
+    if path == "/repos/alice/demo/stargazers":
+      assert accept == "application/vnd.github.star+json"
+      return [
+        {"starred_at": ""},
+        {"starred_at": "2026-01-05T10:00:00Z"},
+        {"starred_at": "2026-01-03T10:00:00Z"},
+        {"starred_at": "2026-01-05T11:00:00Z"},
+      ]
+    raise AssertionError(f"Unexpected github_get_paginated path: {path}")
+
+  monkeypatch.setattr(collect, "http_get_json", fake_http_get)
+  monkeypatch.setattr(collect, "github_get_paginated", fake_paginated)
+
+  result = collect.collect_repo(
+    "alice/demo",
+    token="tok",
+    existing_repo={"history": {"2026-01-01": {"stars": 1}}},
+    today="2026-01-10",
+    backfill_stars=True,
+  )
+
+  assert result["total_downloads"] == 18
+  assert len(result["releases"]) == 2
+  assert result["releases"][1]["name"] == "v1.0.0"
+  assert result["releases"][1]["published_at"] == "2026-01-02"
+  assert result["referrers"] == [{"referrer": "github.com", "count": 10, "uniques": 7}]
+  assert result["paths"] == [{"path": "/alice/demo", "title": "Demo", "count": 12, "uniques": 8}]
+  assert list(result["history"].keys()) == [
+    "2026-01-01",
+    "2026-01-03",
+    "2026-01-05",
+    "2026-01-09",
+    "2026-01-10",
+  ]
+  assert result["history"]["2026-01-03"]["stars"] == 1
+  assert result["history"]["2026-01-05"]["stars"] == 3
+  assert result["history"]["2026-01-09"] == {
+    "views": 20,
+    "unique_views": 11,
+    "clones": 6,
+    "unique_clones": 4,
+  }
+  assert result["history"]["2026-01-10"] == {
+    "stars": 15,
+    "forks": 3,
+    "open_issues": 2,
+    "downloads": 18,
+  }
+
+
+def test_collect_repo_traffic_and_backfill_errors(
+  monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+  def fake_http_get(
+    path: str, token: str | None = None, accept: str = "application/vnd.github+json", is_github: bool = True
+  ) -> Any:
+    if path == "/repos/alice/demo":
+      return {"full_name": "alice/demo", "stargazers_count": 5, "forks_count": 1, "open_issues_count": 0}
+    raise collect.ApiError(403, "Forbidden")
+
+  def fake_paginated(
+    path: str, token: str | None = None, accept: str = "application/vnd.github+json"
+  ) -> list[Any]:
+    if path == "/repos/alice/demo/releases":
+      return []
+    raise collect.ApiError(403, "Forbidden")
+
+  monkeypatch.setattr(collect, "http_get_json", fake_http_get)
+  monkeypatch.setattr(collect, "github_get_paginated", fake_paginated)
+
+  existing_refs = [{"referrer": "old.example", "count": 5, "uniques": 3}]
+  existing_paths = [{"path": "/old", "title": "Old", "count": 2, "uniques": 1}]
+
+  result = collect.collect_repo(
+    "alice/demo",
+    token=None,
+    existing_repo={"referrers": existing_refs, "paths": existing_paths},
+    today=None,
+    backfill_stars=True,
+  )
+
+  assert result["referrers"] == existing_refs
+  assert result["paths"] == existing_paths
+  assert collect.utc_today() in result["history"]
+
+  err_out = capsys.readouterr().err
+  for msg in (
+    "traffic/views failed",
+    "traffic/clones failed",
+    "traffic/popular/referrers failed",
+    "traffic/popular/paths failed",
+    "star backfill failed",
+  ):
+    assert msg in err_out
+
+
+def test_load_existing_stats(tmp_path: Path) -> None:
+  missing = tmp_path / "missing.json"
+  assert collect.load_existing_stats(missing, None) == {}
+
+  plain = tmp_path / "plain.json"
+  plain.write_text(json.dumps({"repos": {"alice/demo": {"stars": 1}}}), encoding="utf-8")
+  assert collect.load_existing_stats(plain, None) == {"repos": {"alice/demo": {"stars": 1}}}
+
+  enc_path = tmp_path / "enc.json"
+  envelope = collect.encrypt_payload({"repos": {"alice/demo": {"stars": 2}}}, "pw")
+  enc_path.write_text(json.dumps(envelope), encoding="utf-8")
+
+  with pytest.raises(ValueError, match="DASHBOARD_PASSPHRASE is required"):
+    collect.load_existing_stats(enc_path, None)
+
+  assert collect.load_existing_stats(enc_path, "pw") == {"repos": {"alice/demo": {"stars": 2}}}
+
+
+def test_collect_main_missing_config(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+  _clear_collect_env(monkeypatch)
+  rc = collect.main(["--config", str(tmp_path / "missing.json"), "--output", str(tmp_path / "out.json")])
+  assert rc == 1
+  assert "config file not found" in capsys.readouterr().err
+
+
+def test_collect_main_load_existing_error(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+  _clear_collect_env(monkeypatch)
+  cfg = tmp_path / "config.json"
+  cfg.write_text(json.dumps({"repos": []}), encoding="utf-8")
+  out = tmp_path / "stats.json"
+  out.write_text(json.dumps(collect.encrypt_payload({"repos": {}}, "pw")), encoding="utf-8")
+
+  rc = collect.main(["--config", str(cfg), "--output", str(out)])
+  assert rc == 1
+  assert "Error loading existing stats" in capsys.readouterr().err
+
+
+def test_collect_main_discover_auth_error(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+  _clear_collect_env(monkeypatch)
+  cfg = tmp_path / "config.json"
+  cfg.write_text(json.dumps({"repos": []}), encoding="utf-8")
+
+  def raise_auth(*args: Any, **kwargs: Any) -> list[str]:
+    raise collect.AuthError("bad creds")
+
+  monkeypatch.setattr(collect, "discover_repos", raise_auth)
+  rc = collect.main(["--config", str(cfg), "--output", str(tmp_path / "stats.json")])
+  assert rc == 1
+  assert "Authentication error during repo discovery" in capsys.readouterr().err
+
+
+def test_collect_main_collect_auth_error(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+  _clear_collect_env(monkeypatch)
+  cfg = tmp_path / "config.json"
+  cfg.write_text(json.dumps({"repos": ["alice/demo"]}), encoding="utf-8")
+  monkeypatch.setattr(collect, "discover_repos", lambda *a, **kw: [])
+
+  def raise_auth(*args: Any, **kwargs: Any) -> dict[str, Any]:
+    raise collect.AuthError("bad creds")
+
+  monkeypatch.setattr(collect, "collect_repo", raise_auth)
+  rc = collect.main(["--config", str(cfg), "--output", str(tmp_path / "stats.json")])
+  assert rc == 1
+  assert "Authentication error collecting alice/demo" in capsys.readouterr().err
+
+
+def test_collect_main_all_repos_fail(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+  _clear_collect_env(monkeypatch)
+  cfg = tmp_path / "config.json"
+  cfg.write_text(json.dumps({"repos": ["alice/demo"]}), encoding="utf-8")
+  monkeypatch.setattr(collect, "discover_repos", lambda *a, **kw: [])
+
+  def raise_api(*args: Any, **kwargs: Any) -> dict[str, Any]:
+    raise collect.ApiError(500, "server error")
+
+  monkeypatch.setattr(collect, "collect_repo", raise_api)
+  rc = collect.main(["--config", str(cfg), "--output", str(tmp_path / "stats.json")])
+  assert rc == 1
+  assert "all repositories failed" in capsys.readouterr().err
+
+
+def test_collect_main_plaintext_partial_and_discovery_warning(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+  _clear_collect_env(monkeypatch)
+  cfg = tmp_path / "config.json"
+  cfg.write_text(json.dumps({"title": "My Stats", "repos": ["alice/bad", "alice/good"]}), encoding="utf-8")
+  out = tmp_path / "stats.json"
+  out.write_text(
+    json.dumps({
+      "repos": {"alice/existing": {"stars": 9}},
+      "flasher": {"total_flashes": 2, "daily": {"2026-01-02": 2}, "by_repo": {}},
+    }),
+    encoding="utf-8",
+  )
+
+  def fail_discover(*args: Any, **kwargs: Any) -> list[str]:
+    raise collect.ApiError(500, "boom")
+
+  def fake_collect(slug: str, **kwargs: Any) -> dict[str, Any]:
+    if slug == "alice/bad":
+      raise collect.ApiError(500, "err")
+    return {"full_name": slug, "stars": 10}
+
+  monkeypatch.setattr(collect, "discover_repos", fail_discover)
+  monkeypatch.setattr(collect, "collect_repo", fake_collect)
+
+  rc = collect.main(["--config", str(cfg), "--output", str(out)])
+  assert rc == 0
+
+  io_capture = capsys.readouterr()
+  assert "Warning: repo discovery failed" in io_capture.err
+  assert "Warning: failed to collect alice/bad" in io_capture.err
+  assert f"Wrote {out} (2 repos)" in io_capture.out
+
+  written = json.loads(out.read_text(encoding="utf-8"))
+  assert written["title"] == "My Stats"
+  assert list(written["repos"].keys()) == ["alice/existing", "alice/good"]
+  assert written["flasher"]["total_flashes"] == 2
+
+
+def test_collect_main_flasher_fetch_success_and_failure(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+  _clear_collect_env(monkeypatch)
+  cfg = tmp_path / "config.json"
+  cfg.write_text(json.dumps({"repos": []}), encoding="utf-8")
+  out = tmp_path / "stats.json"
+  out.write_text(
+    json.dumps({"repos": {}, "flasher": {"total_flashes": 1, "daily": {}, "by_repo": {}}}),
+    encoding="utf-8",
+  )
+  monkeypatch.setattr(collect, "discover_repos", lambda *a, **kw: [])
+
+  monkeypatch.setenv("FLASHER_STATS_URL", "https://worker.example/stats")
+  monkeypatch.setenv("FLASHER_STATS_TOKEN", "ftok")
+
+  seen: list[tuple[str, str | None]] = []
+
+  def ok_flasher(url: str, token: str | None = None) -> dict[str, Any]:
+    seen.append((url, token))
+    return {"total_flashes": 42, "daily": {"2026-01-01": 42}, "by_repo": {}}
+
+  monkeypatch.setattr(collect, "fetch_flasher_stats", ok_flasher)
+  assert collect.main(["--config", str(cfg), "--output", str(out)]) == 0
+  assert seen == [("https://worker.example/stats", "ftok")]
+  assert json.loads(out.read_text(encoding="utf-8"))["flasher"]["total_flashes"] == 42
+
+  out.write_text(
+    json.dumps({"repos": {}, "flasher": {"total_flashes": 7, "daily": {}, "by_repo": {}}}),
+    encoding="utf-8",
+  )
+
+  def fail_flasher(url: str, token: str | None = None) -> dict[str, Any]:
+    raise collect.ApiError(502, "bad gw")
+
+  monkeypatch.setattr(collect, "fetch_flasher_stats", fail_flasher)
+  assert collect.main(["--config", str(cfg), "--output", str(out)]) == 0
+  assert "Warning: failed to fetch flasher stats" in capsys.readouterr().err
+  assert json.loads(out.read_text(encoding="utf-8"))["flasher"]["total_flashes"] == 7
+
+
+def test_collect_main_encrypted_and_backfill_flag(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+  _clear_collect_env(monkeypatch)
+  monkeypatch.setenv("DASHBOARD_PASSPHRASE", "secret-pass")
+  monkeypatch.setenv("GH_TOKEN", "dummy-token")
+
+  cfg = tmp_path / "config.json"
+  cfg.write_text(json.dumps({"title": "Enc Stats", "repos": ["alice/one"]}), encoding="utf-8")
+  out = tmp_path / "nested" / "stats.json"
+
+  monkeypatch.setattr(collect, "discover_repos", lambda *a, **kw: ["alice/two"])
+
+  recorded: dict[str, tuple[str | None, bool]] = {}
+
+  def fake_collect(
+    slug: str, token: str | None = None, existing_repo: Any = None, today: str | None = None, backfill_stars: bool = False
+  ) -> dict[str, Any]:
+    recorded[slug] = (token, backfill_stars)
+    return {"full_name": slug, "stars": 3}
+
+  monkeypatch.setattr(collect, "collect_repo", fake_collect)
+
+  rc = collect.main(["--backfill-stars", "--config", str(cfg), "--output", str(out)])
+  assert rc == 0
+  assert recorded == {
+    "alice/one": ("dummy-token", True),
+    "alice/two": ("dummy-token", True),
+  }
+
+  envelope = json.loads(out.read_text(encoding="utf-8"))
+  assert envelope["encrypted"] is True
+  decrypted = collect.decrypt_payload(envelope, "secret-pass")
+  assert decrypted["title"] == "Enc Stats"
+  assert list(decrypted["repos"].keys()) == ["alice/one", "alice/two"]
+
+
+def test_collect_repo_non_list_traffic_and_no_backfill(monkeypatch: pytest.MonkeyPatch) -> None:
+  def fake_http_get(
+    path: str, token: str | None = None, accept: str = "application/vnd.github+json", is_github: bool = True
+  ) -> Any:
+    if path == "/repos/alice/demo":
+      return {
+        "full_name": "alice/demo",
+        "stargazers_count": 2,
+        "forks_count": 1,
+        "open_issues_count": 0,
+      }
+    return {}
+
+  def fake_paginated(
+    path: str, token: str | None = None, accept: str = "application/vnd.github+json"
+  ) -> list[Any]:
+    if path == "/repos/alice/demo/releases":
+      return []
+    raise AssertionError(f"Unexpected github_get_paginated path: {path}")
+
+  monkeypatch.setattr(collect, "http_get_json", fake_http_get)
+  monkeypatch.setattr(collect, "github_get_paginated", fake_paginated)
+
+  existing_refs = [{"referrer": "example.com", "count": 1, "uniques": 1}]
+  existing_paths = [{"path": "/a", "title": "A", "count": 1, "uniques": 1}]
+  result = collect.collect_repo(
+    "alice/demo",
+    token="tok",
+    existing_repo={"referrers": existing_refs, "paths": existing_paths},
+    today="2026-01-10",
+    backfill_stars=False,
+  )
+
+  assert result["referrers"] == existing_refs
+  assert result["paths"] == existing_paths
+
+
+def test_script_cli_entrypoints(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+  _clear_collect_env(monkeypatch)
+
+  monkeypatch.setattr(sys, "argv", ["add_repo.py", "--config", str(tmp_path / "cfg.json"), "invalid"])
+  with pytest.raises(SystemExit) as add_exc:
+    runpy.run_path(str(SCRIPTS_DIR / "add_repo.py"), run_name="__main__")
+  assert add_exc.value.code == 1
+
+  monkeypatch.setattr(
+    sys,
+    "argv",
+    ["collect.py", "--config", str(tmp_path / "missing.json"), "--output", str(tmp_path / "out.json")],
+  )
+  with pytest.raises(SystemExit) as collect_exc:
+    runpy.run_path(str(SCRIPTS_DIR / "collect.py"), run_name="__main__")
+  assert collect_exc.value.code == 1
+
+  monkeypatch.setattr(sys, "path", [p for p in sys.path if p != str(SCRIPTS_DIR)])
+  monkeypatch.setattr(
+    sys,
+    "argv",
+    ["mock_data.py", "--days", "0", "--output", str(tmp_path / "mock.json")],
+  )
+  with pytest.raises(SystemExit) as mock_exc:
+    runpy.run_path(str(SCRIPTS_DIR / "mock_data.py"), run_name="__main__")
+  assert mock_exc.value.code == 1
+  assert str(SCRIPTS_DIR) in sys.path
