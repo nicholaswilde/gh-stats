@@ -2,7 +2,7 @@
 
 > Zero-build static GitHub Pages analytics dashboard styled with Catppuccin Mocha and Latte, backed by a uv-managed Python collector and an optional Cloudflare Worker + D1 ESP32 Web Flasher tracker.
 
-Static frontend (`index.html`, `style.css`, `app.js`) reads `data/stats.json` (plain JSON or PBKDF2-SHA256 / AES-256-GCM encrypted). Python scripts (`scripts/collect.py`, `scripts/mock_data.py`, `scripts/add_repo.py`) run via `uv` and `Taskfile.yml`.
+Static frontend (`public/index.html`, `public/css/style.css`, `public/js/app.js`) reads `public/data/stats.json` (plain JSON or PBKDF2-SHA256 / AES-256-GCM encrypted). Python scripts (`scripts/collect.py`, `scripts/mock_data.py`, `scripts/add_repo.py`) run via `uv` and `Taskfile.yml`.
 
 ## Documentation
 
@@ -13,11 +13,11 @@ Static frontend (`index.html`, `style.css`, `app.js`) reads `data/stats.json` (p
 
 ## Source
 
-- [Frontend Markup](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/index.html): Static HTML layout and unlock modal
-- [Frontend Styles](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/style.css): Catppuccin Mocha and Latte theme tokens and responsive grid
-- [Frontend App](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/app.js): Chart.js visualizations, sortable table, client-side AES-GCM decryption, and URL sync
+- [Frontend Markup](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/public/index.html): Static HTML layout and unlock modal
+- [Frontend Styles](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/public/css/style.css): Catppuccin Mocha and Latte theme tokens and responsive grid
+- [Frontend App](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/public/js/app.js): Chart.js visualizations, sortable table, client-side AES-GCM decryption, and URL sync
 - [Analytics Collector](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/scripts/collect.py): GitHub API collector, star backfill, history merger, and payload encryption
-- [Mock Data Generator](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/scripts/mock_data.py): Deterministic sample `data/stats.json` generator for local previews
+- [Mock Data Generator](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/scripts/mock_data.py): Deterministic sample `public/data/stats.json` generator for local previews
 - [Add Repo Helper](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/scripts/add_repo.py): CLI helper to validate, deduplicate, and add repositories to `config.json`
 - [Flasher Worker](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/worker/src/index.js): Cloudflare Worker handling `POST /event` and authenticated `GET /stats`
 - [Flasher Schema](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/worker/schema.sql): Cloudflare D1 SQLite schema for daily flash counts
@@ -53,7 +53,7 @@ Zero-build static GitHub Pages analytics dashboard styled with Catppuccin Mocha 
 ## :sparkles: Features
 
 - **Automatic Repository Discovery**: Discovers owned repositories with fork, archive, and name exclusions alongside explicit entries in `config.json`.
-- **Optional AES-256-GCM Encryption**: Encrypts `data/stats.json` with PBKDF2-SHA256 (250,000 iterations) so private traffic metrics can be unlocked client-side in the browser.
+- **Optional AES-256-GCM Encryption**: Encrypts `public/data/stats.json` with PBKDF2-SHA256 (250,000 iterations) so private traffic metrics can be unlocked client-side in the browser.
 - **Historical Star Backfill**: Supports `--backfill-stars` to populate historical cumulative star counts from stargazer timestamps.
 - **ESP32 Web Flasher Tracking**: Includes a Cloudflare Worker + D1 backend (`worker/`) to record firmware flash counts by repository and version.
 - **Catppuccin Theme**: Mocha default with persistent Latte light-mode toggle, sortable/searchable overview table, expandable release assets and flasher versions, period-over-period KPI deltas, and URL state sync.
@@ -77,7 +77,7 @@ task test
 ## :hammer_and_wrench: Task Commands
 
 - `task setup` — Install `uv`, `npm`, and Playwright Chromium dependencies.
-- `task mock` — Generate sample data in `data/stats.json`.
+- `task mock` — Generate sample data in `public/data/stats.json`.
 - `task collect` — Run `scripts/collect.py` (pass `-- --backfill-stars` to backfill stars).
 - `task add-repo -- owner/repo` — Add repositories to `config.json`.
 - `task serve` — Serve the dashboard locally at `http://localhost:8000`.
@@ -92,7 +92,7 @@ task test
 1. Enable **Settings → Pages → Source: GitHub Actions**.
 2. Add repository secrets as needed:
    - `GH_STATS_TOKEN`: Personal Access Token with `repo` (or `public_repo` + push access for traffic metrics) scope.
-   - `DASHBOARD_PASSPHRASE` *(optional)*: Passphrase to encrypt `data/stats.json`.
+   - `DASHBOARD_PASSPHRASE` *(optional)*: Passphrase to encrypt `public/data/stats.json`.
    - `FLASHER_STATS_URL` *(optional)*: Worker `/stats` endpoint URL.
    - `FLASHER_STATS_TOKEN` *(optional)*: Bearer token matching `STATS_API_TOKEN` on the Worker.
 3. Update `config.json` with your username or run `task add-repo -- owner/repo`.
@@ -168,7 +168,7 @@ Contributions, issues, and feature requests are welcome via GitHub Issues and Pu
 
 # gh-stats
 
-Zero-build static GitHub Pages analytics dashboard (`index.html`, `app.js`, `style.css`, Catppuccin Mocha/Latte, [design spec](.agents/design.md)) consuming `data/stats.json`. Python collector (`scripts/collect.py`, `scripts/mock_data.py`, `scripts/add_repo.py`) managed by `uv` (`pyproject.toml`, `uv.lock`) with optional AES-256-GCM encryption + Cloudflare Worker/D1 flasher backend (`worker/`). Task runner: `Taskfile.yml` (`task test`, `task mock`, `task collect`, `task serve`, `task lint`, `task llms`). LLM context index: `llms.txt` and generated `llms-full.txt`.
+Zero-build static GitHub Pages analytics dashboard (`public/index.html`, `public/js/app.js`, `public/css/style.css`, Catppuccin Mocha/Latte, [design spec](.agents/design.md)) consuming `public/data/stats.json`. Python collector (`scripts/collect.py`, `scripts/mock_data.py`, `scripts/add_repo.py`) managed by `uv` (`pyproject.toml`, `uv.lock`) with optional AES-256-GCM encryption + Cloudflare Worker/D1 flasher backend (`worker/`). Task runner: `Taskfile.yml` (`task test`, `task mock`, `task collect`, `task serve`, `task lint`, `task llms`). LLM context index: `llms.txt` and generated `llms-full.txt`.
 
 <!-- rtk-begin -->
 ## RTK Command Guidelines
@@ -455,7 +455,7 @@ components:
 
 ## Colors
 
-Catppuccin Mocha is the default palette (`:root` in `style.css`), with Catppuccin Latte applied via `[data-theme="latte"]` and persisted in `localStorage`.
+Catppuccin Mocha is the default palette (`:root` in `public/css/style.css`), with Catppuccin Latte applied via `[data-theme="latte"]` and persisted in `localStorage`.
 
 - **Surfaces**: `base` (`#1e1e2e`), `mantle` (`#181825`) for cards/panels, `surface0` (`#313244`) for interactive controls, and `crust` (`#11111b`) for high-contrast text on primary buttons.
 - **Foregrounds**: `text` (`#cdd6f4`) for primary data and headings, `subtext1` / `subtext0` for labels and metadata, meeting WCAG AA contrast against `base` and `mantle`.
@@ -488,14 +488,14 @@ Depth relies on tonal separation (`base` vs. `mantle` vs. `surface0`), `1px soli
 - **KPI Cards (`.kpi-card`)**: `mantle` background, `surface0` border, `3px` semantic top accent bar, metric value, and period-over-period delta badge.
 - **Controls (`.control-select`, `.control-input`, `.range-group`)**: `surface0` fill, `surface1` border, `2px solid var(--mauve)` `:focus` / `:focus-visible` outline.
 - **Buttons (`.btn`, `.btn-primary`, `.btn-danger`)**: `8px` radius, `0.45rem 0.8rem` padding, `mauve` fill for primary unlock/submit actions and `red` outline/hover fill for re-lock/destructive actions.
-- **Unlock Card (`.unlock-card`)**: Centered `480px` max-width card for client-side PBKDF2-SHA256 + AES-GCM decryption of encrypted `data/stats.json` payloads.
+- **Unlock Card (`.unlock-card`)**: Centered `480px` max-width card for client-side PBKDF2-SHA256 + AES-GCM decryption of encrypted `public/data/stats.json` payloads.
 
 ## Do's and Don'ts
 
-- **Do** use CSS custom properties from `style.css` (`--base`, `--mantle`, `--surface0`, `--text`, `--mauve`, etc.) so Mocha and Latte themes stay synchronized.
+- **Do** use CSS custom properties from `public/css/style.css` (`--base`, `--mantle`, `--surface0`, `--text`, `--mauve`, etc.) so Mocha and Latte themes stay synchronized.
 - **Do** preserve keyboard focus outlines (`--mauve`) and ARIA labels on interactive controls.
 - **Don't** introduce external CSS frameworks, custom web-font downloads, or build steps.
-- **Don't** hardcode ad-hoc hex colors or inline styles in `app.js` or `index.html`.
+- **Don't** hardcode ad-hoc hex colors or inline styles in `public/js/app.js` or `public/index.html`.
 
 
 ---
@@ -504,8 +504,8 @@ Depth relies on tonal separation (`base` vs. `mantle` vs. `surface0`), `1px soli
 
 # gh-stats Project Rules
 
-- **Zero-Build Static Frontend**: `index.html`, `app.js`, `style.css` served directly; no bundlers, transpilers, or build steps. Default theme Catppuccin Mocha with Latte toggle.
-- **Data Contract**: Dashboard consumes `data/stats.json` (plain JSON or AES-256-GCM encrypted with PBKDF2-SHA256 250,000 iterations). Repository discovery and explicit targets live in `config.json`.
+- **Zero-Build Static Frontend**: `public/index.html`, `public/js/app.js`, `public/css/style.css` served directly; no bundlers, transpilers, or build steps. Default theme Catppuccin Mocha with Latte toggle.
+- **Data Contract**: Dashboard consumes `public/data/stats.json` (plain JSON or AES-256-GCM encrypted with PBKDF2-SHA256 250,000 iterations). Repository discovery and explicit targets live in `config.json`.
 - **Task Automation**: Use `Taskfile.yml` tasks (`task collect`, `task mock`, `task add-repo -- owner/repo`, `task serve`, `task test`, `task docker:test`, `task worker:dev`, `task worker:deploy`) and prefix Python commands with `rtk uv run`.
 - **Secrets Hygiene**: Never commit `.env`, `worker/.dev.vars`, `GH_STATS_TOKEN`, `DASHBOARD_PASSPHRASE`, or `FLASHER_STATS_TOKEN`.
 - **GitHub Pages Workflow**: Keep `.github/workflows/pages.yml` split into separate `build` and `deploy` jobs.
@@ -522,5 +522,5 @@ Catalog of Antigravity agent skills available in `gh-stats`.
 | Skill | Description | Task / Command |
 |---|---|---|
 | [`add-repo`](skills/add-repo/SKILL.md) | Add one or more `owner/repo` entries to `config.json` and verify with pytest | `task add-repo -- owner/repo` |
-| [`collect-stats`](skills/collect-stats/SKILL.md) | Collect live GitHub/flasher analytics or generate mock data into `data/stats.json` | `task collect` / `task mock` |
+| [`collect-stats`](skills/collect-stats/SKILL.md) | Collect live GitHub/flasher analytics or generate mock data into `public/data/stats.json` | `task collect` / `task mock` |
 | [`test-fix`](skills/test-fix/SKILL.md) | Run Python pytest and Playwright E2E suites and fix regressions | `task test` |

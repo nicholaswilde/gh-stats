@@ -2,7 +2,7 @@
 
 > Zero-build static GitHub Pages analytics dashboard styled with Catppuccin Mocha and Latte, backed by a uv-managed Python collector and an optional Cloudflare Worker + D1 ESP32 Web Flasher tracker.
 
-Static frontend (`index.html`, `style.css`, `app.js`) reads `data/stats.json` (plain JSON or PBKDF2-SHA256 / AES-256-GCM encrypted). Python scripts (`scripts/collect.py`, `scripts/mock_data.py`, `scripts/add_repo.py`) run via `uv` and `Taskfile.yml`.
+Static frontend (`public/index.html`, `public/css/style.css`, `public/js/app.js`) reads `public/data/stats.json` (plain JSON or PBKDF2-SHA256 / AES-256-GCM encrypted). Python scripts (`scripts/collect.py`, `scripts/mock_data.py`, `scripts/add_repo.py`) run via `uv` and `Taskfile.yml`.
 
 ## Documentation
 
@@ -13,11 +13,11 @@ Static frontend (`index.html`, `style.css`, `app.js`) reads `data/stats.json` (p
 
 ## Source
 
-- [Frontend Markup](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/index.html): Static HTML layout and unlock modal
-- [Frontend Styles](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/style.css): Catppuccin Mocha and Latte theme tokens and responsive grid
-- [Frontend App](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/app.js): Chart.js visualizations, sortable table, client-side AES-GCM decryption, and URL sync
+- [Frontend Markup](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/public/index.html): Static HTML layout and unlock modal
+- [Frontend Styles](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/public/css/style.css): Catppuccin Mocha and Latte theme tokens and responsive grid
+- [Frontend App](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/public/js/app.js): Chart.js visualizations, sortable table, client-side AES-GCM decryption, and URL sync
 - [Analytics Collector](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/scripts/collect.py): GitHub API collector, star backfill, history merger, and payload encryption
-- [Mock Data Generator](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/scripts/mock_data.py): Deterministic sample `data/stats.json` generator for local previews
+- [Mock Data Generator](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/scripts/mock_data.py): Deterministic sample `public/data/stats.json` generator for local previews
 - [Add Repo Helper](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/scripts/add_repo.py): CLI helper to validate, deduplicate, and add repositories to `config.json`
 - [Flasher Worker](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/worker/src/index.js): Cloudflare Worker handling `POST /event` and authenticated `GET /stats`
 - [Flasher Schema](https://raw.githubusercontent.com/nicholaswilde/gh-stats/main/worker/schema.sql): Cloudflare D1 SQLite schema for daily flash counts

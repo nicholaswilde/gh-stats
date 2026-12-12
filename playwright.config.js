@@ -15,7 +15,7 @@ module.exports = defineConfig({
     },
   ],
   webServer: {
-    command: "uv run python -m http.server 8000",
+    command: "uv run python -m http.server -d public 8000",
     url: "http://localhost:8000",
     reuseExistingServer: !process.env.CI,
   },

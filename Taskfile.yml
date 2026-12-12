@@ -18,12 +18,12 @@ tasks:
       - npx playwright install --with-deps chromium
 
   collect:
-    desc: Collect GitHub and flasher analytics into data/stats.json
+    desc: Collect GitHub and flasher analytics into public/data/stats.json
     cmds:
       - uv run python scripts/collect.py {{.CLI_ARGS}}
 
   mock:
-    desc: Generate realistic mock data in data/stats.json
+    desc: Generate realistic mock data in public/data/stats.json
     cmds:
       - uv run python scripts/mock_data.py {{.CLI_ARGS}}
 
@@ -35,7 +35,7 @@ tasks:
   serve:
     desc: Serve the static dashboard locally on port 8000
     cmds:
-      - uv run python -m http.server 8000
+      - uv run python -m http.server -d public 8000
 
   test:python:
     desc: Run Python unit tests with pytest

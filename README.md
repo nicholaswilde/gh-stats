@@ -10,7 +10,7 @@ Zero-build static GitHub Pages analytics dashboard styled with Catppuccin Mocha 
 ## :sparkles: Features
 
 - **Automatic Repository Discovery**: Discovers owned repositories with fork, archive, and name exclusions alongside explicit entries in `config.json`.
-- **Optional AES-256-GCM Encryption**: Encrypts `data/stats.json` with PBKDF2-SHA256 (250,000 iterations) so private traffic metrics can be unlocked client-side in the browser.
+- **Optional AES-256-GCM Encryption**: Encrypts `public/data/stats.json` with PBKDF2-SHA256 (250,000 iterations) so private traffic metrics can be unlocked client-side in the browser.
 - **Historical Star Backfill**: Supports `--backfill-stars` to populate historical cumulative star counts from stargazer timestamps.
 - **ESP32 Web Flasher Tracking**: Includes a Cloudflare Worker + D1 backend (`worker/`) to record firmware flash counts by repository and version.
 - **Catppuccin Theme**: Mocha default with persistent Latte light-mode toggle, sortable/searchable overview table, expandable release assets and flasher versions, period-over-period KPI deltas, and URL state sync.
@@ -34,7 +34,7 @@ task test
 ## :hammer_and_wrench: Task Commands
 
 - `task setup` — Install `uv`, `npm`, and Playwright Chromium dependencies.
-- `task mock` — Generate sample data in `data/stats.json`.
+- `task mock` — Generate sample data in `public/data/stats.json`.
 - `task collect` — Run `scripts/collect.py` (pass `-- --backfill-stars` to backfill stars).
 - `task add-repo -- owner/repo` — Add repositories to `config.json`.
 - `task serve` — Serve the dashboard locally at `http://localhost:8000`.
@@ -49,7 +49,7 @@ task test
 1. Enable **Settings → Pages → Source: GitHub Actions**.
 2. Add repository secrets as needed:
    - `GH_STATS_TOKEN`: Personal Access Token with `repo` (or `public_repo` + push access for traffic metrics) scope.
-   - `DASHBOARD_PASSPHRASE` *(optional)*: Passphrase to encrypt `data/stats.json`.
+   - `DASHBOARD_PASSPHRASE` *(optional)*: Passphrase to encrypt `public/data/stats.json`.
    - `FLASHER_STATS_URL` *(optional)*: Worker `/stats` endpoint URL.
    - `FLASHER_STATS_TOKEN` *(optional)*: Bearer token matching `STATS_API_TOKEN` on the Worker.
 3. Update `config.json` with your username or run `task add-repo -- owner/repo`.

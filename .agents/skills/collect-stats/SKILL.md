@@ -1,12 +1,12 @@
 ---
 name: collect-stats
 description: >-
-  Collect GitHub and flasher analytics or generate mock data into data/stats.json, preview locally, and verify tests. Trigger: /collect-stats, "collect stats", "generate mock data", "refresh stats".
+  Collect GitHub and flasher analytics or generate mock data into public/data/stats.json, preview locally, and verify tests. Trigger: /collect-stats, "collect stats", "generate mock data", "refresh stats".
 ---
 
 # Collect Stats Skill
 
-Refresh `data/stats.json` with live GitHub/flasher metrics or deterministic mock data.
+Refresh `public/data/stats.json` with live GitHub/flasher metrics or deterministic mock data.
 
 ## Workflow
 

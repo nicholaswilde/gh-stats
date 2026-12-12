@@ -5,7 +5,6 @@ __pycache__/
 .env.*
 !.env.example
 .DS_Store
-_site/
 .task/
 node_modules/
 playwright-report/

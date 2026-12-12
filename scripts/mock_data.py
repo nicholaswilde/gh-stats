@@ -215,7 +215,7 @@ def main(argv: list[str] | None = None) -> int:
     "--output",
     type=Path,
     default=DEFAULT_OUTPUT_PATH,
-    help="Output JSON path (default: data/stats.json)",
+    help="Output JSON path (default: public/data/stats.json)",
   )
   args = parser.parse_args(argv)
 

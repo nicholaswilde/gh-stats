@@ -8,6 +8,5 @@ services:
     ports:
       - "8080:80"
     volumes:
-      - ./data:/usr/share/nginx/html/data:ro
-      - ./config.json:/usr/share/nginx/html/config.json:ro
+      - ./public/data:/usr/share/nginx/html/data:ro
     restart: unless-stopped

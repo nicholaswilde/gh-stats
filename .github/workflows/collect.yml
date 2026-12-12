@@ -52,12 +52,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git status --porcelain data/stats.json | grep -q .; then
-            git add data/stats.json
+          if git status --porcelain public/data/stats.json | grep -q .; then
+            git add public/data/stats.json
             git commit -m "chore: update analytics data"
             git push
           else
-            echo "No changes to data/stats.json"
+            echo "No changes to public/data/stats.json"
           fi
 
       - name: Open issue on failure

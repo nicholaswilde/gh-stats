@@ -1,6 +1,6 @@
 [global]
 respect-gitignore = true
-exclude = [".git", "node_modules", ".venv", "_site"]
+exclude = [".git", "node_modules", ".venv"]
 disable = ["MD013", "MD033", "MD041"]
 
 [MD007]

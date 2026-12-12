@@ -105,7 +105,7 @@ components:
 
 ## Colors
 
-Catppuccin Mocha is the default palette (`:root` in `style.css`), with Catppuccin Latte applied via `[data-theme="latte"]` and persisted in `localStorage`.
+Catppuccin Mocha is the default palette (`:root` in `public/css/style.css`), with Catppuccin Latte applied via `[data-theme="latte"]` and persisted in `localStorage`.
 
 - **Surfaces**: `base` (`#1e1e2e`), `mantle` (`#181825`) for cards/panels, `surface0` (`#313244`) for interactive controls, and `crust` (`#11111b`) for high-contrast text on primary buttons.
 - **Foregrounds**: `text` (`#cdd6f4`) for primary data and headings, `subtext1` / `subtext0` for labels and metadata, meeting WCAG AA contrast against `base` and `mantle`.
@@ -138,11 +138,11 @@ Depth relies on tonal separation (`base` vs. `mantle` vs. `surface0`), `1px soli
 - **KPI Cards (`.kpi-card`)**: `mantle` background, `surface0` border, `3px` semantic top accent bar, metric value, and period-over-period delta badge.
 - **Controls (`.control-select`, `.control-input`, `.range-group`)**: `surface0` fill, `surface1` border, `2px solid var(--mauve)` `:focus` / `:focus-visible` outline.
 - **Buttons (`.btn`, `.btn-primary`, `.btn-danger`)**: `8px` radius, `0.45rem 0.8rem` padding, `mauve` fill for primary unlock/submit actions and `red` outline/hover fill for re-lock/destructive actions.
-- **Unlock Card (`.unlock-card`)**: Centered `480px` max-width card for client-side PBKDF2-SHA256 + AES-GCM decryption of encrypted `data/stats.json` payloads.
+- **Unlock Card (`.unlock-card`)**: Centered `480px` max-width card for client-side PBKDF2-SHA256 + AES-GCM decryption of encrypted `public/data/stats.json` payloads.
 
 ## Do's and Don'ts
 
-- **Do** use CSS custom properties from `style.css` (`--base`, `--mantle`, `--surface0`, `--text`, `--mauve`, etc.) so Mocha and Latte themes stay synchronized.
+- **Do** use CSS custom properties from `public/css/style.css` (`--base`, `--mantle`, `--surface0`, `--text`, `--mauve`, etc.) so Mocha and Latte themes stay synchronized.
 - **Do** preserve keyboard focus outlines (`--mauve`) and ARIA labels on interactive controls.
 - **Don't** introduce external CSS frameworks, custom web-font downloads, or build steps.
-- **Don't** hardcode ad-hoc hex colors or inline styles in `app.js` or `index.html`.
+- **Don't** hardcode ad-hoc hex colors or inline styles in `public/js/app.js` or `public/index.html`.

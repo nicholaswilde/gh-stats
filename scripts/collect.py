@@ -23,7 +23,7 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG_PATH = ROOT_DIR / "config.json"
-DEFAULT_OUTPUT_PATH = ROOT_DIR / "data" / "stats.json"
+DEFAULT_OUTPUT_PATH = ROOT_DIR / "public" / "data" / "stats.json"
 
 GITHUB_API = "https://api.github.com"
 API_VERSION = "2022-11-28"
@@ -420,7 +420,7 @@ def load_existing_stats(output_path: Path, passphrase: str | None) -> dict[str, 
 
 
 def main(argv: list[str] | None = None) -> int:
-  parser = argparse.ArgumentParser(description="Collect GitHub analytics into data/stats.json")
+  parser = argparse.ArgumentParser(description="Collect GitHub analytics into public/data/stats.json")
   parser.add_argument(
     "--backfill-stars",
     action="store_true",

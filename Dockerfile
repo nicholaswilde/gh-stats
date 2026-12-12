@@ -1,7 +1,6 @@
 FROM nginx:alpine
 
-COPY index.html style.css app.js /usr/share/nginx/html/
-COPY data/ /usr/share/nginx/html/data/
+COPY public/ /usr/share/nginx/html/
 
 EXPOSE 80
 

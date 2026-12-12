@@ -146,3 +146,8 @@ def test_mock_data_generation(tmp_path: Path) -> None:
   assert enc["encrypted"] is True
   decrypted = collect.decrypt_payload(enc, "test-secret")
   assert len(decrypted["repos"]) == 4
+
+
+def test_default_paths() -> None:
+  assert collect.DEFAULT_OUTPUT_PATH == ROOT_DIR / "public" / "data" / "stats.json"
+  assert collect.DEFAULT_CONFIG_PATH == ROOT_DIR / "config.json"
