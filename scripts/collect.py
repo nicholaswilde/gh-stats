@@ -149,7 +149,7 @@ def encrypt_payload(
 
   return {
     "encrypted": True,
-    "title": title if title is not None else data.get("title", "gh-stats"),
+    "title": title if title is not None else data.get("title", "GitHub Stats"),
     "updated_at": updated_at if updated_at is not None else data.get("updated_at", utc_now_iso()),
     "kdf": "PBKDF2-SHA256",
     "iterations": PBKDF2_ITERATIONS,
@@ -494,7 +494,7 @@ def main(argv: list[str] | None = None) -> int:
     return 1
 
   updated_at = utc_now_iso()
-  title = config.get("title", "gh-stats")
+  title = config.get("title", "GitHub Stats")
   payload: dict[str, Any] = {
     "title": title,
     "updated_at": updated_at,

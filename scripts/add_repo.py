@@ -27,7 +27,7 @@ def add_repos(repos: list[str], config_path: Path = DEFAULT_CONFIG_PATH) -> list
   if config_path.exists():
     config = json.loads(config_path.read_text(encoding="utf-8"))
   else:
-    config = {"title": "gh-stats", "repos": []}
+    config = {"title": "GitHub Stats", "repos": []}
 
   existing = list(config.get("repos", []))
   seen_lower = {r.lower(): r for r in existing}

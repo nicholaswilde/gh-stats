@@ -1,6 +1,6 @@
 ---
 version: alpha
-name: gh-stats
+name: GitHub Stats
 description: >-
   Zero-build static GitHub Pages analytics dashboard using Catppuccin Mocha
   (default dark) and Catppuccin Latte (light toggle), system-ui typography,
@@ -101,7 +101,7 @@ components:
 
 ## Overview
 
-`gh-stats` is a zero-build static analytics dashboard for GitHub repositories and ESP32 Web Flasher installs. The interface balances dense operational telemetry with calm readability by pairing Catppuccin surfaces, clear typographic hierarchy, and color-coded KPI accents.
+GitHub Stats is a zero-build static analytics dashboard for GitHub repositories and ESP32 Web Flasher installs. The interface balances dense operational telemetry with calm readability by pairing Catppuccin surfaces, clear typographic hierarchy, and color-coded KPI accents.
 
 ## Colors
 

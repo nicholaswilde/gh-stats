@@ -196,7 +196,7 @@ def generate_mock_data(days: int = 90) -> dict[str, Any]:
   })
 
   return {
-    "title": "gh-stats",
+    "title": "GitHub Stats",
     "updated_at": utc_now_iso(),
     "repos": repos,
     "flasher": flasher,

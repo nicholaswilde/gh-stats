@@ -35,7 +35,7 @@ function buildSampleData() {
   }
 
   return {
-    title: "gh-stats",
+    title: "GitHub Stats",
     updated_at: "2026-02-09T00:30:00Z",
     repos: {
       "alice/alpha-bot": {
@@ -150,6 +150,8 @@ test("renders plaintext dashboard, filters, sorts, expands, and toggles theme", 
 
   await page.goto("/");
   await expect(page.locator("#dashboard-main")).toBeVisible();
+  await expect(page).toHaveTitle("GitHub Stats");
+  await expect(page.locator("#dashboard-title")).toHaveText("GitHub Stats");
 
   // KPI totals in default 30d window
   await expect(page.locator("#kpi-stars-val")).toHaveText("230");

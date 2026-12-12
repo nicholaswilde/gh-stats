@@ -1,4 +1,4 @@
-# gh-stats
+# GitHub Stats
 
 > Zero-build static GitHub Pages analytics dashboard styled with Catppuccin Mocha and Latte, backed by a uv-managed Python collector and an optional Cloudflare Worker + D1 ESP32 Web Flasher tracker.
 
@@ -41,7 +41,7 @@ Static frontend (`public/index.html`, `public/css/style.css`, `public/js/app.js`
 
 # Source: README.md
 
-# :bar_chart: gh-stats
+# :bar_chart: GitHub Stats :star:
 
 [![Collect GitHub Analytics](https://img.shields.io/github/actions/workflow/status/nicholaswilde/gh-stats/collect.yml?branch=main&label=collect&style=for-the-badge&logo=github-actions)](https://github.com/nicholaswilde/gh-stats/actions/workflows/collect.yml)
 [![Deploy to GitHub Pages](https://img.shields.io/github/actions/workflow/status/nicholaswilde/gh-stats/pages.yml?branch=main&label=pages&style=for-the-badge&logo=github-actions)](https://github.com/nicholaswilde/gh-stats/actions/workflows/pages.yml)
@@ -168,7 +168,7 @@ Contributions, issues, and feature requests are welcome via GitHub Issues and Pu
 
 # Source: AGENTS.md
 
-# gh-stats
+# GitHub Stats
 
 Zero-build static GitHub Pages analytics dashboard (`public/index.html`, `public/js/app.js`, `public/css/style.css`, Catppuccin Mocha/Latte, [design spec](.agents/design.md)) consuming `public/data/stats.json`. Python collector (`scripts/collect.py`, `scripts/mock_data.py`, `scripts/add_repo.py`) managed by `uv` (`pyproject.toml`, `uv.lock`) with optional AES-256-GCM encryption + Cloudflare Worker/D1 flasher backend (`worker/`). Task runner: `Taskfile.yml` (`task test`, `task mock`, `task collect`, `task serve`, `task lint`, `task llms`). LLM context index: `llms.txt` and generated `llms-full.txt`.
 
@@ -352,7 +352,7 @@ NEVER commit or stage sensitive personal, financial, or security data to reposit
 
 ---
 version: alpha
-name: gh-stats
+name: GitHub Stats
 description: >-
   Zero-build static GitHub Pages analytics dashboard using Catppuccin Mocha
   (default dark) and Catppuccin Latte (light toggle), system-ui typography,
@@ -453,7 +453,7 @@ components:
 
 ## Overview
 
-`gh-stats` is a zero-build static analytics dashboard for GitHub repositories and ESP32 Web Flasher installs. The interface balances dense operational telemetry with calm readability by pairing Catppuccin surfaces, clear typographic hierarchy, and color-coded KPI accents.
+GitHub Stats is a zero-build static analytics dashboard for GitHub repositories and ESP32 Web Flasher installs. The interface balances dense operational telemetry with calm readability by pairing Catppuccin surfaces, clear typographic hierarchy, and color-coded KPI accents.
 
 ## Colors
 
@@ -504,7 +504,7 @@ Depth relies on tonal separation (`base` vs. `mantle` vs. `surface0`), `1px soli
 
 # Source: .agents/rules/gh-stats-rules.md
 
-# gh-stats Project Rules
+# GitHub Stats Project Rules
 
 - **Zero-Build Static Frontend**: `public/index.html`, `public/js/app.js`, `public/css/style.css` served directly; no bundlers, transpilers, or build steps. Default theme Catppuccin Mocha with Latte toggle.
 - **Data Contract**: Dashboard consumes `public/data/stats.json` (plain JSON or AES-256-GCM encrypted with PBKDF2-SHA256 250,000 iterations). Repository discovery and explicit targets live in `config.json`.
@@ -519,7 +519,7 @@ Depth relies on tonal separation (`base` vs. `mantle` vs. `surface0`), `1px soli
 
 # Agent Skills Catalog
 
-Catalog of Antigravity agent skills available in `gh-stats`.
+Catalog of Antigravity agent skills available in GitHub Stats.
 
 | Skill | Description | Task / Command |
 |---|---|---|

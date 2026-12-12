@@ -761,7 +761,7 @@
   function renderDashboard() {
     if (!state.data) return;
 
-    els.title.textContent = state.data.title || "gh-stats";
+    els.title.textContent = state.data.title || "GitHub Stats";
     document.title = els.title.textContent;
     els.updatedAt.textContent = state.data.updated_at
       ? `Updated ${state.data.updated_at}`

@@ -1,4 +1,4 @@
-# gh-stats
+# GitHub Stats
 
 Zero-build static GitHub Pages analytics dashboard (`public/index.html`, `public/js/app.js`, `public/css/style.css`, Catppuccin Mocha/Latte, [design spec](.agents/design.md)) consuming `public/data/stats.json`. Python collector (`scripts/collect.py`, `scripts/mock_data.py`, `scripts/add_repo.py`) managed by `uv` (`pyproject.toml`, `uv.lock`) with optional AES-256-GCM encryption + Cloudflare Worker/D1 flasher backend (`worker/`). Task runner: `Taskfile.yml` (`task test`, `task mock`, `task collect`, `task serve`, `task lint`, `task llms`). LLM context index: `llms.txt` and generated `llms-full.txt`.
 

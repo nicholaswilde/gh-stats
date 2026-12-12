@@ -1,4 +1,4 @@
-# gh-stats
+# GitHub Stats
 
 > Zero-build static GitHub Pages analytics dashboard styled with Catppuccin Mocha and Latte, backed by a uv-managed Python collector and an optional Cloudflare Worker + D1 ESP32 Web Flasher tracker.
 

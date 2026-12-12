@@ -93,7 +93,7 @@ def test_sort_flasher_stats() -> None:
 
 def test_encrypt_decrypt_roundtrip() -> None:
   payload = {
-    "title": "gh-stats",
+    "title": "GitHub Stats",
     "updated_at": "2026-01-01T00:30:00Z",
     "repos": {"alice/demo": {"stars": 42}},
   }
@@ -112,7 +112,7 @@ def test_encrypt_decrypt_roundtrip() -> None:
 def test_add_repo_validation_and_dedup(tmp_path: Path) -> None:
   cfg_path = tmp_path / "config.json"
   cfg_path.write_text(
-    json.dumps({"title": "gh-stats", "repos": ["alice/beta"]}, indent=2) + "\n",
+    json.dumps({"title": "GitHub Stats", "repos": ["alice/beta"]}, indent=2) + "\n",
     encoding="utf-8",
   )
 

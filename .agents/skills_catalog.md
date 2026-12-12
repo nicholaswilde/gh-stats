@@ -1,6 +1,6 @@
 # Agent Skills Catalog
 
-Catalog of Antigravity agent skills available in `gh-stats`.
+Catalog of Antigravity agent skills available in GitHub Stats.
 
 | Skill | Description | Task / Command |
 |---|---|---|
