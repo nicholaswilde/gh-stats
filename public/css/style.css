@@ -134,6 +134,16 @@ a:hover {
   line-height: 1.2;
 }
 
+.brand h1 a {
+  color: inherit;
+  border-radius: 4px;
+}
+
+.brand h1 a:focus-visible {
+  outline: 2px solid var(--mauve);
+  outline-offset: 2px;
+}
+
 .updated-badge {
   font-size: 0.8rem;
   color: var(--subtext0);
@@ -456,6 +466,32 @@ tbody tr:hover {
 .repo-link-btn:hover {
   text-decoration: underline;
   color: var(--lavender);
+}
+
+.release-link {
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.release-link:focus-visible {
+  outline: 2px solid var(--mauve);
+  outline-offset: 2px;
+}
+
+.table-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--surface0);
+}
+
+.table-count {
+  font-size: 0.85rem;
+  color: var(--subtext0);
 }
 
 .lang-pill {

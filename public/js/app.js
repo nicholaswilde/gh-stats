@@ -1,6 +1,7 @@
 (() => {
   const THEME_STORAGE_KEY = "gh_stats_theme";
   const PASSPHRASE_STORAGE_KEY = "gh_stats_passphrase";
+  const RELEASES_PAGE_SIZE = 25;
 
   const state = {
     rawPayload: null,
@@ -9,6 +10,8 @@
     selectedRepo: "all",
     selectedRange: "30",
     searchQuery: "",
+    releaseSearchQuery: "",
+    releasesLimit: RELEASES_PAGE_SIZE,
     sortKey: "stars",
     sortDir: "desc",
     charts: {
@@ -60,6 +63,10 @@
     els.referrersBody = document.getElementById("referrers-body");
     els.pathsBody = document.getElementById("paths-body");
     els.releasesBody = document.getElementById("releases-body");
+    els.releaseSearch = document.getElementById("release-search");
+    els.releasesFooter = document.getElementById("releases-footer");
+    els.releasesCount = document.getElementById("releases-count");
+    els.releasesMoreBtn = document.getElementById("releases-more-btn");
   }
 
   function escapeHtml(value) {
@@ -679,14 +686,22 @@
       : '<tr><td colspan="3" class="empty-cell">No path data.</td></tr>';
   }
 
-  function renderReleases(reposMap) {
+  function buildReleaseTagUrl(htmlUrl, tag) {
+    if (!htmlUrl || !tag || !/^https?:\/\//i.test(htmlUrl)) {
+      return "";
+    }
+    return `${htmlUrl.replace(/\/+$/, "")}/releases/tag/${encodeURIComponent(tag)}`;
+  }
+
+  function getFilteredReleases(reposMap) {
     const releases = [];
     for (const repo of Object.values(reposMap)) {
       for (const rel of repo.releases || []) {
         releases.push({
           repo: repo.full_name,
-          tag: rel.tag,
-          name: rel.name || rel.tag,
+          html_url: repo.html_url || "",
+          tag: rel.tag || "",
+          name: rel.name || rel.tag || "",
           published_at: rel.published_at || "",
           downloads: Number(rel.downloads) || 0,
           assets: rel.assets || [],
@@ -694,17 +709,29 @@
       }
     }
 
-    releases.sort((a, b) => b.published_at.localeCompare(a.published_at));
+    const q = state.releaseSearchQuery.trim().toLowerCase();
+    const filtered = q
+      ? releases.filter(
+          (rel) =>
+            rel.name.toLowerCase().includes(q) ||
+            rel.tag.toLowerCase().includes(q) ||
+            rel.repo.toLowerCase().includes(q)
+        )
+      : releases;
 
-    if (!releases.length) {
-      els.releasesBody.innerHTML =
-        '<tr><td colspan="5" class="empty-cell">No releases found.</td></tr>';
-      return;
-    }
+    filtered.sort((a, b) => b.published_at.localeCompare(a.published_at));
+    return filtered;
+  }
 
-    els.releasesBody.innerHTML = releases
-      .map((rel, idx) => {
+  function buildReleaseRowsHtml(releases, startIdx) {
+    return releases
+      .map((rel, offset) => {
+        const idx = startIdx + offset;
         const detailId = `release-detail-${idx}`;
+        const releaseUrl = buildReleaseTagUrl(rel.html_url, rel.tag);
+        const releaseCell = releaseUrl
+          ? `<a class="release-link" href="${escapeHtml(releaseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(rel.name)}</a>`
+          : `<strong>${escapeHtml(rel.name)}</strong>`;
         const assetItems = rel.assets.length
           ? rel.assets
               .map(
@@ -716,7 +743,7 @@
 
         return `
         <tr>
-          <td><strong>${escapeHtml(rel.name)}</strong></td>
+          <td>${releaseCell}</td>
           <td>${escapeHtml(rel.repo)}</td>
           <td>${escapeHtml(rel.published_at)}</td>
           <td class="num">${formatNumber(rel.downloads)}</td>
@@ -733,6 +760,55 @@
         </tr>`;
       })
       .join("");
+  }
+
+  function updateReleasesFooter(shown, total) {
+    if (total === 0) {
+      els.releasesFooter.hidden = true;
+      els.releasesMoreBtn.hidden = true;
+      return;
+    }
+    els.releasesFooter.hidden = false;
+    els.releasesCount.textContent = `Showing ${formatNumber(shown)} of ${formatNumber(total)} ${total === 1 ? "release" : "releases"}`;
+    const remaining = total - shown;
+    if (remaining > 0) {
+      els.releasesMoreBtn.hidden = false;
+      els.releasesMoreBtn.textContent = `Show more (${formatNumber(remaining)} remaining)`;
+    } else {
+      els.releasesMoreBtn.hidden = true;
+    }
+  }
+
+  function renderReleases(reposMap) {
+    const releases = getFilteredReleases(reposMap);
+
+    if (!releases.length) {
+      els.releasesBody.innerHTML =
+        '<tr><td colspan="5" class="empty-cell">No releases found.</td></tr>';
+      updateReleasesFooter(0, 0);
+      return;
+    }
+
+    const visible = releases.slice(0, state.releasesLimit);
+    els.releasesBody.innerHTML = buildReleaseRowsHtml(visible, 0);
+    updateReleasesFooter(visible.length, releases.length);
+  }
+
+  function loadMoreReleases() {
+    const releases = getFilteredReleases(getSelectedReposMap());
+    const prevLimit = state.releasesLimit;
+    state.releasesLimit += RELEASES_PAGE_SIZE;
+    const nextSlice = releases.slice(prevLimit, state.releasesLimit);
+    if (nextSlice.length) {
+      els.releasesBody.insertAdjacentHTML(
+        "beforeend",
+        buildReleaseRowsHtml(nextSlice, prevLimit)
+      );
+    }
+    updateReleasesFooter(
+      Math.min(state.releasesLimit, releases.length),
+      releases.length
+    );
   }
 
   function populateRepoSelect() {
@@ -875,6 +951,7 @@
   function bindEvents() {
     els.repoSelect.addEventListener("change", () => {
       state.selectedRepo = els.repoSelect.value;
+      state.releasesLimit = RELEASES_PAGE_SIZE;
       syncUrlState();
       renderDashboard();
     });
@@ -903,6 +980,9 @@
         // Ignore
       }
       state.data = null;
+      state.releaseSearchQuery = "";
+      els.releaseSearch.value = "";
+      state.releasesLimit = RELEASES_PAGE_SIZE;
       showUnlockScreen();
     });
 
@@ -923,6 +1003,20 @@
         const reposMap = getSelectedReposMap();
         const { current } = sliceDates(getSortedDates(reposMap));
         renderReposOverview(current);
+      }
+    });
+
+    els.releaseSearch.addEventListener("input", () => {
+      state.releaseSearchQuery = els.releaseSearch.value;
+      state.releasesLimit = RELEASES_PAGE_SIZE;
+      if (state.data) {
+        renderReleases(getSelectedReposMap());
+      }
+    });
+
+    els.releasesMoreBtn.addEventListener("click", () => {
+      if (state.data) {
+        loadMoreReleases();
       }
     });
 
@@ -947,6 +1041,7 @@
       const repoBtn = event.target.closest("[data-select-repo]");
       if (repoBtn) {
         state.selectedRepo = repoBtn.dataset.selectRepo;
+        state.releasesLimit = RELEASES_PAGE_SIZE;
         syncUrlState();
         renderDashboard();
         return;

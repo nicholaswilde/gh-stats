@@ -20,7 +20,14 @@
           <rect x="21.5" y="5" width="4.5" height="22" rx="1.2" fill="#cba6f7" />
         </svg>
         <div>
-          <h1 id="dashboard-title">GitHub Stats</h1>
+          <h1>
+            <a
+              id="dashboard-title"
+              href="https://github.com/nicholaswilde/gh-stats"
+              target="_blank"
+              rel="noopener noreferrer"
+            >GitHub Stats</a>
+          </h1>
           <span id="updated-at" class="updated-badge">Loading...</span>
         </div>
       </div>
@@ -218,6 +225,13 @@
       <section id="releases-section" class="card section-card">
         <div class="section-header">
           <h2>Releases</h2>
+          <input
+            type="search"
+            id="release-search"
+            class="control-input"
+            placeholder="Filter releases..."
+            aria-label="Filter releases"
+          >
         </div>
         <div class="table-scroll">
           <table id="releases-table">
@@ -232,6 +246,12 @@
             </thead>
             <tbody id="releases-body"></tbody>
           </table>
+        </div>
+        <div id="releases-footer" class="table-footer" hidden>
+          <span id="releases-count" class="table-count"></span>
+          <button type="button" id="releases-more-btn" class="btn" hidden>
+            Show more
+          </button>
         </div>
       </section>
     </div>

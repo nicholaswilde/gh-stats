@@ -152,6 +152,15 @@ test("renders plaintext dashboard, filters, sorts, expands, and toggles theme", 
   await expect(page.locator("#dashboard-main")).toBeVisible();
   await expect(page).toHaveTitle("GitHub Stats");
   await expect(page.locator("#dashboard-title")).toHaveText("GitHub Stats");
+  await expect(page.locator("#dashboard-title")).toHaveAttribute(
+    "href",
+    "https://github.com/nicholaswilde/gh-stats"
+  );
+  await expect(page.locator("#dashboard-title")).toHaveAttribute("target", "_blank");
+  await expect(page.locator("#dashboard-title")).toHaveAttribute(
+    "rel",
+    "noopener noreferrer"
+  );
 
   // KPI totals in default 30d window
   await expect(page.locator("#kpi-stars-val")).toHaveText("230");
@@ -245,4 +254,121 @@ test("handles encrypted payload unlock, wrong passphrase error, and re-lock", as
     sessionStorage.getItem("gh_stats_passphrase")
   );
   expect(cached).toBeNull();
+});
+
+test("paginates and searches releases table and links release tags", async ({
+  page,
+}) => {
+  const sample = buildSampleData();
+  const alphaReleases = [];
+  for (let i = 28; i >= 1; i -= 1) {
+    const day = String(i).padStart(2, "0");
+    const isTop = i === 28;
+    alphaReleases.push({
+      tag: isTop ? "v1.28.0-rc1" : `v1.${i}.0`,
+      name: isTop ? "Holiday Special" : `v1.${i}.0`,
+      published_at: `2026-02-${day}`,
+      downloads: i * 10,
+      assets: [{ name: `alpha-v1.${i}.0.bin`, downloads: i * 10 }],
+    });
+  }
+  sample.repos["alice/alpha-bot"].releases = alphaReleases;
+  sample.repos["alice/no-url-repo"] = {
+    full_name: "alice/no-url-repo",
+    description: "Repo without URL",
+    language: "Python",
+    html_url: "",
+    stars: 5,
+    forks: 1,
+    open_issues: 0,
+    total_downloads: 10,
+    history: {},
+    referrers: [],
+    paths: [],
+    releases: [
+      {
+        tag: "v0.1.0",
+        name: "Initial Release",
+        published_at: "2026-01-10",
+        downloads: 10,
+        assets: [{ name: "no-url.tar.gz", downloads: 10 }],
+      },
+    ],
+  };
+
+  await page.route("**/data/stats.json", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify(sample),
+    })
+  );
+
+  await page.goto("/");
+  await expect(page.locator("#dashboard-main")).toBeVisible();
+
+  const primaryRows = page.locator("#releases-body tr:not(.detail-row)");
+  await expect(primaryRows).toHaveCount(25);
+  await expect(page.locator("#releases-count")).toHaveText(
+    "Showing 25 of 30 releases"
+  );
+  await expect(page.locator("#releases-more-btn")).toBeVisible();
+  await expect(page.locator("#releases-more-btn")).toHaveText(
+    "Show more (5 remaining)"
+  );
+
+  const firstLink = primaryRows.first().locator("a.release-link");
+  await expect(firstLink).toHaveText("Holiday Special");
+  await expect(firstLink).toHaveAttribute(
+    "href",
+    "https://github.com/alice/alpha-bot/releases/tag/v1.28.0-rc1"
+  );
+  await expect(firstLink).toHaveAttribute("target", "_blank");
+  await expect(firstLink).toHaveAttribute("rel", "noopener noreferrer");
+
+  // Expand first row, load remaining rows, verify expanded state stays open and row 25 expands
+  await primaryRows.first().locator(".expand-btn").click();
+  await expect(page.locator("#release-detail-0")).toBeVisible();
+
+  await page.locator("#releases-more-btn").click();
+  await expect(primaryRows).toHaveCount(30);
+  await expect(page.locator("#releases-more-btn")).toBeHidden();
+  await expect(page.locator("#releases-count")).toHaveText(
+    "Showing 30 of 30 releases"
+  );
+  await expect(page.locator("#release-detail-0")).toBeVisible();
+
+  await primaryRows.nth(25).locator(".expand-btn").click();
+  await expect(page.locator("#release-detail-25")).toBeVisible();
+  await expect(page.locator("#release-detail-25")).toContainText("alpha-v1.3.0.bin");
+
+  // Repo without html_url renders <strong> instead of link
+  const noUrlRow = primaryRows.last();
+  await expect(noUrlRow.locator("strong")).toHaveText("Initial Release");
+  await expect(noUrlRow.locator("a.release-link")).toHaveCount(0);
+
+  // Search by tag, release name, and repo
+  await page.locator("#release-search").fill("v1.28.0-rc1");
+  await expect(primaryRows).toHaveCount(1);
+  await expect(page.locator("#releases-more-btn")).toBeHidden();
+  await primaryRows.first().locator(".expand-btn").click();
+  await expect(page.locator("#release-detail-0")).toBeVisible();
+
+  await page.locator("#release-search").fill("Holiday Special");
+  await expect(primaryRows).toHaveCount(1);
+  await expect(primaryRows.first()).toContainText("alice/alpha-bot");
+
+  await page.locator("#release-search").fill("beta-ui");
+  await expect(primaryRows).toHaveCount(1);
+  await expect(primaryRows.first()).toContainText("alice/beta-ui");
+
+  // Empty search result hides footer
+  await page.locator("#release-search").fill("no-such-release");
+  await expect(page.locator("#releases-body")).toContainText("No releases found.");
+  await expect(page.locator("#releases-footer")).toBeHidden();
+
+  // Clearing search resets pagination to 25 rows
+  await page.locator("#release-search").fill("");
+  await expect(primaryRows).toHaveCount(25);
+  await expect(page.locator("#releases-more-btn")).toBeVisible();
 });
