@@ -1084,3 +1084,131 @@ def test_collect_main_concurrent_auth_error_fails_fast(
   rc = collect.main(["--workers", "2", "--config", str(cfg), "--output", str(tmp_path / "stats.json")])
   assert rc == 1
   assert "Authentication error collecting" in capsys.readouterr().err
+
+
+def test_collect_main_default_preserves_dropped_repos(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+  _clear_collect_env(monkeypatch)
+  cfg = tmp_path / "config.json"
+  cfg.write_text(json.dumps({"repos": ["alice/kept"]}), encoding="utf-8")
+  out = tmp_path / "stats.json"
+  out.write_text(
+    json.dumps({
+      "repos": {
+        "alice/dropped": {"stars": 5},
+        "alice/kept": {"stars": 1},
+      }
+    }),
+    encoding="utf-8",
+  )
+
+  monkeypatch.setattr(collect, "discover_repos", lambda *a, **kw: [])
+  monkeypatch.setattr(collect, "collect_repo", lambda slug, **kw: {"full_name": slug, "stars": 2})
+
+  rc = collect.main(["--config", str(cfg), "--output", str(out)])
+  assert rc == 0
+
+  written = json.loads(out.read_text(encoding="utf-8"))
+  assert list(written["repos"].keys()) == ["alice/dropped", "alice/kept"]
+  assert written["repos"]["alice/dropped"] == {"stars": 5}
+  assert written["repos"]["alice/kept"] == {"full_name": "alice/kept", "stars": 2}
+
+
+def test_collect_main_prune_removes_dropped_repos(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+  _clear_collect_env(monkeypatch)
+  cfg = tmp_path / "config.json"
+  cfg.write_text(json.dumps({"repos": ["alice/kept-config", "alice/transient-fail"]}), encoding="utf-8")
+  out = tmp_path / "stats.json"
+  out.write_text(
+    json.dumps({
+      "repos": {
+        "alice/dropped": {"stars": 5},
+        "alice/kept-config": {"stars": 1},
+        "alice/kept-discovered": {"stars": 2},
+        "alice/transient-fail": {"stars": 7},
+      },
+      "flasher": {"total_flashes": 3, "daily": {"2026-01-01": 3}, "by_repo": {}},
+    }),
+    encoding="utf-8",
+  )
+
+  monkeypatch.setattr(collect, "discover_repos", lambda *a, **kw: ["alice/kept-discovered", "alice/new"])
+
+  def fake_collect(slug: str, **kwargs: Any) -> dict[str, Any]:
+    if slug == "alice/transient-fail":
+      raise collect.ApiError(500, "err")
+    return {"full_name": slug, "stars": 10}
+
+  monkeypatch.setattr(collect, "collect_repo", fake_collect)
+
+  rc = collect.main(["--prune", "--config", str(cfg), "--output", str(out)])
+  assert rc == 0
+
+  written = json.loads(out.read_text(encoding="utf-8"))
+  assert "alice/dropped" not in written["repos"]
+  assert list(written["repos"].keys()) == [
+    "alice/kept-config",
+    "alice/kept-discovered",
+    "alice/new",
+    "alice/transient-fail",
+  ]
+  assert written["repos"]["alice/transient-fail"] == {"stars": 7}
+  assert written["repos"]["alice/kept-config"]["stars"] == 10
+  assert written["repos"]["alice/kept-discovered"]["stars"] == 10
+  assert written["repos"]["alice/new"]["stars"] == 10
+  assert written["flasher"]["total_flashes"] == 3
+
+
+def test_collect_main_prune_skipped_on_discovery_failure(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+  _clear_collect_env(monkeypatch)
+  cfg = tmp_path / "config.json"
+  cfg.write_text(json.dumps({"repos": ["alice/kept"]}), encoding="utf-8")
+  out = tmp_path / "stats.json"
+  out.write_text(
+    json.dumps({
+      "repos": {
+        "alice/dropped": {"stars": 5},
+        "alice/kept": {"stars": 1},
+      }
+    }),
+    encoding="utf-8",
+  )
+
+  def fail_discover(*args: Any, **kwargs: Any) -> list[str]:
+    raise collect.ApiError(500, "boom")
+
+  monkeypatch.setattr(collect, "discover_repos", fail_discover)
+  monkeypatch.setattr(collect, "collect_repo", lambda slug, **kw: {"full_name": slug, "stars": 10})
+
+  rc = collect.main(["--prune", "--config", str(cfg), "--output", str(out)])
+  assert rc == 0
+
+  stderr = capsys.readouterr().err
+  assert "Warning: repo discovery failed" in stderr
+  assert "Warning: skipping --prune because repo discovery failed" in stderr
+
+  written = json.loads(out.read_text(encoding="utf-8"))
+  assert list(written["repos"].keys()) == ["alice/dropped", "alice/kept"]
+
+
+def test_collect_main_prune_empty_target_repos_clears_when_discovery_succeeds(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+  _clear_collect_env(monkeypatch)
+  cfg = tmp_path / "config.json"
+  cfg.write_text(json.dumps({"repos": []}), encoding="utf-8")
+  out = tmp_path / "stats.json"
+  out.write_text(json.dumps({"repos": {"alice/old": {"stars": 4}}}), encoding="utf-8")
+
+  monkeypatch.setattr(collect, "discover_repos", lambda *a, **kw: [])
+
+  rc = collect.main(["--prune", "--config", str(cfg), "--output", str(out)])
+  assert rc == 0
+
+  written = json.loads(out.read_text(encoding="utf-8"))
+  assert written["repos"] == {}

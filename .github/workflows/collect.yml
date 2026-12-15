@@ -11,6 +11,11 @@ on:
         required: false
         type: boolean
         default: false
+      prune:
+        description: Remove repositories absent from config and auto-discovery
+        required: false
+        type: boolean
+        default: false
 
 concurrency:
   group: collect-analytics
@@ -42,11 +47,14 @@ jobs:
           FLASHER_STATS_URL: ${{ secrets.FLASHER_STATS_URL }}
           FLASHER_STATS_TOKEN: ${{ secrets.FLASHER_STATS_TOKEN }}
         run: |
+          args=()
           if [ "${{ inputs.backfill_stars }}" = "true" ]; then
-            uv run python scripts/collect.py --backfill-stars
-          else
-            uv run python scripts/collect.py
+            args+=(--backfill-stars)
           fi
+          if [ "${{ inputs.prune }}" = "true" ]; then
+            args+=(--prune)
+          fi
+          uv run python scripts/collect.py "${args[@]}"
 
       - name: Commit updated stats
         run: |

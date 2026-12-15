@@ -494,6 +494,11 @@ def main(argv: list[str] | None = None) -> int:
     help="Backfill historical cumulative star counts from stargazer timestamps",
   )
   parser.add_argument(
+    "--prune",
+    action="store_true",
+    help="Remove repositories from stats.json not present in resolved target repositories",
+  )
+  parser.add_argument(
     "--config",
     type=Path,
     default=DEFAULT_CONFIG_PATH,
@@ -536,6 +541,7 @@ def main(argv: list[str] | None = None) -> int:
   existing_repos = existing_data.get("repos", {})
 
   target_repos: set[str] = set(config.get("repos", []))
+  discovery_succeeded = True
   try:
     discovered = discover_repos(config.get("auto_discover", {}), token)
     target_repos.update(discovered)
@@ -543,10 +549,18 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Authentication error during repo discovery: {exc}", file=sys.stderr)
     return 1
   except Exception as exc:
+    discovery_succeeded = False
     print(f"Warning: repo discovery failed: {exc}", file=sys.stderr)
 
   ordered_repos = sorted(target_repos, key=str.lower)
-  collected_repos: dict[str, Any] = dict(existing_repos)
+  if args.prune and not discovery_succeeded:
+    print("Warning: skipping --prune because repo discovery failed", file=sys.stderr)
+
+  collected_repos: dict[str, Any] = (
+    {k: v for k, v in existing_repos.items() if k in target_repos}
+    if args.prune and discovery_succeeded
+    else dict(existing_repos)
+  )
   today = utc_today()
   failures = 0
 
