@@ -18,6 +18,33 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Lint Markdown
+        uses: rvben/rumdl@v0
+
+      - name: Install yamllint-rs
+        run: |
+          curl -fsSL \
+            https://github.com/AvnerCohen/yamllint-rs/releases/latest/download/yamllint-rs-linux-amd64 \
+            -o /tmp/yamllint-rs
+          sudo install -m 755 /tmp/yamllint-rs /usr/local/bin/yamllint-rs
+
+      - name: Lint YAML
+        run: yamllint-rs .
+
+      - name: Install taplo
+        uses: taiki-e/install-action@taplo
+
+      - name: Lint and check TOML formatting
+        run: |
+          taplo lint
+          taplo fmt --check
+
   test:
     runs-on: ubuntu-latest
     steps:
