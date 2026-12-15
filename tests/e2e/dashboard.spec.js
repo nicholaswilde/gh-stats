@@ -372,3 +372,106 @@ test("paginates and searches releases table and links release tags", async ({
   await expect(primaryRows).toHaveCount(25);
   await expect(page.locator("#releases-more-btn")).toBeVisible();
 });
+
+test("surfaces repo external links, description, and open issues", async ({
+  page,
+}) => {
+  const sample = buildSampleData();
+  sample.repos["alice/no-meta"] = {
+    full_name: "alice/no-meta",
+    description: "",
+    language: "Go",
+    html_url: "",
+    stars: 12,
+    forks: 2,
+    open_issues: 0,
+    total_downloads: 0,
+    history: {},
+    referrers: [],
+    paths: [],
+    releases: [],
+  };
+
+  await page.route("**/data/stats.json", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify(sample),
+    })
+  );
+
+  await page.goto("/");
+  await expect(page.locator("#dashboard-main")).toBeVisible();
+
+  // All-repos view: banner hidden, external link on repos with html_url, absent without
+  await expect(page.locator("#repo-banner")).toBeHidden();
+
+  const alphaRow = page
+    .locator("#repos-overview-body tr")
+    .filter({ hasText: "alice/alpha-bot" });
+  const alphaExternal = alphaRow.locator("a.repo-external-link");
+  await expect(alphaExternal).toHaveAttribute(
+    "href",
+    "https://github.com/alice/alpha-bot"
+  );
+  await expect(alphaExternal).toHaveAttribute("target", "_blank");
+  await expect(alphaExternal).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(alphaExternal).toHaveAttribute(
+    "aria-label",
+    "Open alice/alpha-bot on GitHub"
+  );
+
+  const noMetaRow = page
+    .locator("#repos-overview-body tr")
+    .filter({ hasText: "alice/no-meta" });
+  await expect(noMetaRow.locator(".repo-link-btn")).toHaveText("alice/no-meta");
+  await expect(noMetaRow.locator("a.repo-external-link")).toHaveCount(0);
+
+  // Clicking repo button filters dashboard and renders single-repo banner
+  await alphaRow.locator(".repo-link-btn").click();
+  await expect(page.locator("#repos-overview-section")).toBeHidden();
+  await expect(page.locator("#repo-banner")).toBeVisible();
+  await expect(page.locator("#repo-banner-name")).toHaveText("alice/alpha-bot");
+  await expect(page.locator("#repo-banner-desc")).toBeVisible();
+  await expect(page.locator("#repo-banner-desc")).toHaveText(
+    "ESP32 firmware automation"
+  );
+  await expect(page.locator("#repo-banner-issues")).toHaveText("3 open issues");
+  await expect(page.locator("#repo-banner-link")).toBeVisible();
+  await expect(page.locator("#repo-banner-link")).toHaveAttribute(
+    "href",
+    "https://github.com/alice/alpha-bot"
+  );
+  await expect(page.locator("#repo-banner-link")).toHaveAttribute(
+    "target",
+    "_blank"
+  );
+  await expect(page.locator("#repo-banner-link")).toHaveAttribute(
+    "rel",
+    "noopener noreferrer"
+  );
+
+  // Singular open issue + description on alice/beta-ui
+  await page.locator("#repo-select").selectOption("alice/beta-ui");
+  await expect(page.locator("#repo-banner-desc")).toBeVisible();
+  await expect(page.locator("#repo-banner-desc")).toHaveText(
+    "Dashboard UI toolkit"
+  );
+  await expect(page.locator("#repo-banner-issues")).toHaveText("1 open issue");
+  await expect(page.locator("#repo-banner-link")).toHaveAttribute(
+    "href",
+    "https://github.com/alice/beta-ui"
+  );
+
+  // Empty description and html_url hide description/link while keeping 0 open issues
+  await page.locator("#repo-select").selectOption("alice/no-meta");
+  await expect(page.locator("#repo-banner")).toBeVisible();
+  await expect(page.locator("#repo-banner-desc")).toBeHidden();
+  await expect(page.locator("#repo-banner-link")).toBeHidden();
+  await expect(page.locator("#repo-banner-issues")).toHaveText("0 open issues");
+
+  // Returning to all repos hides banner and restores overview table
+  await page.locator("#repo-select").selectOption("all");
+  await expect(page.locator("#repo-banner")).toBeHidden();
+  await expect(page.locator("#repos-overview-section")).toBeVisible();
+});

@@ -83,6 +83,31 @@
     </section>
 
     <div id="dashboard-main" hidden>
+      <section id="repo-banner" class="card repo-banner" aria-label="Repository details" hidden>
+        <div class="repo-banner-main">
+          <h2 id="repo-banner-name" class="repo-banner-name"></h2>
+          <p id="repo-banner-desc" class="repo-banner-desc" hidden></p>
+        </div>
+        <div class="repo-banner-meta">
+          <span id="repo-banner-issues" class="repo-meta-pill"></span>
+          <a
+            id="repo-banner-link"
+            class="btn repo-banner-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          >
+            <span>View on GitHub</span>
+            <svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+          </a>
+        </div>
+      </section>
+
       <section id="kpi-grid" class="kpi-grid" aria-label="Key metrics">
         <article class="kpi-card" data-kpi="stars">
           <div class="kpi-label">Stars</div>

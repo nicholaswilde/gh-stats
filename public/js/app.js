@@ -2,6 +2,12 @@
   const THEME_STORAGE_KEY = "gh_stats_theme";
   const PASSPHRASE_STORAGE_KEY = "gh_stats_passphrase";
   const RELEASES_PAGE_SIZE = 25;
+  const EXTERNAL_LINK_SVG =
+    '<svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />' +
+    '<polyline points="15 3 21 3 21 9" />' +
+    '<line x1="10" y1="14" x2="21" y2="3" />' +
+    "</svg>";
 
   const state = {
     rawPayload: null,
@@ -36,6 +42,11 @@
     els.passphraseInput = document.getElementById("passphrase-input");
     els.unlockError = document.getElementById("unlock-error");
     els.dashboardMain = document.getElementById("dashboard-main");
+    els.repoBanner = document.getElementById("repo-banner");
+    els.repoBannerName = document.getElementById("repo-banner-name");
+    els.repoBannerDesc = document.getElementById("repo-banner-desc");
+    els.repoBannerIssues = document.getElementById("repo-banner-issues");
+    els.repoBannerLink = document.getElementById("repo-banner-link");
 
     els.kpiStarsVal = document.getElementById("kpi-stars-val");
     els.kpiStarsDelta = document.getElementById("kpi-stars-delta");
@@ -80,6 +91,13 @@
 
   function formatNumber(value) {
     return Number(value || 0).toLocaleString();
+  }
+
+  function safeHttpUrl(url) {
+    if (!url || !/^https?:\/\//i.test(url)) {
+      return "";
+    }
+    return String(url);
   }
 
   function cssVar(name) {
@@ -535,6 +553,7 @@
         }
         return {
           name: repo.full_name,
+          html_url: safeHttpUrl(repo.html_url),
           language: repo.language || "—",
           stars: Number(repo.stars) || 0,
           forks: Number(repo.forks) || 0,
@@ -571,9 +590,16 @@
         (row) => `
       <tr>
         <td>
-          <button type="button" class="repo-link-btn" data-select-repo="${escapeHtml(row.name)}">
-            ${escapeHtml(row.name)}
-          </button>
+          <div class="repo-cell">
+            <button type="button" class="repo-link-btn" data-select-repo="${escapeHtml(row.name)}">
+              ${escapeHtml(row.name)}
+            </button>
+            ${
+              row.html_url
+                ? `<a class="repo-external-link" href="${escapeHtml(row.html_url)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(row.name)} on GitHub" title="Open on GitHub">${EXTERNAL_LINK_SVG}</a>`
+                : ""
+            }
+          </div>
         </td>
         <td><span class="lang-pill">${escapeHtml(row.language)}</span></td>
         <td class="num">${formatNumber(row.stars)}</td>
@@ -687,10 +713,11 @@
   }
 
   function buildReleaseTagUrl(htmlUrl, tag) {
-    if (!htmlUrl || !tag || !/^https?:\/\//i.test(htmlUrl)) {
+    const safeUrl = safeHttpUrl(htmlUrl);
+    if (!safeUrl || !tag) {
       return "";
     }
-    return `${htmlUrl.replace(/\/+$/, "")}/releases/tag/${encodeURIComponent(tag)}`;
+    return `${safeUrl.replace(/\/+$/, "")}/releases/tag/${encodeURIComponent(tag)}`;
   }
 
   function getFilteredReleases(reposMap) {
@@ -834,6 +861,48 @@
     }
   }
 
+  function renderRepoBanner() {
+    if (
+      state.selectedRepo === "all" ||
+      !state.data ||
+      !state.data.repos ||
+      !state.data.repos[state.selectedRepo]
+    ) {
+      els.repoBanner.hidden = true;
+      return;
+    }
+
+    const repo = state.data.repos[state.selectedRepo];
+    const name = repo.full_name || state.selectedRepo;
+    const desc = (repo.description || "").trim();
+    const openIssues = Number(repo.open_issues) || 0;
+    const url = safeHttpUrl(repo.html_url);
+
+    els.repoBannerName.textContent = name;
+    if (desc) {
+      els.repoBannerDesc.textContent = desc;
+      els.repoBannerDesc.hidden = false;
+    } else {
+      els.repoBannerDesc.textContent = "";
+      els.repoBannerDesc.hidden = true;
+    }
+
+    els.repoBannerIssues.textContent = `${formatNumber(openIssues)} ${
+      openIssues === 1 ? "open issue" : "open issues"
+    }`;
+
+    if (url) {
+      els.repoBannerLink.href = url;
+      els.repoBannerLink.setAttribute("aria-label", `Open ${name} on GitHub`);
+      els.repoBannerLink.hidden = false;
+    } else {
+      els.repoBannerLink.removeAttribute("href");
+      els.repoBannerLink.hidden = true;
+    }
+
+    els.repoBanner.hidden = false;
+  }
+
   function renderDashboard() {
     if (!state.data) return;
 
@@ -845,6 +914,7 @@
 
     populateRepoSelect();
     updateRangeButtons();
+    renderRepoBanner();
 
     const reposMap = getSelectedReposMap();
     const allDates = getSortedDates(reposMap);
