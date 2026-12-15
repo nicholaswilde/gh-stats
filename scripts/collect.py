@@ -8,10 +8,12 @@ import base64
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -31,6 +33,10 @@ PBKDF2_ITERATIONS = 250000
 SALT_BYTES = 16
 IV_BYTES = 12
 KEY_BYTES = 32
+DEFAULT_MAX_RETRIES = 3
+DEFAULT_BACKOFF_BASE = 1.0
+DEFAULT_MAX_RETRY_DELAY = 60.0
+DEFAULT_WORKERS = 4
 
 
 class AuthError(Exception):
@@ -178,13 +184,64 @@ def decrypt_payload(envelope: dict[str, Any], passphrase: str) -> dict[str, Any]
     raise ValueError("Failed to decrypt payload: invalid passphrase or corrupted data") from exc
 
 
+def _get_header(headers: Any, name: str) -> str | None:
+  if not headers:
+    return None
+  target = name.lower()
+  for key, value in headers.items():
+    if key.lower() == target:
+      return str(value).strip()
+  return None
+
+
+def _is_retryable_http_error(status: int, headers: Any, body: str) -> bool:
+  if status == 429 or 500 <= status < 600:
+    return True
+  if status == 403:
+    return (
+      _get_header(headers, "Retry-After") is not None
+      or _get_header(headers, "X-RateLimit-Remaining") == "0"
+      or "rate limit" in body.lower()
+    )
+  return False
+
+
+def _retry_delay(
+  attempt: int,
+  status: int,
+  headers: Any,
+  backoff_base: float,
+  max_delay: float,
+) -> float:
+  retry_after = _get_header(headers, "Retry-After")
+  if retry_after is not None:
+    try:
+      return min(max(0.0, float(retry_after)), max_delay)
+    except ValueError:
+      pass
+
+  if status in (403, 429):
+    remaining = _get_header(headers, "X-RateLimit-Remaining")
+    reset = _get_header(headers, "X-RateLimit-Reset")
+    if reset is not None and (remaining is None or remaining == "0"):
+      try:
+        return min(max(0.0, float(reset) - time.time()), max_delay)
+      except ValueError:
+        pass
+
+  return min(backoff_base * (2**attempt), max_delay)
+
+
 def http_get_json(
   url_or_path: str,
   token: str | None = None,
   accept: str = "application/vnd.github+json",
   is_github: bool = True,
+  max_retries: int = DEFAULT_MAX_RETRIES,
+  backoff_base: float = DEFAULT_BACKOFF_BASE,
+  max_retry_delay: float = DEFAULT_MAX_RETRY_DELAY,
 ) -> Any:
-  """Execute an HTTP GET request and return parsed JSON."""
+  """Execute an HTTP GET request and return parsed JSON with bounded retries."""
   url = (
     url_or_path
     if url_or_path.startswith("http://") or url_or_path.startswith("https://")
@@ -199,18 +256,28 @@ def http_get_json(
   if token:
     headers["Authorization"] = f"Bearer {token}"
 
-  req = urllib.request.Request(url, headers=headers, method="GET")
-  try:
-    with urllib.request.urlopen(req, timeout=30) as resp:
-      raw = resp.read().decode("utf-8")
-      return json.loads(raw) if raw else None
-  except urllib.error.HTTPError as exc:
-    body = exc.read().decode("utf-8", errors="replace")[:300]
-    if exc.code == 401:
-      raise AuthError(f"Authentication failed for {url}: {body}") from exc
-    raise ApiError(exc.code, body) from exc
-  except urllib.error.URLError as exc:
-    raise ApiError(0, str(exc.reason)) from exc
+  attempts = max(0, max_retries)
+  for attempt in range(attempts + 1):
+    req = urllib.request.Request(url, headers=headers, method="GET")
+    try:
+      with urllib.request.urlopen(req, timeout=30) as resp:
+        raw = resp.read().decode("utf-8")
+        return json.loads(raw) if raw else None
+    except urllib.error.HTTPError as exc:
+      body = exc.read().decode("utf-8", errors="replace")[:300]
+      if exc.code == 401:
+        raise AuthError(f"Authentication failed for {url}: {body}") from exc
+      if attempt < attempts and _is_retryable_http_error(exc.code, exc.headers, body):
+        delay = _retry_delay(attempt, exc.code, exc.headers, backoff_base, max_retry_delay)
+        time.sleep(delay)
+        continue
+      raise ApiError(exc.code, body) from exc
+    except (urllib.error.URLError, TimeoutError) as exc:
+      if attempt < attempts:
+        delay = _retry_delay(attempt, 0, None, backoff_base, max_retry_delay)
+        time.sleep(delay)
+        continue
+      raise ApiError(0, str(getattr(exc, "reason", exc))) from exc
 
 
 def github_get_paginated(
@@ -438,7 +505,17 @@ def main(argv: list[str] | None = None) -> int:
     default=DEFAULT_OUTPUT_PATH,
     help="Path to output stats.json",
   )
+  parser.add_argument(
+    "--workers",
+    type=int,
+    default=DEFAULT_WORKERS,
+    help=f"Number of concurrent repository workers (default: {DEFAULT_WORKERS})",
+  )
   args = parser.parse_args(argv)
+
+  if args.workers < 1:
+    print("Error: --workers must be >= 1", file=sys.stderr)
+    return 1
 
   if not args.config.exists():
     print(f"Error: config file not found: {args.config}", file=sys.stderr)
@@ -473,21 +550,32 @@ def main(argv: list[str] | None = None) -> int:
   today = utc_today()
   failures = 0
 
-  for slug in ordered_repos:
-    try:
-      collected_repos[slug] = collect_repo(
-        slug,
-        token=token,
-        existing_repo=existing_repos.get(slug),
-        today=today,
-        backfill_stars=args.backfill_stars,
-      )
-    except AuthError as exc:
-      print(f"Authentication error collecting {slug}: {exc}", file=sys.stderr)
-      return 1
-    except Exception as exc:
-      failures += 1
-      print(f"Warning: failed to collect {slug}: {exc}", file=sys.stderr)
+  if ordered_repos:
+    max_workers = min(args.workers, len(ordered_repos))
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+      future_to_slug = {
+        executor.submit(
+          collect_repo,
+          slug,
+          token=token,
+          existing_repo=existing_repos.get(slug),
+          today=today,
+          backfill_stars=args.backfill_stars,
+        ): slug
+        for slug in ordered_repos
+      }
+      for future in as_completed(future_to_slug):
+        slug = future_to_slug[future]
+        try:
+          collected_repos[slug] = future.result()
+        except AuthError as exc:
+          for pending in future_to_slug:
+            pending.cancel()
+          print(f"Authentication error collecting {slug}: {exc}", file=sys.stderr)
+          return 1
+        except Exception as exc:
+          failures += 1
+          print(f"Warning: failed to collect {slug}: {exc}", file=sys.stderr)
 
   if ordered_repos and failures == len(ordered_repos):
     print("Error: all repositories failed to collect.", file=sys.stderr)

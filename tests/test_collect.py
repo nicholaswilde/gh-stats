@@ -6,6 +6,7 @@ import io
 import json
 import runpy
 import sys
+import threading
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -254,6 +255,9 @@ def test_http_get_json_success_and_headers(monkeypatch: pytest.MonkeyPatch) -> N
 
 
 def test_http_get_json_errors(monkeypatch: pytest.MonkeyPatch) -> None:
+  sleeps: list[float] = []
+  monkeypatch.setattr(collect.time, "sleep", sleeps.append)
+
   def raise_401(req: urllib.request.Request, timeout: int = 30) -> Any:
     raise urllib.error.HTTPError(
       req.full_url, 401, "Unauthorized", {}, io.BytesIO(b"bad token")  # type: ignore[arg-type]
@@ -262,26 +266,230 @@ def test_http_get_json_errors(monkeypatch: pytest.MonkeyPatch) -> None:
   monkeypatch.setattr(urllib.request, "urlopen", raise_401)
   with pytest.raises(collect.AuthError, match="Authentication failed"):
     collect.http_get_json("/repos/alice/demo", token="bad")
+  assert sleeps == []
 
   def raise_403(req: urllib.request.Request, timeout: int = 30) -> Any:
     raise urllib.error.HTTPError(
       req.full_url, 403, "Forbidden", {}, io.BytesIO(b"rate limited")  # type: ignore[arg-type]
     )
 
+  sleeps.clear()
   monkeypatch.setattr(urllib.request, "urlopen", raise_403)
   with pytest.raises(collect.ApiError) as exc_info:
     collect.http_get_json("/repos/alice/demo")
   assert exc_info.value.status == 403
   assert "rate limited" in exc_info.value.message
+  assert len(sleeps) == collect.DEFAULT_MAX_RETRIES
 
   def raise_url_err(req: urllib.request.Request, timeout: int = 30) -> Any:
     raise urllib.error.URLError("dns error")
 
+  sleeps.clear()
   monkeypatch.setattr(urllib.request, "urlopen", raise_url_err)
   with pytest.raises(collect.ApiError) as url_exc:
     collect.http_get_json("/repos/alice/demo")
   assert url_exc.value.status == 0
   assert "dns error" in url_exc.value.message
+  assert len(sleeps) == collect.DEFAULT_MAX_RETRIES
+
+
+def test_http_get_json_retries_transient_5xx_and_network_errors(
+  monkeypatch: pytest.MonkeyPatch,
+) -> None:
+  sleeps: list[float] = []
+  monkeypatch.setattr(collect.time, "sleep", sleeps.append)
+
+  outcomes_5xx: list[Any] = [
+    urllib.error.HTTPError("https://api.github.com/demo", 502, "Bad Gateway", {}, io.BytesIO(b"bad gw")),  # type: ignore[arg-type]
+    urllib.error.HTTPError("https://api.github.com/demo", 503, "Unavailable", {}, io.BytesIO(b"busy")),  # type: ignore[arg-type]
+    _DummyResponse(b'{"recovered": true}'),
+  ]
+
+  def fake_urlopen_5xx(req: urllib.request.Request, timeout: int = 30) -> Any:
+    item = outcomes_5xx.pop(0)
+    if isinstance(item, Exception):
+      raise item
+    return item
+
+  monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen_5xx)
+  assert collect.http_get_json("/demo") == {"recovered": True}
+  assert sleeps == [1.0, 2.0]
+
+  sleeps.clear()
+  outcomes_net: list[Any] = [
+    urllib.error.URLError("temporary failure"),
+    TimeoutError("timed out"),
+    _DummyResponse(b'{"ok": 1}'),
+  ]
+
+  def fake_urlopen_net(req: urllib.request.Request, timeout: int = 30) -> Any:
+    item = outcomes_net.pop(0)
+    if isinstance(item, Exception):
+      raise item
+    return item
+
+  monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen_net)
+  assert collect.http_get_json("/demo") == {"ok": 1}
+  assert sleeps == [1.0, 2.0]
+
+  sleeps.clear()
+  calls = 0
+
+  def always_500(req: urllib.request.Request, timeout: int = 30) -> Any:
+    nonlocal calls
+    calls += 1
+    raise urllib.error.HTTPError(
+      req.full_url, 500, "Internal Server Error", {}, io.BytesIO(b"server err")  # type: ignore[arg-type]
+    )
+
+  monkeypatch.setattr(urllib.request, "urlopen", always_500)
+  with pytest.raises(collect.ApiError) as err_500:
+    collect.http_get_json("/demo", max_retries=2)
+  assert err_500.value.status == 500
+  assert calls == 3
+  assert sleeps == [1.0, 2.0]
+
+
+def test_http_get_json_retries_rate_limit_headers_and_skips_non_retryable(
+  monkeypatch: pytest.MonkeyPatch,
+) -> None:
+  sleeps: list[float] = []
+  monkeypatch.setattr(collect.time, "sleep", sleeps.append)
+  monkeypatch.setattr(collect.time, "time", lambda: 1000.0)
+
+  # 429 with Retry-After header
+  outcomes_429: list[Any] = [
+    urllib.error.HTTPError(
+      "https://api.github.com/demo", 429, "Too Many", {"Retry-After": "5"}, io.BytesIO(b"slow down")  # type: ignore[arg-type]
+    ),
+    _DummyResponse(b'{"ok": "429"}'),
+  ]
+  monkeypatch.setattr(
+    urllib.request,
+    "urlopen",
+    lambda req, timeout=30: (_ for _ in ()).throw(outcomes_429.pop(0))
+    if isinstance(outcomes_429[0], Exception)
+    else outcomes_429.pop(0),
+  )
+  assert collect.http_get_json("/demo") == {"ok": "429"}
+  assert sleeps == [5.0]
+
+  # 403 with X-RateLimit-Remaining: 0 and X-RateLimit-Reset
+  sleeps.clear()
+  outcomes_reset: list[Any] = [
+    urllib.error.HTTPError(
+      "https://api.github.com/demo",
+      403,
+      "Forbidden",
+      {"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "1012"},  # type: ignore[arg-type]
+      io.BytesIO(b"quota exhausted"),
+    ),
+    _DummyResponse(b'{"ok": "reset"}'),
+  ]
+  monkeypatch.setattr(
+    urllib.request,
+    "urlopen",
+    lambda req, timeout=30: (_ for _ in ()).throw(outcomes_reset.pop(0))
+    if isinstance(outcomes_reset[0], Exception)
+    else outcomes_reset.pop(0),
+  )
+  assert collect.http_get_json("/demo") == {"ok": "reset"}
+  assert sleeps == [12.0]
+
+  # 403 with Retry-After clamped to max_retry_delay
+  sleeps.clear()
+  outcomes_clamp: list[Any] = [
+    urllib.error.HTTPError(
+      "https://api.github.com/demo", 403, "Forbidden", {"Retry-After": "999"}, io.BytesIO(b"wait")  # type: ignore[arg-type]
+    ),
+    _DummyResponse(b'{"ok": "clamp"}'),
+  ]
+  monkeypatch.setattr(
+    urllib.request,
+    "urlopen",
+    lambda req, timeout=30: (_ for _ in ()).throw(outcomes_clamp.pop(0))
+    if isinstance(outcomes_clamp[0], Exception)
+    else outcomes_clamp.pop(0),
+  )
+  assert collect.http_get_json("/demo") == {"ok": "clamp"}
+  assert sleeps == [collect.DEFAULT_MAX_RETRY_DELAY]
+
+  # 403 with invalid Retry-After and invalid X-RateLimit-Reset falls back to exponential backoff
+  sleeps.clear()
+  outcomes_invalid: list[Any] = [
+    urllib.error.HTTPError(
+      "https://api.github.com/demo",
+      403,
+      "Forbidden",
+      {"Retry-After": "invalid", "X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "bogus"},  # type: ignore[arg-type]
+      io.BytesIO(b"wait"),
+    ),
+    _DummyResponse(b'{"ok": "fallback"}'),
+  ]
+  monkeypatch.setattr(
+    urllib.request,
+    "urlopen",
+    lambda req, timeout=30: (_ for _ in ()).throw(outcomes_invalid.pop(0))
+    if isinstance(outcomes_invalid[0], Exception)
+    else outcomes_invalid.pop(0),
+  )
+  assert collect.http_get_json("/demo") == {"ok": "fallback"}
+  assert sleeps == [1.0]
+
+  # 404 fails fast (1 call, 0 sleeps)
+  sleeps.clear()
+  calls_404 = 0
+
+  def raise_404(req: urllib.request.Request, timeout: int = 30) -> Any:
+    nonlocal calls_404
+    calls_404 += 1
+    raise urllib.error.HTTPError(req.full_url, 404, "Not Found", {}, io.BytesIO(b"missing"))  # type: ignore[arg-type]
+
+  monkeypatch.setattr(urllib.request, "urlopen", raise_404)
+  with pytest.raises(collect.ApiError) as err_404:
+    collect.http_get_json("/demo")
+  assert err_404.value.status == 404
+  assert calls_404 == 1
+  assert sleeps == []
+
+  # Permission 403 fails fast (1 call, 0 sleeps)
+  sleeps.clear()
+  calls_perm = 0
+
+  def raise_perm_403(req: urllib.request.Request, timeout: int = 30) -> Any:
+    nonlocal calls_perm
+    calls_perm += 1
+    raise urllib.error.HTTPError(
+      req.full_url,
+      403,
+      "Forbidden",
+      {"X-RateLimit-Remaining": "4999"},  # type: ignore[arg-type]
+      io.BytesIO(b"Must have push access"),
+    )
+
+  monkeypatch.setattr(urllib.request, "urlopen", raise_perm_403)
+  with pytest.raises(collect.ApiError) as err_perm:
+    collect.http_get_json("/demo")
+  assert err_perm.value.status == 403
+  assert calls_perm == 1
+  assert sleeps == []
+
+  # 401 with Retry-After fails fast with AuthError (1 call, 0 sleeps)
+  sleeps.clear()
+  calls_401 = 0
+
+  def raise_401_retry(req: urllib.request.Request, timeout: int = 30) -> Any:
+    nonlocal calls_401
+    calls_401 += 1
+    raise urllib.error.HTTPError(
+      req.full_url, 401, "Unauthorized", {"Retry-After": "1"}, io.BytesIO(b"bad token")  # type: ignore[arg-type]
+    )
+
+  monkeypatch.setattr(urllib.request, "urlopen", raise_401_retry)
+  with pytest.raises(collect.AuthError):
+    collect.http_get_json("/demo")
+  assert calls_401 == 1
+  assert sleeps == []
 
 
 def test_github_get_paginated(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -795,3 +1003,84 @@ def test_script_cli_entrypoints(tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
     runpy.run_path(str(SCRIPTS_DIR / "mock_data.py"), run_name="__main__")
   assert mock_exc.value.code == 1
   assert str(SCRIPTS_DIR) in sys.path
+
+
+def test_collect_main_workers_validation(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+  _clear_collect_env(monkeypatch)
+  cfg = tmp_path / "config.json"
+  cfg.write_text(json.dumps({"repos": []}), encoding="utf-8")
+
+  rc = collect.main(["--workers", "0", "--config", str(cfg), "--output", str(tmp_path / "stats.json")])
+  assert rc == 1
+  assert "--workers must be >= 1" in capsys.readouterr().err
+
+
+def test_collect_main_concurrent_workers_deterministic_order(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+  _clear_collect_env(monkeypatch)
+  repos = ["alice/zeta", "alice/beta", "alice/alpha", "alice/gamma"]
+  cfg = tmp_path / "config.json"
+  cfg.write_text(json.dumps({"title": "Concurrent", "repos": repos}), encoding="utf-8")
+  out_concurrent = tmp_path / "concurrent.json"
+  out_serial = tmp_path / "serial.json"
+
+  monkeypatch.setattr(collect, "discover_repos", lambda *a, **kw: [])
+  barrier = threading.Barrier(2, timeout=5)
+  alpha_done = threading.Event()
+  completion_order: list[str] = []
+  order_lock = threading.Lock()
+
+  def fake_collect(slug: str, **kwargs: Any) -> dict[str, Any]:
+    if slug in ("alice/alpha", "alice/zeta"):
+      barrier.wait()
+      if slug == "alice/alpha":
+        alpha_done.wait(timeout=5)
+    with order_lock:
+      completion_order.append(slug)
+    if slug == "alice/zeta":
+      alpha_done.set()
+    return {"full_name": slug, "stars": 1}
+
+  monkeypatch.setattr(collect, "collect_repo", fake_collect)
+  rc_concurrent = collect.main(
+    ["--workers", "4", "--config", str(cfg), "--output", str(out_concurrent)]
+  )
+  assert rc_concurrent == 0
+  assert completion_order.index("alice/zeta") < completion_order.index("alice/alpha")
+
+  concurrent_data = json.loads(out_concurrent.read_text(encoding="utf-8"))
+  expected_keys = ["alice/alpha", "alice/beta", "alice/gamma", "alice/zeta"]
+  assert list(concurrent_data["repos"].keys()) == expected_keys
+
+  monkeypatch.setattr(
+    collect, "collect_repo", lambda slug, **kwargs: {"full_name": slug, "stars": 1}
+  )
+  rc_serial = collect.main(["--workers", "1", "--config", str(cfg), "--output", str(out_serial)])
+  assert rc_serial == 0
+  serial_data = json.loads(out_serial.read_text(encoding="utf-8"))
+  assert list(serial_data["repos"].keys()) == expected_keys
+
+
+def test_collect_main_concurrent_auth_error_fails_fast(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+  _clear_collect_env(monkeypatch)
+  cfg = tmp_path / "config.json"
+  cfg.write_text(
+    json.dumps({"repos": ["alice/one", "alice/two", "alice/three", "alice/four"]}),
+    encoding="utf-8",
+  )
+  monkeypatch.setattr(collect, "discover_repos", lambda *a, **kw: [])
+
+  def fake_collect(slug: str, **kwargs: Any) -> dict[str, Any]:
+    if slug == "alice/one":
+      raise collect.AuthError("expired token")
+    return {"full_name": slug, "stars": 1}
+
+  monkeypatch.setattr(collect, "collect_repo", fake_collect)
+  rc = collect.main(["--workers", "2", "--config", str(cfg), "--output", str(tmp_path / "stats.json")])
+  assert rc == 1
+  assert "Authentication error collecting" in capsys.readouterr().err
