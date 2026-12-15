@@ -82,7 +82,7 @@ task test
 - `task collect` — Run `scripts/collect.py` (pass `-- --backfill-stars` to backfill stars).
 - `task add-repo -- owner/repo` — Add repositories to `config.json`.
 - `task serve` — Serve the dashboard locally at `http://localhost:8000`.
-- `task test` — Run `pytest` and Playwright E2E tests.
+- `task test` — Run `pytest`, Cloudflare Worker (`node --test`), and Playwright E2E tests (`task test:worker` runs Worker tests only).
 - `task coveralls` — Upload Python test coverage to Coveralls.io (requires `COVERALLS_REPO_TOKEN` in `.env`).
 - `task lint` — Run Markdown (`rumdl`), YAML (`yamllint-rs`), and TOML (`taplo`) linters.
 - `task llms` — Regenerate `llms-full.txt` from `llms.txt` and project Markdown docs.
@@ -143,6 +143,17 @@ navigator.sendBeacon(
   JSON.stringify({ repo: "nicholaswilde/esp32-web-flasher", version: "v1.4.2" })
 );
 ```
+
+### Abuse Protection & Rate Limiting
+
+`POST /event` enforces a `1024`-byte (1 KB) UTF-8 request body limit (returning `413` if exceeded) and validates `ALLOWED_OWNER` (returning `403` for other owners). To additionally reject `POST /event` requests missing or outside `ALLOWED_ORIGINS` when `*` is not listed, set `"STRICT_ORIGIN": "true"` (or `"1"`) under `"vars"` in [`worker/wrangler.jsonc`](worker/wrangler.jsonc).
+
+Because Worker-level checks do not throttle non-browser `POST` floods on their own, configure a Cloudflare WAF Rate Limiting rule on the custom domain (**Security → WAF → Rate limiting rules**):
+
+- **Expression**: `(http.host eq "flash-stats.nicholaswilde.io" and http.request.uri.path eq "/event" and http.request.method eq "POST")`
+- **Characteristics**: IP
+- **Threshold**: e.g., `10` requests per `10 seconds`
+- **Action**: `Block`
 
 ## :robot: AI Context
 

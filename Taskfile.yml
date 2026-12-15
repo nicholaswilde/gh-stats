@@ -42,15 +42,22 @@ tasks:
     cmds:
       - uv run pytest -v --cov=scripts --cov-report=term --cov-report=lcov
 
+  test:worker:
+    desc: Run Cloudflare Worker unit tests with Node test runner
+    dir: worker
+    cmds:
+      - npm test
+
   test:e2e:
     desc: Run Playwright E2E browser tests
     cmds:
       - npx playwright test
 
   test:
-    desc: Run both Python and Playwright E2E tests
+    desc: Run Python, Worker, and Playwright E2E tests
     cmds:
       - task: test:python
+      - task: test:worker
       - task: test:e2e
 
   coveralls:

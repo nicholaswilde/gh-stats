@@ -1,4 +1,5 @@
 const REPO_PATTERN = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+export const MAX_EVENT_BODY_BYTES = 1024;
 
 function parseAllowedOrigins(env) {
   return String(env.ALLOWED_ORIGINS || "")
@@ -22,7 +23,40 @@ function buildCorsHeaders(request, env) {
   return headers;
 }
 
-function constantTimeEqual(a, b) {
+function isStrictOriginEnabled(env) {
+  const val = String(env.STRICT_ORIGIN || "").trim().toLowerCase();
+  return val === "true" || val === "1";
+}
+
+async function readBodyWithLimit(request, maxBytes) {
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const combined = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    combined.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(combined);
+}
+
+export function constantTimeEqual(a, b) {
   if (typeof a !== "string" || typeof b !== "string") return false;
   const enc = new TextEncoder();
   const aBytes = enc.encode(a);
@@ -45,6 +79,14 @@ function jsonResponse(body, status, corsHeaders, extraHeaders = {}) {
 }
 
 async function handlePostEvent(request, env, corsHeaders) {
+  const allowedOrigins = parseAllowedOrigins(env);
+  if (isStrictOriginEnabled(env) && !allowedOrigins.includes("*")) {
+    const origin = request.headers.get("Origin");
+    if (!origin || !allowedOrigins.includes(origin)) {
+      return jsonResponse({ error: "Origin not allowed" }, 403, corsHeaders);
+    }
+  }
+
   const contentType = (request.headers.get("Content-Type") || "").toLowerCase();
   if (
     contentType &&
@@ -54,9 +96,18 @@ async function handlePostEvent(request, env, corsHeaders) {
     return jsonResponse({ error: "Unsupported Content-Type" }, 415, corsHeaders);
   }
 
+  const contentLength = Number(request.headers.get("Content-Length"));
+  if (Number.isFinite(contentLength) && contentLength > MAX_EVENT_BODY_BYTES) {
+    return jsonResponse({ error: "Payload too large" }, 413, corsHeaders);
+  }
+
+  const raw = await readBodyWithLimit(request, MAX_EVENT_BODY_BYTES);
+  if (raw === null) {
+    return jsonResponse({ error: "Payload too large" }, 413, corsHeaders);
+  }
+
   let payload;
   try {
-    const raw = await request.text();
     payload = JSON.parse(raw);
   } catch {
     return jsonResponse({ error: "Invalid JSON payload" }, 400, corsHeaders);
