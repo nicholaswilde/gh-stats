@@ -1,4 +1,5 @@
 const crypto = require("crypto");
+const fs = require("fs");
 const { test, expect } = require("@playwright/test");
 
 function buildSampleData() {
@@ -134,6 +135,7 @@ test("shows empty state when stats.json returns 404", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#empty-state")).toBeVisible();
   await expect(page.locator("#dashboard-main")).toBeHidden();
+  await expect(page.locator("#export-group")).toBeHidden();
 });
 
 test("renders plaintext dashboard, filters, sorts, expands, and toggles theme", async ({
@@ -628,4 +630,141 @@ test("filters repositories overview by clickable language pill and select", asyn
   await page.keyboard.press("Enter");
   await expect(rows).toHaveCount(4);
   await expect(page.locator("#lang-filter-clear")).toBeHidden();
+});
+
+async function triggerExport(page, selector) {
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.locator(selector).click(),
+  ]);
+  const filePath = await download.path();
+  return {
+    filename: download.suggestedFilename(),
+    content: fs.readFileSync(filePath, "utf8"),
+  };
+}
+
+test("exports filtered dashboard data as CSV and JSON with proper CSV escaping", async ({
+  page,
+}) => {
+  const sample = buildSampleData();
+  sample.repos["alice/alpha-bot"].description =
+    'ESP32, "smart" firmware\nwith automation';
+
+  await page.route("**/data/stats.json", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify(sample),
+    })
+  );
+
+  await page.goto("/");
+  await expect(page.locator("#export-group")).toBeVisible();
+
+  // Default: all repos, 30d window
+  const defaultCsv = await triggerExport(page, "#export-csv-btn");
+  expect(defaultCsv.filename).toBe("gh-stats-all-30d.csv");
+  expect(defaultCsv.content).toContain(
+    "repository,language,description,stars,forks,open_issues,downloads,views,clones,url\r\n"
+  );
+  expect(defaultCsv.content).toContain(
+    'alice/alpha-bot,Python,"ESP32, ""smart"" firmware\nwith automation",140,30,3,700,3000,750,https://github.com/alice/alpha-bot'
+  );
+  expect(defaultCsv.content).toContain(
+    "alice/beta-ui,JavaScript,Dashboard UI toolkit,90,18,1,280,1500,300,https://github.com/alice/beta-ui"
+  );
+
+  // Switch range to 14d and search for "beta"
+  await page.locator('.range-btn[data-range="14"]').click();
+  await page.locator("#repo-search").fill("beta");
+
+  const filteredCsv = await triggerExport(page, "#export-csv-btn");
+  expect(filteredCsv.filename).toBe("gh-stats-all-14d.csv");
+  expect(filteredCsv.content).toContain("alice/beta-ui");
+  expect(filteredCsv.content).not.toContain("alice/alpha-bot");
+  expect(filteredCsv.content).toContain(",700,140,");
+
+  const filteredJson = await triggerExport(page, "#export-json-btn");
+  expect(filteredJson.filename).toBe("gh-stats-all-14d.json");
+  const parsedFiltered = JSON.parse(filteredJson.content);
+  expect(parsedFiltered.filters.range).toBe("14");
+  expect(parsedFiltered.filters.search).toBe("beta");
+  expect(parsedFiltered.kpis.stars).toBe(90);
+  expect(parsedFiltered.kpis.views).toBe(700);
+  expect(parsedFiltered.kpis.clones).toBe(140);
+  expect(parsedFiltered.kpis.flashes).toBe(0);
+  expect(parsedFiltered.repositories).toHaveLength(1);
+  expect(parsedFiltered.repositories[0].repository).toBe("alice/beta-ui");
+
+  // Language filter only
+  await page.locator("#repo-search").fill("");
+  await page.locator("#lang-filter").selectOption("Python");
+  const langJson = await triggerExport(page, "#export-json-btn");
+  const parsedLang = JSON.parse(langJson.content);
+  expect(parsedLang.filters.language).toBe("Python");
+  expect(parsedLang.repositories).toHaveLength(1);
+  expect(parsedLang.repositories[0].repository).toBe("alice/alpha-bot");
+
+  // Stale overview search must not zero out single-repo export
+  await page.locator("#lang-filter").selectOption("");
+  await page.locator("#repo-search").fill("beta");
+  await page.locator("#repo-select").selectOption("alice/alpha-bot");
+  await page.locator('.range-btn[data-range="all"]').click();
+
+  const singleJson = await triggerExport(page, "#export-json-btn");
+  expect(singleJson.filename).toBe("gh-stats-alice-alpha-bot-all.json");
+  const parsedSingle = JSON.parse(singleJson.content);
+  expect(parsedSingle.filters.repo).toBe("alice/alpha-bot");
+  expect(parsedSingle.filters.range).toBe("all");
+  expect(parsedSingle.filters.search).toBeNull();
+  expect(parsedSingle.kpis.views).toBe(4000);
+  expect(parsedSingle.kpis.clones).toBe(1000);
+  expect(parsedSingle.kpis.flashes).toBe(160);
+  expect(parsedSingle.repositories).toHaveLength(1);
+  expect(parsedSingle.repositories[0].repository).toBe("alice/alpha-bot");
+
+  const singleCsv = await triggerExport(page, "#export-csv-btn");
+  expect(singleCsv.filename).toBe("gh-stats-alice-alpha-bot-all.csv");
+  expect(singleCsv.content).toContain("alice/alpha-bot");
+  expect(singleCsv.content).not.toContain("alice/beta-ui");
+});
+
+test("exports decrypted dashboard data after unlocking encrypted payload", async ({
+  page,
+}) => {
+  const sample = buildSampleData();
+  const envelope = encryptEnvelope(sample, "secret-passphrase");
+
+  await page.route("**/data/stats.json", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify(envelope),
+    })
+  );
+
+  await page.goto("/");
+  await expect(page.locator("#unlock-overlay")).toBeVisible();
+  await expect(page.locator("#export-group")).toBeHidden();
+
+  await page.locator("#passphrase-input").fill("secret-passphrase");
+  await page.locator("#unlock-btn").click();
+  await expect(page.locator("#dashboard-main")).toBeVisible();
+  await expect(page.locator("#export-group")).toBeVisible();
+
+  const csvDownload = await triggerExport(page, "#export-csv-btn");
+  expect(csvDownload.filename).toBe("gh-stats-all-30d.csv");
+  expect(csvDownload.content).toContain("alice/alpha-bot");
+  expect(csvDownload.content).toContain("alice/beta-ui");
+
+  const jsonDownload = await triggerExport(page, "#export-json-btn");
+  expect(jsonDownload.filename).toBe("gh-stats-all-30d.json");
+  const parsed = JSON.parse(jsonDownload.content);
+  expect(parsed.kpis.stars).toBe(230);
+  expect(parsed.repositories).toHaveLength(2);
+
+  await page.locator("#lock-btn").click();
+  await expect(page.locator("#unlock-overlay")).toBeVisible();
+  await expect(page.locator("#export-group")).toBeHidden();
 });

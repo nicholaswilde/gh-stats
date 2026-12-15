@@ -35,6 +35,9 @@
     els.updatedAt = document.getElementById("updated-at");
     els.repoSelect = document.getElementById("repo-select");
     els.rangeButtons = Array.from(document.querySelectorAll(".range-btn"));
+    els.exportGroup = document.getElementById("export-group");
+    els.exportCsvBtn = document.getElementById("export-csv-btn");
+    els.exportJsonBtn = document.getElementById("export-json-btn");
     els.themeToggle = document.getElementById("theme-toggle");
     els.lockBtn = document.getElementById("lock-btn");
     els.emptyState = document.getElementById("empty-state");
@@ -90,6 +93,14 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function escapeCsvField(value) {
+    const str = String(value ?? "");
+    if (/[",\r\n]/.test(str)) {
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+    return str;
   }
 
   function formatNumber(value) {
@@ -236,7 +247,7 @@
     return { current, previous };
   }
 
-  function computeDailySeries(reposMap, dates) {
+  function computeDailySeries(reposMap, dates, usePerRepoFlasher = false) {
     const repoList = Object.values(reposMap);
     const lastKnown = {};
     for (const repo of repoList) {
@@ -278,11 +289,16 @@
 
       let flashes = 0;
       if (flasher) {
-        if (state.selectedRepo === "all") {
+        if (state.selectedRepo === "all" && !usePerRepoFlasher) {
           flashes = Number((flasher.daily || {})[day]) || 0;
-        } else {
+        } else if (state.selectedRepo !== "all") {
           const repoFlash = (flasher.by_repo || {})[state.selectedRepo];
           flashes = repoFlash ? Number((repoFlash.daily || {})[day]) || 0 : 0;
+        } else {
+          for (const repo of repoList) {
+            const repoFlash = (flasher.by_repo || {})[repo.full_name];
+            flashes += repoFlash ? Number((repoFlash.daily || {})[day]) || 0 : 0;
+          }
         }
       }
 
@@ -317,8 +333,14 @@
     }
   }
 
-  function renderKpis(reposMap, allDates, currentDates, prevDates) {
-    const fullSeries = computeDailySeries(reposMap, allDates);
+  function computeKpiSummary(
+    reposMap,
+    allDates,
+    currentDates,
+    prevDates,
+    usePerRepoFlasher = false
+  ) {
+    const fullSeries = computeDailySeries(reposMap, allDates, usePerRepoFlasher);
     const byDay = new Map(fullSeries.map((pt) => [pt.day, pt]));
 
     const currentSeries = currentDates.map((d) => byDay.get(d)).filter(Boolean);
@@ -338,39 +360,57 @@
     const sumClones = currentSeries.reduce((acc, p) => acc + p.clones, 0);
     const prevClones = prevSeries.length ? prevSeries.reduce((acc, p) => acc + p.clones, 0) : null;
 
-    els.kpiStarsVal.textContent = formatNumber(totalStars);
-    els.kpiForksVal.textContent = formatNumber(totalForks);
-    els.kpiDownloadsVal.textContent = formatNumber(totalDownloads);
-    els.kpiViewsVal.textContent = formatNumber(sumViews);
-    els.kpiClonesVal.textContent = formatNumber(sumClones);
-
-    renderDelta(
-      els.kpiStarsDelta,
-      latestPoint && prevLatest ? latestPoint.stars - prevLatest.stars : null
-    );
-    renderDelta(
-      els.kpiForksDelta,
-      latestPoint && prevLatest ? latestPoint.forks - prevLatest.forks : null
-    );
-    renderDelta(
-      els.kpiDownloadsDelta,
-      latestPoint && prevLatest ? latestPoint.downloads - prevLatest.downloads : null
-    );
-    renderDelta(els.kpiViewsDelta, prevViews !== null ? sumViews - prevViews : null);
-    renderDelta(els.kpiClonesDelta, prevClones !== null ? sumClones - prevClones : null);
+    const kpis = {
+      stars: totalStars,
+      stars_delta: latestPoint && prevLatest ? latestPoint.stars - prevLatest.stars : null,
+      forks: totalForks,
+      forks_delta: latestPoint && prevLatest ? latestPoint.forks - prevLatest.forks : null,
+      downloads: totalDownloads,
+      downloads_delta:
+        latestPoint && prevLatest ? latestPoint.downloads - prevLatest.downloads : null,
+      views: sumViews,
+      views_delta: prevViews !== null ? sumViews - prevViews : null,
+      clones: sumClones,
+      clones_delta: prevClones !== null ? sumClones - prevClones : null,
+    };
 
     const hasFlasher = Boolean(state.data && state.data.flasher);
-    els.kpiFlashesCard.hidden = !hasFlasher;
     if (hasFlasher) {
       const sumFlashes = currentSeries.reduce((acc, p) => acc + p.flashes, 0);
       const prevFlashes = prevSeries.length
         ? prevSeries.reduce((acc, p) => acc + p.flashes, 0)
         : null;
-      els.kpiFlashesVal.textContent = formatNumber(sumFlashes);
-      renderDelta(
-        els.kpiFlashesDelta,
-        prevFlashes !== null ? sumFlashes - prevFlashes : null
-      );
+      kpis.flashes = sumFlashes;
+      kpis.flashes_delta = prevFlashes !== null ? sumFlashes - prevFlashes : null;
+    }
+
+    return { currentSeries, hasFlasher, kpis };
+  }
+
+  function renderKpis(reposMap, allDates, currentDates, prevDates) {
+    const { currentSeries, hasFlasher, kpis } = computeKpiSummary(
+      reposMap,
+      allDates,
+      currentDates,
+      prevDates
+    );
+
+    els.kpiStarsVal.textContent = formatNumber(kpis.stars);
+    els.kpiForksVal.textContent = formatNumber(kpis.forks);
+    els.kpiDownloadsVal.textContent = formatNumber(kpis.downloads);
+    els.kpiViewsVal.textContent = formatNumber(kpis.views);
+    els.kpiClonesVal.textContent = formatNumber(kpis.clones);
+
+    renderDelta(els.kpiStarsDelta, kpis.stars_delta);
+    renderDelta(els.kpiForksDelta, kpis.forks_delta);
+    renderDelta(els.kpiDownloadsDelta, kpis.downloads_delta);
+    renderDelta(els.kpiViewsDelta, kpis.views_delta);
+    renderDelta(els.kpiClonesDelta, kpis.clones_delta);
+
+    els.kpiFlashesCard.hidden = !hasFlasher;
+    if (hasFlasher) {
+      els.kpiFlashesVal.textContent = formatNumber(kpis.flashes);
+      renderDelta(els.kpiFlashesDelta, kpis.flashes_delta);
     }
 
     return currentSeries;
@@ -550,18 +590,17 @@
     renderReposOverview(current);
   }
 
-  function renderReposOverview(currentDates) {
-    const showOverview = state.selectedRepo === "all";
-    els.reposOverviewSection.hidden = !showOverview;
-    if (!showOverview) return;
+  function getFilteredRepoRows(currentDates) {
+    const allReposMap = (state.data && state.data.repos) || {};
+    const isSingleRepo =
+      state.selectedRepo !== "all" && Boolean(allReposMap[state.selectedRepo]);
+    const sourceRepos = isSingleRepo
+      ? [allReposMap[state.selectedRepo]]
+      : Object.values(allReposMap);
+    const q = isSingleRepo ? "" : state.searchQuery.trim().toLowerCase();
+    const activeLang = isSingleRepo ? "" : state.selectedLanguage;
 
-    syncLangFilterControls();
-
-    const allRepos = Object.values((state.data && state.data.repos) || {});
-    const q = state.searchQuery.trim().toLowerCase();
-    const activeLang = state.selectedLanguage;
-
-    const rows = allRepos
+    const rows = sourceRepos
       .filter((repo) => {
         const repoLang = (repo.language || "").trim();
         if (activeLang && repoLang !== activeLang) return false;
@@ -584,10 +623,12 @@
         }
         return {
           name: repo.full_name,
+          description: repo.description || "",
           html_url: safeHttpUrl(repo.html_url),
           language: (repo.language || "").trim(),
           stars: Number(repo.stars) || 0,
           forks: Number(repo.forks) || 0,
+          open_issues: Number(repo.open_issues) || 0,
           downloads: Number(repo.total_downloads) || 0,
           views,
           clones,
@@ -602,6 +643,19 @@
       }
       return (a[key] - b[key]) * dir;
     });
+
+    return rows;
+  }
+
+  function renderReposOverview(currentDates) {
+    const showOverview = state.selectedRepo === "all";
+    els.reposOverviewSection.hidden = !showOverview;
+    if (!showOverview) return;
+
+    syncLangFilterControls();
+
+    const activeLang = state.selectedLanguage;
+    const rows = getFilteredRepoRows(currentDates);
 
     for (const th of els.overviewHeaders) {
       th.classList.remove("sorted-asc", "sorted-desc");
@@ -999,11 +1053,129 @@
     renderReleases(reposMap);
   }
 
+  function buildExportSnapshot() {
+    const reposMap = getSelectedReposMap();
+    const allDates = getSortedDates(reposMap);
+    const { current, previous } = sliceDates(allDates);
+    const rows = getFilteredRepoRows(current);
+    const allReposMap = (state.data && state.data.repos) || {};
+    const isSingleRepo =
+      state.selectedRepo !== "all" && Boolean(allReposMap[state.selectedRepo]);
+    const search = isSingleRepo ? "" : state.searchQuery.trim();
+    const language = isSingleRepo ? "" : state.selectedLanguage;
+
+    const filteredReposMap = {};
+    for (const row of rows) {
+      if (allReposMap[row.name]) {
+        filteredReposMap[row.name] = allReposMap[row.name];
+      }
+    }
+
+    const usePerRepoFlasher = !isSingleRepo && Boolean(search || language);
+    const { kpis } = computeKpiSummary(
+      filteredReposMap,
+      allDates,
+      current,
+      previous,
+      usePerRepoFlasher
+    );
+
+    return {
+      exported_at: new Date().toISOString(),
+      updated_at: (state.data && state.data.updated_at) || null,
+      filters: {
+        repo: state.selectedRepo,
+        range: state.selectedRange,
+        language: language || null,
+        search: search || null,
+        sort_key: state.sortKey,
+        sort_dir: state.sortDir,
+        date_start: current.length ? current[0] : null,
+        date_end: current.length ? current[current.length - 1] : null,
+      },
+      kpis,
+      repositories: rows.map((row) => ({
+        repository: row.name,
+        language: row.language || null,
+        description: row.description,
+        stars: row.stars,
+        forks: row.forks,
+        open_issues: row.open_issues,
+        downloads: row.downloads,
+        views: row.views,
+        clones: row.clones,
+        url: row.html_url || null,
+      })),
+    };
+  }
+
+  function formatExportCsv(repositories) {
+    const columns = [
+      "repository",
+      "language",
+      "description",
+      "stars",
+      "forks",
+      "open_issues",
+      "downloads",
+      "views",
+      "clones",
+      "url",
+    ];
+    const lines = [columns.join(",")];
+    for (const repo of repositories) {
+      lines.push(columns.map((col) => escapeCsvField(repo[col])).join(","));
+    }
+    return `${lines.join("\r\n")}\r\n`;
+  }
+
+  function buildExportFilename(ext) {
+    const repoPart =
+      state.selectedRepo === "all"
+        ? "all"
+        : state.selectedRepo.replace(/[^a-zA-Z0-9._-]+/g, "-");
+    const rangePart = state.selectedRange === "all" ? "all" : `${state.selectedRange}d`;
+    return `gh-stats-${repoPart}-${rangePart}.${ext}`;
+  }
+
+  function triggerDownload(content, mimeType, filename) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportFilteredData(format) {
+    if (!state.data) return;
+    const snapshot = buildExportSnapshot();
+    if (format === "csv") {
+      triggerDownload(
+        formatExportCsv(snapshot.repositories),
+        "text/csv;charset=utf-8",
+        buildExportFilename("csv")
+      );
+      return;
+    }
+    if (format === "json") {
+      triggerDownload(
+        `${JSON.stringify(snapshot, null, 2)}\n`,
+        "application/json;charset=utf-8",
+        buildExportFilename("json")
+      );
+    }
+  }
+
   function showUnlockedDashboard(decryptedData) {
     state.data = decryptedData;
     els.emptyState.hidden = true;
     els.unlockOverlay.hidden = true;
     els.dashboardMain.hidden = false;
+    els.exportGroup.hidden = false;
     els.lockBtn.hidden = !state.encrypted;
     renderDashboard();
   }
@@ -1011,6 +1183,7 @@
   function showUnlockScreen() {
     els.emptyState.hidden = true;
     els.dashboardMain.hidden = true;
+    els.exportGroup.hidden = true;
     els.lockBtn.hidden = true;
     els.unlockOverlay.hidden = false;
     els.unlockError.textContent = "";
@@ -1021,6 +1194,7 @@
   function showEmptyState() {
     els.unlockOverlay.hidden = true;
     els.dashboardMain.hidden = true;
+    els.exportGroup.hidden = true;
     els.lockBtn.hidden = true;
     els.emptyState.hidden = false;
     els.updatedAt.textContent = "No data";
@@ -1104,6 +1278,9 @@
         renderDashboard();
       });
     }
+
+    els.exportCsvBtn.addEventListener("click", () => exportFilteredData("csv"));
+    els.exportJsonBtn.addEventListener("click", () => exportFilteredData("json"));
 
     els.themeToggle.addEventListener("click", () => {
       const next =

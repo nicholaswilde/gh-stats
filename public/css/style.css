@@ -175,7 +175,8 @@ a:hover {
   outline-offset: 2px;
 }
 
-.range-group {
+.range-group,
+.export-group {
   display: inline-flex;
   background-color: var(--surface0);
   border: 1px solid var(--surface1);
@@ -201,7 +202,8 @@ a:hover {
   background-color: var(--surface1);
 }
 
-.range-btn {
+.range-btn,
+.export-btn {
   border: none;
   background: transparent;
   padding: 0.35rem 0.65rem;
