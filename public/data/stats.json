@@ -1,6 +1,6 @@
 {
   "title": "GitHub Stats",
-  "updated_at": "2026-12-14T14:45:44Z",
+  "updated_at": "2026-12-15T19:45:36Z",
   "repos": {
     "nicholaswilde/adguardhome-mcp-rs": {
       "full_name": "nicholaswilde/adguardhome-mcp-rs",
@@ -139,6 +139,12 @@
           "unique_clones": 3
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 14,
+          "downloads": 460
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 0,
           "open_issues": 14,
@@ -1393,6 +1399,12 @@
           "forks": 0,
           "open_issues": 2,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 2,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -1552,6 +1564,12 @@
           "unique_clones": 1
         },
         "2026-12-14": {
+          "stars": 3,
+          "forks": 2,
+          "open_issues": 1,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 3,
           "forks": 2,
           "open_issues": 1,
@@ -1722,6 +1740,12 @@
           "forks": 0,
           "open_issues": 0,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -1872,6 +1896,12 @@
           "unique_clones": 1
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -2030,6 +2060,12 @@
           "forks": 0,
           "open_issues": 0,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -2173,6 +2209,12 @@
           "unique_clones": 4
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -2336,6 +2378,12 @@
           "unique_clones": 3
         },
         "2026-12-14": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 13,
+          "downloads": 442
+        },
+        "2026-12-15": {
           "stars": 1,
           "forks": 0,
           "open_issues": 13,
@@ -3509,6 +3557,12 @@
           "forks": 0,
           "open_issues": 0,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -3655,6 +3709,12 @@
           "unique_clones": 40
         },
         "2026-12-14": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 1
+        },
+        "2026-12-15": {
           "stars": 1,
           "forks": 0,
           "open_issues": 0,
@@ -3844,6 +3904,12 @@
           "forks": 0,
           "open_issues": 4,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 4,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -3871,7 +3937,7 @@
       "stars": 20,
       "forks": 0,
       "open_issues": 9,
-      "total_downloads": 2524,
+      "total_downloads": 2526,
       "history": {
         "2022-04-20": {
           "stars": 1
@@ -4059,6 +4125,12 @@
           "forks": 0,
           "open_issues": 9,
           "downloads": 2524
+        },
+        "2026-12-15": {
+          "stars": 20,
+          "forks": 0,
+          "open_issues": 9,
+          "downloads": 2526
         }
       },
       "referrers": [],
@@ -4129,7 +4201,7 @@
           "tag": "v0.9.8",
           "name": "0.9.8",
           "published_at": "2026-12-05",
-          "downloads": 62,
+          "downloads": 63,
           "assets": [
             {
               "name": "cook-docs_0.9.8-1_amd64.deb",
@@ -4189,7 +4261,7 @@
             },
             {
               "name": "cook-docs_0.9.8_Linux_x86_64.tar.gz",
-              "downloads": 30
+              "downloads": 31
             },
             {
               "name": "cook-docs_0.9.8_Linux_x86_64.tar.gz.sha256",
@@ -4825,7 +4897,7 @@
           "tag": "v0.6.1",
           "name": "v0.6.1",
           "published_at": "2022-07-16",
-          "downloads": 157,
+          "downloads": 158,
           "assets": [
             {
               "name": "checksums.txt",
@@ -4833,7 +4905,7 @@
             },
             {
               "name": "checksums.txt.sig",
-              "downloads": 14
+              "downloads": 15
             },
             {
               "name": "cook-docs_0.6.1_Darwin_arm64.tar.gz",
@@ -5583,6 +5655,12 @@
           "forks": 0,
           "open_issues": 1,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 1,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -5732,6 +5810,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 2,
+          "forks": 1,
+          "open_issues": 2,
+          "downloads": 12
+        },
+        "2026-12-15": {
           "stars": 2,
           "forks": 1,
           "open_issues": 2,
@@ -5928,6 +6012,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 3,
+          "forks": 0,
+          "open_issues": 2,
+          "downloads": 201
+        },
+        "2026-12-15": {
           "stars": 3,
           "forks": 0,
           "open_issues": 2,
@@ -6305,6 +6395,12 @@
           "forks": 0,
           "open_issues": 11,
           "downloads": 91
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 11,
+          "downloads": 91
         }
       },
       "referrers": [
@@ -6609,6 +6705,12 @@
           "forks": 2,
           "open_issues": 12,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 7,
+          "forks": 2,
+          "open_issues": 12,
+          "downloads": 0
         }
       },
       "referrers": [
@@ -6710,7 +6812,7 @@
       "stars": 7,
       "forks": 0,
       "open_issues": 15,
-      "total_downloads": 245,
+      "total_downloads": 246,
       "history": {
         "2026-07-19": {
           "stars": 2
@@ -6861,6 +6963,12 @@
           "forks": 0,
           "open_issues": 15,
           "downloads": 245
+        },
+        "2026-12-15": {
+          "stars": 7,
+          "forks": 0,
+          "open_issues": 15,
+          "downloads": 246
         }
       },
       "referrers": [
@@ -6947,11 +7055,11 @@
           "tag": "v0.1.13",
           "name": "v0.1.13",
           "published_at": "2026-08-17",
-          "downloads": 46,
+          "downloads": 47,
           "assets": [
             {
               "name": "cyd-photo-frame-v0.1.13-cyd_28r.zip",
-              "downloads": 19
+              "downloads": 20
             },
             {
               "name": "cyd-photo-frame-v0.1.13-cyd_28r_inv.zip",
@@ -7209,7 +7317,7 @@
       "stars": 27,
       "forks": 3,
       "open_issues": 6,
-      "total_downloads": 1477,
+      "total_downloads": 1482,
       "history": {
         "2026-07-19": {
           "stars": 1
@@ -7415,6 +7523,12 @@
           "forks": 3,
           "open_issues": 6,
           "downloads": 1477
+        },
+        "2026-12-15": {
+          "stars": 27,
+          "forks": 3,
+          "open_issues": 6,
+          "downloads": 1482
         }
       },
       "referrers": [
@@ -7536,11 +7650,11 @@
           "tag": "v0.1.44",
           "name": "v0.1.44",
           "published_at": "2026-12-13",
-          "downloads": 28,
+          "downloads": 33,
           "assets": [
             {
               "name": "cyd-weather-station-v0.1.44-cyd_28c.zip",
-              "downloads": 3
+              "downloads": 5
             },
             {
               "name": "cyd-weather-station-v0.1.44-cyd_28c_inv.zip",
@@ -7548,7 +7662,7 @@
             },
             {
               "name": "cyd-weather-station-v0.1.44-cyd_28r.zip",
-              "downloads": 5
+              "downloads": 7
             },
             {
               "name": "cyd-weather-station-v0.1.44-cyd_28r_inv.zip",
@@ -7564,7 +7678,7 @@
             },
             {
               "name": "cyd-weather-station-v0.1.44-cyd_35c.zip",
-              "downloads": 4
+              "downloads": 5
             },
             {
               "name": "cyd-weather-station-v0.1.44-cyd_35c_inv.zip",
@@ -8694,7 +8808,7 @@
       "stars": 5,
       "forks": 0,
       "open_issues": 1,
-      "total_downloads": 72,
+      "total_downloads": 73,
       "history": {
         "2026-10-23": {
           "stars": 1
@@ -8840,6 +8954,12 @@
           "forks": 0,
           "open_issues": 1,
           "downloads": 72
+        },
+        "2026-12-15": {
+          "stars": 5,
+          "forks": 0,
+          "open_issues": 1,
+          "downloads": 73
         }
       },
       "referrers": [
@@ -8936,7 +9056,7 @@
           "tag": "v0.1.1",
           "name": "v0.1.1",
           "published_at": "2026-10-23",
-          "downloads": 48,
+          "downloads": 49,
           "assets": [
             {
               "name": "cyd-wifi-analyzer-v0.1.1-cyd_28c.zip",
@@ -8948,7 +9068,7 @@
             },
             {
               "name": "cyd-wifi-analyzer-v0.1.1-cyd_28r.zip",
-              "downloads": 10
+              "downloads": 11
             },
             {
               "name": "cyd-wifi-analyzer-v0.1.1-cyd_28r_inv.zip",
@@ -9155,6 +9275,12 @@
           "forks": 0,
           "open_issues": 5,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -9331,6 +9457,12 @@
           "forks": 0,
           "open_issues": 6,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 6,
+          "downloads": 0
         }
       },
       "referrers": [
@@ -9499,6 +9631,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 2,
+          "forks": 3,
+          "open_issues": 5,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 2,
           "forks": 3,
           "open_issues": 5,
@@ -9733,6 +9871,12 @@
           "forks": 0,
           "open_issues": 0,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -9922,6 +10066,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 14,
+          "forks": 2,
+          "open_issues": 7,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 14,
           "forks": 2,
           "open_issues": 7,
@@ -10248,6 +10398,12 @@
           "forks": 0,
           "open_issues": 1,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 1,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -10400,6 +10556,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 3,
+          "forks": 6,
+          "open_issues": 6,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 3,
           "forks": 6,
           "open_issues": 6,
@@ -10661,6 +10823,12 @@
           "forks": 0,
           "open_issues": 16,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 2,
+          "forks": 0,
+          "open_issues": 16,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -10856,6 +11024,12 @@
           "forks": 1,
           "open_issues": 5,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 1,
+          "open_issues": 5,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -11021,6 +11195,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 0,
           "open_issues": 5,
@@ -11208,6 +11388,12 @@
           "forks": 1,
           "open_issues": 5,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 1,
+          "open_issues": 5,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -11387,6 +11573,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 0,
           "open_issues": 5,
@@ -11576,6 +11768,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 1,
           "forks": 0,
           "open_issues": 5,
@@ -11789,6 +11987,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 1,
+          "open_issues": 6,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 1,
           "open_issues": 6,
@@ -12017,6 +12221,12 @@
           "forks": 0,
           "open_issues": 6,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 6,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -12198,6 +12408,12 @@
           "unique_clones": 1
         },
         "2026-12-14": {
+          "stars": 3,
+          "forks": 1,
+          "open_issues": 6,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 3,
           "forks": 1,
           "open_issues": 6,
@@ -12418,6 +12634,12 @@
           "forks": 1,
           "open_issues": 6,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 1,
+          "forks": 1,
+          "open_issues": 6,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -12597,6 +12819,12 @@
           "forks": 0,
           "open_issues": 5,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 2,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -12769,6 +12997,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 0,
           "open_issues": 5,
@@ -12955,6 +13189,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 13,
+          "forks": 1,
+          "open_issues": 6,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 13,
           "forks": 1,
           "open_issues": 6,
@@ -13153,6 +13393,12 @@
           "forks": 0,
           "open_issues": 5,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -13318,6 +13564,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 1,
+          "open_issues": 6,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 1,
           "open_issues": 6,
@@ -13501,6 +13753,12 @@
           "forks": 0,
           "open_issues": 20,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 20,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -13675,6 +13933,12 @@
           "unique_clones": 1
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 1,
+          "open_issues": 6,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 1,
           "open_issues": 6,
@@ -13891,6 +14155,12 @@
           "forks": 0,
           "open_issues": 5,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -14097,6 +14367,12 @@
           "forks": 0,
           "open_issues": 5,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -14243,6 +14519,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 1,
           "forks": 0,
           "open_issues": 5,
@@ -14456,6 +14738,12 @@
           "forks": 0,
           "open_issues": 7,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 7,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -14630,6 +14918,12 @@
           "forks": 0,
           "open_issues": 11,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 11,
+          "downloads": 0
         }
       },
       "referrers": [
@@ -14786,6 +15080,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 8,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 0,
           "open_issues": 8,
@@ -14950,6 +15250,12 @@
           "forks": 0,
           "open_issues": 4,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 4,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -15097,6 +15403,12 @@
           "forks": 0,
           "open_issues": 0,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -15240,6 +15552,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 3,
+          "downloads": 342
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 0,
           "open_issues": 3,
@@ -16232,6 +16550,12 @@
           "forks": 0,
           "open_issues": 17,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 17,
+          "downloads": 0
         }
       },
       "referrers": [
@@ -16388,6 +16712,12 @@
           "unique_clones": 2
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 0,
           "open_issues": 5,
@@ -16552,6 +16882,12 @@
           "unique_clones": 10
         },
         "2026-12-14": {
+          "stars": 2,
+          "forks": 0,
+          "open_issues": 2,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 2,
           "forks": 0,
           "open_issues": 2,
@@ -16820,6 +17156,12 @@
           "forks": 0,
           "open_issues": 6,
           "downloads": 2
+        },
+        "2026-12-15": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 6,
+          "downloads": 2
         }
       },
       "referrers": [
@@ -17005,6 +17347,12 @@
           "forks": 0,
           "open_issues": 0,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -17151,6 +17499,12 @@
           "unique_clones": 3
         },
         "2026-12-14": {
+          "stars": 1,
+          "forks": 2,
+          "open_issues": 22,
+          "downloads": 231
+        },
+        "2026-12-15": {
           "stars": 1,
           "forks": 2,
           "open_issues": 22,
@@ -17752,6 +18106,12 @@
           "forks": 0,
           "open_issues": 2,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 2,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -17895,6 +18255,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 1,
+          "open_issues": 10,
+          "downloads": 147
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 1,
           "open_issues": 10,
@@ -18146,11 +18512,11 @@
     "nicholaswilde/gh-stats": {
       "full_name": "nicholaswilde/gh-stats",
       "description": "\ud83d\udcca Zero-build static GitHub Pages analytics dashboard with Catppuccin theme and ESP32 Web Flasher tracking \u2b50",
-      "language": "Python",
+      "language": "JavaScript",
       "html_url": "https://github.com/nicholaswilde/gh-stats",
       "stars": 0,
       "forks": 0,
-      "open_issues": 8,
+      "open_issues": 0,
       "total_downloads": 0,
       "history": {
         "2026-11-28": {
@@ -18265,6 +18631,12 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 8,
+          "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
           "downloads": 0
         }
       },
@@ -18416,6 +18788,12 @@
           "unique_clones": 1
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 244
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -19051,7 +19429,7 @@
       "stars": 77,
       "forks": 36,
       "open_issues": 32,
-      "total_downloads": 3425597,
+      "total_downloads": 3425731,
       "history": {
         "2020-12-18": {
           "stars": 1
@@ -19412,6 +19790,12 @@
           "forks": 36,
           "open_issues": 32,
           "downloads": 3425597
+        },
+        "2026-12-15": {
+          "stars": 77,
+          "forks": 36,
+          "open_issues": 32,
+          "downloads": 3425731
         }
       },
       "referrers": [
@@ -19498,11 +19882,11 @@
           "tag": "common-0.1.14",
           "name": "common-0.1.14",
           "published_at": "2022-03-01",
-          "downloads": 4444,
+          "downloads": 4447,
           "assets": [
             {
               "name": "common-0.1.14.tgz",
-              "downloads": 4444
+              "downloads": 4447
             }
           ]
         },
@@ -19510,11 +19894,11 @@
           "tag": "sickgear-0.3.0",
           "name": "sickgear-0.3.0",
           "published_at": "2021-09-26",
-          "downloads": 2733,
+          "downloads": 2734,
           "assets": [
             {
               "name": "sickgear-0.3.0.tgz",
-              "downloads": 2733
+              "downloads": 2734
             }
           ]
         },
@@ -19522,11 +19906,11 @@
           "tag": "hedgedoc-1.1.0",
           "name": "hedgedoc-1.1.0",
           "published_at": "2021-09-26",
-          "downloads": 393813,
+          "downloads": 393823,
           "assets": [
             {
               "name": "hedgedoc-1.1.0.tgz",
-              "downloads": 393813
+              "downloads": 393823
             }
           ]
         },
@@ -19534,11 +19918,11 @@
           "tag": "beets-2.0.0",
           "name": "beets-2.0.0",
           "published_at": "2021-09-26",
-          "downloads": 28908,
+          "downloads": 28909,
           "assets": [
             {
               "name": "beets-2.0.0.tgz",
-              "downloads": 28908
+              "downloads": 28909
             }
           ]
         },
@@ -19546,11 +19930,11 @@
           "tag": "babybuddy-2.3.0",
           "name": "babybuddy-2.3.0",
           "published_at": "2021-09-26",
-          "downloads": 4845,
+          "downloads": 4846,
           "assets": [
             {
               "name": "babybuddy-2.3.0.tgz",
-              "downloads": 4845
+              "downloads": 4846
             }
           ]
         },
@@ -19570,11 +19954,11 @@
           "tag": "mstream-2.1.2",
           "name": "mstream-2.1.2",
           "published_at": "2021-08-18",
-          "downloads": 3007,
+          "downloads": 3008,
           "assets": [
             {
               "name": "mstream-2.1.2.tgz",
-              "downloads": 3007
+              "downloads": 3008
             }
           ]
         },
@@ -19582,11 +19966,11 @@
           "tag": "medusa-0.1.6",
           "name": "medusa-0.1.6",
           "published_at": "2021-08-18",
-          "downloads": 2851,
+          "downloads": 2852,
           "assets": [
             {
               "name": "medusa-0.1.6.tgz",
-              "downloads": 2851
+              "downloads": 2852
             }
           ]
         },
@@ -19594,11 +19978,11 @@
           "tag": "mariadb-1.0.6",
           "name": "mariadb-1.0.6",
           "published_at": "2021-08-18",
-          "downloads": 46726,
+          "downloads": 46758,
           "assets": [
             {
               "name": "mariadb-1.0.6.tgz",
-              "downloads": 46726
+              "downloads": 46758
             }
           ]
         },
@@ -19606,11 +19990,11 @@
           "tag": "cryptpad-2.3.0",
           "name": "cryptpad-2.3.0",
           "published_at": "2021-08-18",
-          "downloads": 3506,
+          "downloads": 3507,
           "assets": [
             {
               "name": "cryptpad-2.3.0.tgz",
-              "downloads": 3506
+              "downloads": 3507
             }
           ]
         },
@@ -19618,11 +20002,11 @@
           "tag": "code-server-1.1.1",
           "name": "code-server-1.1.1",
           "published_at": "2021-08-18",
-          "downloads": 58216,
+          "downloads": 58221,
           "assets": [
             {
               "name": "code-server-1.1.1.tgz",
-              "downloads": 58216
+              "downloads": 58221
             }
           ]
         },
@@ -19690,11 +20074,11 @@
           "tag": "writefreely-1.0.0",
           "name": "writefreely-1.0.0",
           "published_at": "2021-07-24",
-          "downloads": 2971,
+          "downloads": 2972,
           "assets": [
             {
               "name": "writefreely-1.0.0.tgz",
-              "downloads": 2971
+              "downloads": 2972
             }
           ]
         },
@@ -19738,11 +20122,11 @@
           "tag": "olivetin-1.0.2",
           "name": "olivetin-1.0.2",
           "published_at": "2021-07-20",
-          "downloads": 2904,
+          "downloads": 2905,
           "assets": [
             {
               "name": "olivetin-1.0.2.tgz",
-              "downloads": 2904
+              "downloads": 2905
             }
           ]
         },
@@ -19762,11 +20146,11 @@
           "tag": "grav-0.1.6",
           "name": "grav-0.1.6",
           "published_at": "2021-07-20",
-          "downloads": 4421,
+          "downloads": 4422,
           "assets": [
             {
               "name": "grav-0.1.6.tgz",
-              "downloads": 4421
+              "downloads": 4422
             }
           ]
         },
@@ -19870,11 +20254,11 @@
           "tag": "headphones-1.0.1",
           "name": "headphones-1.0.1",
           "published_at": "2021-07-10",
-          "downloads": 2864,
+          "downloads": 2865,
           "assets": [
             {
               "name": "headphones-1.0.1.tgz",
-              "downloads": 2864
+              "downloads": 2865
             }
           ]
         },
@@ -19882,11 +20266,11 @@
           "tag": "digikam-1.0.0",
           "name": "digikam-1.0.0",
           "published_at": "2021-07-10",
-          "downloads": 2958,
+          "downloads": 2959,
           "assets": [
             {
               "name": "digikam-1.0.0.tgz",
-              "downloads": 2958
+              "downloads": 2959
             }
           ]
         },
@@ -19906,11 +20290,11 @@
           "tag": "smokeping-0.1.24",
           "name": "smokeping-0.1.24",
           "published_at": "2021-07-05",
-          "downloads": 72985,
+          "downloads": 72992,
           "assets": [
             {
               "name": "smokeping-0.1.24.tgz",
-              "downloads": 72985
+              "downloads": 72992
             }
           ]
         },
@@ -19954,11 +20338,11 @@
           "tag": "etherpad-1.0.2",
           "name": "etherpad-1.0.2",
           "published_at": "2021-07-04",
-          "downloads": 634003,
+          "downloads": 634009,
           "assets": [
             {
               "name": "etherpad-1.0.2.tgz",
-              "downloads": 634003
+              "downloads": 634009
             }
           ]
         },
@@ -19966,11 +20350,11 @@
           "tag": "piwigo-1.0.0",
           "name": "piwigo-1.0.0",
           "published_at": "2021-06-30",
-          "downloads": 12028,
+          "downloads": 12029,
           "assets": [
             {
               "name": "piwigo-1.0.0.tgz",
-              "downloads": 12028
+              "downloads": 12029
             }
           ]
         },
@@ -19978,11 +20362,11 @@
           "tag": "gotify-1.0.0",
           "name": "gotify-1.0.0",
           "published_at": "2021-06-30",
-          "downloads": 68363,
+          "downloads": 68365,
           "assets": [
             {
               "name": "gotify-1.0.0.tgz",
-              "downloads": 68363
+              "downloads": 68365
             }
           ]
         },
@@ -19990,11 +20374,11 @@
           "tag": "diun-1.0.0",
           "name": "diun-1.0.0",
           "published_at": "2021-06-30",
-          "downloads": 7151,
+          "downloads": 7154,
           "assets": [
             {
               "name": "diun-1.0.0.tgz",
-              "downloads": 7151
+              "downloads": 7154
             }
           ]
         },
@@ -20002,11 +20386,11 @@
           "tag": "wiki-1.0.0",
           "name": "wiki-1.0.0",
           "published_at": "2021-06-29",
-          "downloads": 2957,
+          "downloads": 2958,
           "assets": [
             {
               "name": "wiki-1.0.0.tgz",
-              "downloads": 2957
+              "downloads": 2958
             }
           ]
         },
@@ -20014,11 +20398,11 @@
           "tag": "twtxt-1.0.0",
           "name": "twtxt-1.0.0",
           "published_at": "2021-06-29",
-          "downloads": 2861,
+          "downloads": 2862,
           "assets": [
             {
               "name": "twtxt-1.0.0.tgz",
-              "downloads": 2861
+              "downloads": 2862
             }
           ]
         },
@@ -20026,11 +20410,11 @@
           "tag": "snipe-it-1.0.5",
           "name": "snipe-it-1.0.5",
           "published_at": "2021-06-29",
-          "downloads": 28181,
+          "downloads": 28184,
           "assets": [
             {
               "name": "snipe-it-1.0.5.tgz",
-              "downloads": 28181
+              "downloads": 28184
             }
           ]
         },
@@ -20062,11 +20446,11 @@
           "tag": "shorturl-1.0.0",
           "name": "shorturl-1.0.0",
           "published_at": "2021-06-29",
-          "downloads": 3003,
+          "downloads": 3004,
           "assets": [
             {
               "name": "shorturl-1.0.0.tgz",
-              "downloads": 3003
+              "downloads": 3004
             }
           ]
         },
@@ -20074,11 +20458,11 @@
           "tag": "odoo-1.0.0",
           "name": "odoo-1.0.0",
           "published_at": "2021-06-29",
-          "downloads": 38995,
+          "downloads": 38998,
           "assets": [
             {
               "name": "odoo-1.0.0.tgz",
-              "downloads": 38995
+              "downloads": 38998
             }
           ]
         },
@@ -20086,11 +20470,11 @@
           "tag": "chyrp-lite-1.0.0",
           "name": "chyrp-lite-1.0.0",
           "published_at": "2021-06-29",
-          "downloads": 2926,
+          "downloads": 2927,
           "assets": [
             {
               "name": "chyrp-lite-1.0.0.tgz",
-              "downloads": 2926
+              "downloads": 2927
             }
           ]
         },
@@ -20098,11 +20482,11 @@
           "tag": "novnc-1.0.0",
           "name": "novnc-1.0.0",
           "published_at": "2021-06-28",
-          "downloads": 3207,
+          "downloads": 3208,
           "assets": [
             {
               "name": "novnc-1.0.0.tgz",
-              "downloads": 3207
+              "downloads": 3208
             }
           ]
         },
@@ -20110,11 +20494,11 @@
           "tag": "static-1.0.0",
           "name": "static-1.0.0",
           "published_at": "2021-06-27",
-          "downloads": 5488,
+          "downloads": 5489,
           "assets": [
             {
               "name": "static-1.0.0.tgz",
-              "downloads": 5488
+              "downloads": 5489
             }
           ]
         },
@@ -20122,11 +20506,11 @@
           "tag": "shiori-1.0.1",
           "name": "shiori-1.0.1",
           "published_at": "2021-06-27",
-          "downloads": 3314,
+          "downloads": 3315,
           "assets": [
             {
               "name": "shiori-1.0.1.tgz",
-              "downloads": 3314
+              "downloads": 3315
             }
           ]
         },
@@ -20134,11 +20518,11 @@
           "tag": "notes-1.0.0",
           "name": "notes-1.0.0",
           "published_at": "2021-06-27",
-          "downloads": 2955,
+          "downloads": 2956,
           "assets": [
             {
               "name": "notes-1.0.0.tgz",
-              "downloads": 2955
+              "downloads": 2956
             }
           ]
         },
@@ -20146,11 +20530,11 @@
           "tag": "installer-1.0.0",
           "name": "installer-1.0.0",
           "published_at": "2021-06-27",
-          "downloads": 2893,
+          "downloads": 2895,
           "assets": [
             {
               "name": "installer-1.0.0.tgz",
-              "downloads": 2893
+              "downloads": 2895
             }
           ]
         },
@@ -20158,11 +20542,11 @@
           "tag": "golinks-1.0.0",
           "name": "golinks-1.0.0",
           "published_at": "2021-06-27",
-          "downloads": 2983,
+          "downloads": 2984,
           "assets": [
             {
               "name": "golinks-1.0.0.tgz",
-              "downloads": 2983
+              "downloads": 2984
             }
           ]
         },
@@ -20170,11 +20554,11 @@
           "tag": "blog-1.0.0",
           "name": "blog-1.0.0",
           "published_at": "2021-06-27",
-          "downloads": 2947,
+          "downloads": 2948,
           "assets": [
             {
               "name": "blog-1.0.0.tgz",
-              "downloads": 2947
+              "downloads": 2948
             }
           ]
         },
@@ -20194,11 +20578,11 @@
           "tag": "projectsend-2.0.0",
           "name": "projectsend-2.0.0",
           "published_at": "2021-06-26",
-          "downloads": 21751,
+          "downloads": 21752,
           "assets": [
             {
               "name": "projectsend-2.0.0.tgz",
-              "downloads": 21751
+              "downloads": 21752
             }
           ]
         },
@@ -20278,11 +20662,11 @@
           "tag": "sqlitebrowser-1.0.1",
           "name": "sqlitebrowser-1.0.1",
           "published_at": "2021-06-23",
-          "downloads": 2996,
+          "downloads": 2998,
           "assets": [
             {
               "name": "sqlitebrowser-1.0.1.tgz",
-              "downloads": 2996
+              "downloads": 2998
             }
           ]
         },
@@ -20290,11 +20674,11 @@
           "tag": "remmina-0.1.4",
           "name": "remmina-0.1.4",
           "published_at": "2021-06-22",
-          "downloads": 3159,
+          "downloads": 3160,
           "assets": [
             {
               "name": "remmina-0.1.4.tgz",
-              "downloads": 3159
+              "downloads": 3160
             }
           ]
         },
@@ -20302,11 +20686,11 @@
           "tag": "doublecommander-1.0.2",
           "name": "doublecommander-1.0.2",
           "published_at": "2021-06-22",
-          "downloads": 3542,
+          "downloads": 3543,
           "assets": [
             {
               "name": "doublecommander-1.0.2.tgz",
-              "downloads": 3542
+              "downloads": 3543
             }
           ]
         },
@@ -20326,11 +20710,11 @@
           "tag": "audacity-0.1.4",
           "name": "audacity-0.1.4",
           "published_at": "2021-06-22",
-          "downloads": 2923,
+          "downloads": 2924,
           "assets": [
             {
               "name": "audacity-0.1.4.tgz",
-              "downloads": 2923
+              "downloads": 2924
             }
           ]
         },
@@ -20350,11 +20734,11 @@
           "tag": "photoshow-1.0.1",
           "name": "photoshow-1.0.1",
           "published_at": "2021-06-18",
-          "downloads": 3191,
+          "downloads": 3192,
           "assets": [
             {
               "name": "photoshow-1.0.1.tgz",
-              "downloads": 3191
+              "downloads": 3192
             }
           ]
         },
@@ -20362,11 +20746,11 @@
           "tag": "papermerge-1.0.2",
           "name": "papermerge-1.0.2",
           "published_at": "2021-06-18",
-          "downloads": 3257,
+          "downloads": 3259,
           "assets": [
             {
               "name": "papermerge-1.0.2.tgz",
-              "downloads": 3257
+              "downloads": 3259
             }
           ]
         },
@@ -20374,11 +20758,11 @@
           "tag": "booksonic-1.0.1",
           "name": "booksonic-1.0.1",
           "published_at": "2021-06-18",
-          "downloads": 2914,
+          "downloads": 2915,
           "assets": [
             {
               "name": "booksonic-1.0.1.tgz",
-              "downloads": 2914
+              "downloads": 2915
             }
           ]
         },
@@ -20422,11 +20806,11 @@
           "tag": "filezilla-1.0.1",
           "name": "filezilla-1.0.1",
           "published_at": "2021-06-17",
-          "downloads": 3474,
+          "downloads": 3475,
           "assets": [
             {
               "name": "filezilla-1.0.1.tgz",
-              "downloads": 3474
+              "downloads": 3475
             }
           ]
         },
@@ -20470,11 +20854,11 @@
           "tag": "cloud9-1.0.0",
           "name": "cloud9-1.0.0",
           "published_at": "2021-06-17",
-          "downloads": 7034,
+          "downloads": 7035,
           "assets": [
             {
               "name": "cloud9-1.0.0.tgz",
-              "downloads": 7034
+              "downloads": 7035
             }
           ]
         },
@@ -20482,11 +20866,11 @@
           "tag": "muximux-1.0.1",
           "name": "muximux-1.0.1",
           "published_at": "2021-06-16",
-          "downloads": 3085,
+          "downloads": 3086,
           "assets": [
             {
               "name": "muximux-1.0.1.tgz",
-              "downloads": 3085
+              "downloads": 3086
             }
           ]
         },
@@ -20542,11 +20926,11 @@
           "tag": "clarkson-0.2.3",
           "name": "clarkson-0.2.3",
           "published_at": "2021-06-15",
-          "downloads": 2939,
+          "downloads": 2940,
           "assets": [
             {
               "name": "clarkson-0.2.3.tgz",
-              "downloads": 2939
+              "downloads": 2940
             }
           ]
         },
@@ -20770,11 +21154,11 @@
           "tag": "davos-1.0.0",
           "name": "davos-1.0.0",
           "published_at": "2021-06-10",
-          "downloads": 2917,
+          "downloads": 2918,
           "assets": [
             {
               "name": "davos-1.0.0.tgz",
-              "downloads": 2917
+              "downloads": 2918
             }
           ]
         },
@@ -21058,11 +21442,11 @@
           "tag": "pixapop-1.0.0",
           "name": "pixapop-1.0.0",
           "published_at": "2021-06-05",
-          "downloads": 3020,
+          "downloads": 3021,
           "assets": [
             {
               "name": "pixapop-1.0.0.tgz",
-              "downloads": 3020
+              "downloads": 3021
             }
           ]
         },
@@ -21082,11 +21466,11 @@
           "tag": "friendica-1.0.0",
           "name": "friendica-1.0.0",
           "published_at": "2021-06-05",
-          "downloads": 2952,
+          "downloads": 2953,
           "assets": [
             {
               "name": "friendica-1.0.0.tgz",
-              "downloads": 2952
+              "downloads": 2953
             }
           ]
         },
@@ -21094,11 +21478,11 @@
           "tag": "fossil-1.0.0",
           "name": "fossil-1.0.0",
           "published_at": "2021-06-05",
-          "downloads": 2948,
+          "downloads": 2949,
           "assets": [
             {
               "name": "fossil-1.0.0.tgz",
-              "downloads": 2948
+              "downloads": 2949
             }
           ]
         },
@@ -21106,11 +21490,11 @@
           "tag": "postgres-0.1.0",
           "name": "postgres-0.1.0",
           "published_at": "2021-06-04",
-          "downloads": 4985,
+          "downloads": 4987,
           "assets": [
             {
               "name": "postgres-0.1.0.tgz",
-              "downloads": 4985
+              "downloads": 4987
             }
           ]
         },
@@ -21574,11 +21958,11 @@
           "tag": "sickchill-0.1.0",
           "name": "sickchill-0.1.0",
           "published_at": "2021-05-23",
-          "downloads": 3033,
+          "downloads": 3034,
           "assets": [
             {
               "name": "sickchill-0.1.0.tgz",
-              "downloads": 3033
+              "downloads": 3034
             }
           ]
         },
@@ -21778,11 +22162,11 @@
           "tag": "leantime-0.1.2",
           "name": "leantime-0.1.2",
           "published_at": "2021-05-22",
-          "downloads": 21640,
+          "downloads": 21641,
           "assets": [
             {
               "name": "leantime-0.1.2.tgz",
-              "downloads": 21640
+              "downloads": 21641
             }
           ]
         },
@@ -22378,11 +22762,11 @@
           "tag": "bookstack-0.1.19",
           "name": "bookstack-0.1.19",
           "published_at": "2021-05-01",
-          "downloads": 865,
+          "downloads": 866,
           "assets": [
             {
               "name": "bookstack-0.1.19.tgz",
-              "downloads": 865
+              "downloads": 866
             }
           ]
         },
@@ -22414,11 +22798,11 @@
           "tag": "wikijs-0.2.3",
           "name": "wikijs-0.2.3",
           "published_at": "2021-04-24",
-          "downloads": 850,
+          "downloads": 851,
           "assets": [
             {
               "name": "wikijs-0.2.3.tgz",
-              "downloads": 850
+              "downloads": 851
             }
           ]
         },
@@ -22426,11 +22810,11 @@
           "tag": "transmission-0.2.19",
           "name": "transmission-0.2.19",
           "published_at": "2021-04-24",
-          "downloads": 1226,
+          "downloads": 1227,
           "assets": [
             {
               "name": "transmission-0.2.19.tgz",
-              "downloads": 1226
+              "downloads": 1227
             }
           ]
         },
@@ -22438,11 +22822,11 @@
           "tag": "syncthing-0.1.8",
           "name": "syncthing-0.1.8",
           "published_at": "2021-04-24",
-          "downloads": 65341,
+          "downloads": 65342,
           "assets": [
             {
               "name": "syncthing-0.1.8.tgz",
-              "downloads": 65341
+              "downloads": 65342
             }
           ]
         },
@@ -22450,11 +22834,11 @@
           "tag": "kanboard-0.1.8",
           "name": "kanboard-0.1.8",
           "published_at": "2021-04-24",
-          "downloads": 4804,
+          "downloads": 4805,
           "assets": [
             {
               "name": "kanboard-0.1.8.tgz",
-              "downloads": 4804
+              "downloads": 4805
             }
           ]
         },
@@ -22462,11 +22846,11 @@
           "tag": "haste-0.1.5",
           "name": "haste-0.1.5",
           "published_at": "2021-04-24",
-          "downloads": 30650,
+          "downloads": 30651,
           "assets": [
             {
               "name": "haste-0.1.5.tgz",
-              "downloads": 30650
+              "downloads": 30651
             }
           ]
         },
@@ -23206,11 +23590,11 @@
           "tag": "todo-0.1.0",
           "name": "todo-0.1.0",
           "published_at": "2021-02-26",
-          "downloads": 68905,
+          "downloads": 68906,
           "assets": [
             {
               "name": "todo-0.1.0.tgz",
-              "downloads": 68905
+              "downloads": 68906
             }
           ]
         },
@@ -23650,11 +24034,11 @@
           "tag": "podgrab-0.1.0",
           "name": "podgrab-0.1.0",
           "published_at": "2021-02-14",
-          "downloads": 64339,
+          "downloads": 64340,
           "assets": [
             {
               "name": "podgrab-0.1.0.tgz",
-              "downloads": 64339
+              "downloads": 64340
             }
           ]
         },
@@ -24382,11 +24766,11 @@
           "tag": "formalms-0.1.2",
           "name": "formalms-0.1.2",
           "published_at": "2021-01-27",
-          "downloads": 3175,
+          "downloads": 3176,
           "assets": [
             {
               "name": "formalms-0.1.2.tgz",
-              "downloads": 3175
+              "downloads": 3176
             }
           ]
         },
@@ -24406,11 +24790,11 @@
           "tag": "firefox-syncserver-0.1.3",
           "name": "firefox-syncserver-0.1.3",
           "published_at": "2021-01-27",
-          "downloads": 7573,
+          "downloads": 7575,
           "assets": [
             {
               "name": "firefox-syncserver-0.1.3.tgz",
-              "downloads": 7573
+              "downloads": 7575
             }
           ]
         },
@@ -24646,11 +25030,11 @@
           "tag": "boinc-client-0.1.3",
           "name": "boinc-client-0.1.3",
           "published_at": "2021-01-27",
-          "downloads": 3481,
+          "downloads": 3482,
           "assets": [
             {
               "name": "boinc-client-0.1.3.tgz",
-              "downloads": 3481
+              "downloads": 3482
             }
           ]
         },
@@ -26266,11 +26650,11 @@
           "tag": "diun-0.1.2",
           "name": "diun-0.1.2",
           "published_at": "2020-11-27",
-          "downloads": 2388,
+          "downloads": 2390,
           "assets": [
             {
               "name": "diun-0.1.2.tgz",
-              "downloads": 2388
+              "downloads": 2390
             }
           ]
         },
@@ -26777,6 +27161,12 @@
           "forks": 0,
           "open_issues": 0,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -26926,6 +27316,12 @@
           "unique_clones": 13
         },
         "2026-12-14": {
+          "stars": 2,
+          "forks": 0,
+          "open_issues": 57,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 2,
           "forks": 0,
           "open_issues": 57,
@@ -27227,6 +27623,12 @@
           "forks": 1,
           "open_issues": 20,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 26,
+          "forks": 1,
+          "open_issues": 20,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -27417,6 +27819,12 @@
           "forks": 0,
           "open_issues": 1,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 1,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -27579,6 +27987,12 @@
           "unique_clones": 13
         },
         "2026-12-14": {
+          "stars": 7,
+          "forks": 1,
+          "open_issues": 174,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 7,
           "forks": 1,
           "open_issues": 174,
@@ -27826,6 +28240,12 @@
           "forks": 0,
           "open_issues": 0,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -27972,6 +28392,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 21,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 1,
           "forks": 0,
           "open_issues": 21,
@@ -28166,6 +28592,12 @@
           "forks": 0,
           "open_issues": 10,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 10,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -28314,6 +28746,12 @@
           "forks": 0,
           "open_issues": 0,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -28457,6 +28895,12 @@
           "unique_clones": 2
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 1,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 0,
           "open_issues": 1,
@@ -28627,6 +29071,12 @@
           "forks": 0,
           "open_issues": 7,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 7,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -28785,6 +29235,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 5,
+          "forks": 0,
+          "open_issues": 3,
+          "downloads": 78
+        },
+        "2026-12-15": {
           "stars": 5,
           "forks": 0,
           "open_issues": 3,
@@ -29017,6 +29473,12 @@
           "forks": 0,
           "open_issues": 0,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -29160,6 +29622,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -29318,6 +29786,12 @@
           "forks": 0,
           "open_issues": 0,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -29461,6 +29935,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 3,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 0,
           "open_issues": 3,
@@ -29627,6 +30107,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 2,
+          "open_issues": 3,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 2,
           "open_issues": 3,
@@ -29833,6 +30319,12 @@
           "forks": 0,
           "open_issues": 1,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 1,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -29986,6 +30478,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 1,
+          "forks": 1,
+          "open_issues": 0,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 1,
           "forks": 1,
           "open_issues": 0,
@@ -30146,6 +30644,12 @@
           "forks": 0,
           "open_issues": 12,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 3,
+          "forks": 0,
+          "open_issues": 12,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -30221,7 +30725,7 @@
       "stars": 0,
       "forks": 0,
       "open_issues": 1,
-      "total_downloads": 231,
+      "total_downloads": 232,
       "history": {
         "2026-11-25": {
           "views": 0,
@@ -30354,6 +30858,12 @@
           "forks": 0,
           "open_issues": 1,
           "downloads": 231
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 1,
+          "downloads": 232
         }
       },
       "referrers": [],
@@ -30370,7 +30880,7 @@
           "tag": "v0.1.3",
           "name": "0.1.3",
           "published_at": "2026-11-25",
-          "downloads": 98,
+          "downloads": 99,
           "assets": [
             {
               "name": "mdfm-0.1.3-aarch64-apple-darwin.tar.gz",
@@ -30430,7 +30940,7 @@
             },
             {
               "name": "mdfm-0.1.3-x86_64-unknown-linux-musl.tar.gz",
-              "downloads": 49
+              "downloads": 50
             },
             {
               "name": "mdfm-0.1.3-x86_64-unknown-linux-musl.tar.gz.sha256",
@@ -30861,6 +31371,12 @@
           "forks": 0,
           "open_issues": 0,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -31015,6 +31531,12 @@
           "forks": 0,
           "open_issues": 5,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -31165,6 +31687,12 @@
           "unique_clones": 20
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -31338,6 +31866,12 @@
           "forks": 0,
           "open_issues": 3,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 3,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -31488,6 +32022,12 @@
           "unique_clones": 2
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -31653,6 +32193,12 @@
           "unique_clones": 4
         },
         "2026-12-14": {
+          "stars": 6,
+          "forks": 0,
+          "open_issues": 14,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 6,
           "forks": 0,
           "open_issues": 14,
@@ -31825,6 +32371,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 6
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -32023,6 +32575,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 1,
+          "forks": 1,
+          "open_issues": 16,
+          "downloads": 850
+        },
+        "2026-12-15": {
           "stars": 1,
           "forks": 1,
           "open_issues": 16,
@@ -34437,6 +34995,12 @@
           "forks": 0,
           "open_issues": 0,
           "downloads": 241
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 241
         }
       },
       "referrers": [
@@ -35383,6 +35947,12 @@
           "unique_clones": 8
         },
         "2026-12-14": {
+          "stars": 15,
+          "forks": 6,
+          "open_issues": 13,
+          "downloads": 930
+        },
+        "2026-12-15": {
           "stars": 15,
           "forks": 6,
           "open_issues": 13,
@@ -36681,6 +37251,12 @@
           "forks": 1,
           "open_issues": 0,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 4,
+          "forks": 1,
+          "open_issues": 0,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -36981,6 +37557,12 @@
           "forks": 11,
           "open_issues": 317,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 51,
+          "forks": 11,
+          "open_issues": 317,
+          "downloads": 0
         }
       },
       "referrers": [
@@ -37199,6 +37781,12 @@
           "unique_clones": 2
         },
         "2026-12-14": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 11,
+          "downloads": 83
+        },
+        "2026-12-15": {
           "stars": 1,
           "forks": 0,
           "open_issues": 11,
@@ -37468,6 +38056,12 @@
           "unique_clones": 0
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 130
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -38035,6 +38629,12 @@
           "unique_clones": 2
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 15,
+          "downloads": 318
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 0,
           "open_issues": 15,
@@ -38699,6 +39299,12 @@
           "forks": 5,
           "open_issues": 1,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 8,
+          "forks": 5,
+          "open_issues": 1,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -38853,6 +39459,12 @@
           "forks": 0,
           "open_issues": 11,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 11,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -39002,6 +39614,12 @@
           "unique_clones": 3
         },
         "2026-12-14": {
+          "stars": 2,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 514
+        },
+        "2026-12-15": {
           "stars": 2,
           "forks": 0,
           "open_issues": 5,
@@ -40114,6 +40732,12 @@
           "forks": 32,
           "open_issues": 6,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 44,
+          "forks": 32,
+          "open_issues": 6,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -40294,6 +40918,12 @@
           "unique_clones": 8
         },
         "2026-12-14": {
+          "stars": 2,
+          "forks": 0,
+          "open_issues": 21,
+          "downloads": 0
+        },
+        "2026-12-15": {
           "stars": 2,
           "forks": 0,
           "open_issues": 21,
@@ -40663,6 +41293,12 @@
           "unique_clones": 3
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 10,
+          "downloads": 167
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 0,
           "open_issues": 10,
@@ -41064,6 +41700,12 @@
           "forks": 0,
           "open_issues": 3,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 3,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -41207,6 +41849,12 @@
           "unique_clones": 2
         },
         "2026-12-14": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 3,
+          "downloads": 157
+        },
+        "2026-12-15": {
           "stars": 0,
           "forks": 0,
           "open_issues": 3,
@@ -42666,6 +43314,12 @@
           "forks": 0,
           "open_issues": 6,
           "downloads": 356
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 6,
+          "downloads": 356
         }
       },
       "referrers": [],
@@ -43849,6 +44503,12 @@
           "forks": 0,
           "open_issues": 6,
           "downloads": 183
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 6,
+          "downloads": 183
         }
       },
       "referrers": [
@@ -44858,6 +45518,12 @@
           "forks": 0,
           "open_issues": 4,
           "downloads": 87
+        },
+        "2026-12-15": {
+          "stars": 2,
+          "forks": 0,
+          "open_issues": 4,
+          "downloads": 87
         }
       },
       "referrers": [
@@ -45467,6 +46133,12 @@
           "forks": 1,
           "open_issues": 8,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 2,
+          "forks": 1,
+          "open_issues": 8,
+          "downloads": 0
         }
       },
       "referrers": [
@@ -45779,6 +46451,12 @@
           "forks": 3,
           "open_issues": 1,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 31,
+          "forks": 3,
+          "open_issues": 1,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -45956,6 +46634,12 @@
           "forks": 0,
           "open_issues": 0,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 3,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -46103,6 +46787,12 @@
           "forks": 0,
           "open_issues": 1,
           "downloads": 0
+        },
+        "2026-12-15": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 1,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -46118,12 +46808,13 @@
     }
   },
   "flasher": {
-    "total_flashes": 22,
+    "total_flashes": 38,
     "daily": {
       "2026-12-11": 2,
       "2026-12-12": 14,
       "2026-12-13": 4,
-      "2026-12-14": 2
+      "2026-12-14": 5,
+      "2026-12-15": 13
     },
     "by_repo": {
       "nicholaswilde/cyd-bluetooth-tracker": {
@@ -46136,12 +46827,14 @@
         }
       },
       "nicholaswilde/cyd-digital-clock": {
-        "total": 1,
+        "total": 4,
         "daily": {
-          "2026-12-14": 1
+          "2026-12-14": 1,
+          "2026-12-15": 3
         },
         "versions": {
-          "v0.1.31": 1
+          "v0.1.31": 3,
+          "v0.1.29": 1
         }
       },
       "nicholaswilde/cyd-photo-frame": {
@@ -46154,26 +46847,30 @@
         }
       },
       "nicholaswilde/cyd-weather-station": {
-        "total": 11,
+        "total": 22,
         "daily": {
           "2026-12-11": 2,
           "2026-12-12": 7,
           "2026-12-13": 1,
-          "2026-12-14": 1
+          "2026-12-14": 4,
+          "2026-12-15": 8
         },
         "versions": {
           "v0.1.42": 9,
-          "v0.1.44": 2
+          "v0.1.44": 10,
+          "v0.1.12": 2,
+          "v0.1.43": 1
         }
       },
       "nicholaswilde/cyd-wifi-analyzer": {
-        "total": 7,
+        "total": 9,
         "daily": {
           "2026-12-12": 6,
-          "2026-12-13": 1
+          "2026-12-13": 1,
+          "2026-12-15": 2
         },
         "versions": {
-          "v0.1.1": 7
+          "v0.1.1": 9
         }
       }
     }
