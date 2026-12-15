@@ -16,6 +16,7 @@
     selectedRepo: "all",
     selectedRange: "30",
     searchQuery: "",
+    selectedLanguage: "",
     releaseSearchQuery: "",
     releasesLimit: RELEASES_PAGE_SIZE,
     sortKey: "stars",
@@ -64,6 +65,8 @@
 
     els.flasherChartCard = document.getElementById("flasher-chart-card");
     els.reposOverviewSection = document.getElementById("repos-overview-section");
+    els.langFilterClear = document.getElementById("lang-filter-clear");
+    els.langFilter = document.getElementById("lang-filter");
     els.repoSearch = document.getElementById("repo-search");
     els.reposOverviewBody = document.getElementById("repos-overview-body");
     els.overviewHeaders = Array.from(
@@ -524,21 +527,49 @@
     }
   }
 
+  function syncLangFilterControls() {
+    els.langFilter.value = state.selectedLanguage;
+    if (state.selectedLanguage) {
+      els.langFilterClear.textContent = `Language: ${state.selectedLanguage} ×`;
+      els.langFilterClear.setAttribute(
+        "aria-label",
+        `Clear ${state.selectedLanguage} language filter`
+      );
+      els.langFilterClear.hidden = false;
+    } else {
+      els.langFilterClear.textContent = "";
+      els.langFilterClear.removeAttribute("aria-label");
+      els.langFilterClear.hidden = true;
+    }
+  }
+
+  function refreshReposOverview() {
+    if (!state.data) return;
+    const reposMap = getSelectedReposMap();
+    const { current } = sliceDates(getSortedDates(reposMap));
+    renderReposOverview(current);
+  }
+
   function renderReposOverview(currentDates) {
     const showOverview = state.selectedRepo === "all";
     els.reposOverviewSection.hidden = !showOverview;
     if (!showOverview) return;
 
+    syncLangFilterControls();
+
     const allRepos = Object.values((state.data && state.data.repos) || {});
     const q = state.searchQuery.trim().toLowerCase();
+    const activeLang = state.selectedLanguage;
 
     const rows = allRepos
       .filter((repo) => {
+        const repoLang = (repo.language || "").trim();
+        if (activeLang && repoLang !== activeLang) return false;
         if (!q) return true;
         return (
           repo.full_name.toLowerCase().includes(q) ||
           (repo.description || "").toLowerCase().includes(q) ||
-          (repo.language || "").toLowerCase().includes(q)
+          repoLang.toLowerCase().includes(q)
         );
       })
       .map((repo) => {
@@ -554,7 +585,7 @@
         return {
           name: repo.full_name,
           html_url: safeHttpUrl(repo.html_url),
-          language: repo.language || "—",
+          language: (repo.language || "").trim(),
           stars: Number(repo.stars) || 0,
           forks: Number(repo.forks) || 0,
           downloads: Number(repo.total_downloads) || 0,
@@ -586,8 +617,20 @@
     }
 
     els.reposOverviewBody.innerHTML = rows
-      .map(
-        (row) => `
+      .map((row) => {
+        const langCell = row.language
+          ? `<button type="button" class="lang-pill${
+              activeLang === row.language ? " active" : ""
+            }" data-filter-lang="${escapeHtml(row.language)}" aria-pressed="${
+              activeLang === row.language ? "true" : "false"
+            }" aria-label="${
+              activeLang === row.language
+                ? `Clear ${escapeHtml(row.language)} language filter`
+                : `Filter by ${escapeHtml(row.language)}`
+            }">${escapeHtml(row.language)}</button>`
+          : '<span class="lang-pill">—</span>';
+
+        return `
       <tr>
         <td>
           <div class="repo-cell">
@@ -601,14 +644,14 @@
             }
           </div>
         </td>
-        <td><span class="lang-pill">${escapeHtml(row.language)}</span></td>
+        <td>${langCell}</td>
         <td class="num">${formatNumber(row.stars)}</td>
         <td class="num">${formatNumber(row.forks)}</td>
         <td class="num">${formatNumber(row.downloads)}</td>
         <td class="num">${formatNumber(row.views)}</td>
         <td class="num">${formatNumber(row.clones)}</td>
-      </tr>`
-      )
+      </tr>`;
+      })
       .join("");
   }
 
@@ -855,6 +898,33 @@
     }
   }
 
+  function populateLangFilter() {
+    const langSet = new Set();
+    for (const repo of Object.values((state.data && state.data.repos) || {})) {
+      const lang = (repo.language || "").trim();
+      if (lang) {
+        langSet.add(lang);
+      }
+    }
+    const langs = Array.from(langSet).sort((a, b) => a.localeCompare(b));
+    const current = state.selectedLanguage;
+    els.langFilter.innerHTML =
+      '<option value="">All Languages</option>' +
+      langs
+        .map(
+          (lang) =>
+            `<option value="${escapeHtml(lang)}">${escapeHtml(lang)}</option>`
+        )
+        .join("");
+
+    if (current && langs.includes(current)) {
+      els.langFilter.value = current;
+    } else {
+      state.selectedLanguage = "";
+      els.langFilter.value = "";
+    }
+  }
+
   function updateRangeButtons() {
     for (const btn of els.rangeButtons) {
       btn.classList.toggle("active", btn.dataset.range === state.selectedRange);
@@ -913,6 +983,7 @@
       : "";
 
     populateRepoSelect();
+    populateLangFilter();
     updateRangeButtons();
     renderRepoBanner();
 
@@ -1050,6 +1121,8 @@
         // Ignore
       }
       state.data = null;
+      state.selectedLanguage = "";
+      syncLangFilterControls();
       state.releaseSearchQuery = "";
       els.releaseSearch.value = "";
       state.releasesLimit = RELEASES_PAGE_SIZE;
@@ -1069,11 +1142,17 @@
 
     els.repoSearch.addEventListener("input", () => {
       state.searchQuery = els.repoSearch.value;
-      if (state.data) {
-        const reposMap = getSelectedReposMap();
-        const { current } = sliceDates(getSortedDates(reposMap));
-        renderReposOverview(current);
-      }
+      refreshReposOverview();
+    });
+
+    els.langFilter.addEventListener("change", () => {
+      state.selectedLanguage = els.langFilter.value;
+      refreshReposOverview();
+    });
+
+    els.langFilterClear.addEventListener("click", () => {
+      state.selectedLanguage = "";
+      refreshReposOverview();
     });
 
     els.releaseSearch.addEventListener("input", () => {
@@ -1099,15 +1178,19 @@
           state.sortKey = key;
           state.sortDir = key === "name" ? "asc" : "desc";
         }
-        if (state.data) {
-          const reposMap = getSelectedReposMap();
-          const { current } = sliceDates(getSortedDates(reposMap));
-          renderReposOverview(current);
-        }
+        refreshReposOverview();
       });
     }
 
     document.addEventListener("click", (event) => {
+      const langBtn = event.target.closest("[data-filter-lang]");
+      if (langBtn) {
+        const lang = langBtn.dataset.filterLang;
+        state.selectedLanguage = state.selectedLanguage === lang ? "" : lang;
+        refreshReposOverview();
+        return;
+      }
+
       const repoBtn = event.target.closest("[data-select-repo]");
       if (repoBtn) {
         state.selectedRepo = repoBtn.dataset.selectRepo;

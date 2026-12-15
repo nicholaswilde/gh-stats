@@ -165,13 +165,28 @@
       <section id="repos-overview-section" class="card section-card">
         <div class="section-header">
           <h2>Repositories Overview</h2>
-          <input
-            type="search"
-            id="repo-search"
-            class="control-input"
-            placeholder="Filter repositories..."
-            aria-label="Filter repositories"
-          >
+          <div class="section-controls">
+            <button
+              type="button"
+              id="lang-filter-clear"
+              class="lang-filter-clear"
+              hidden
+            ></button>
+            <select
+              id="lang-filter"
+              class="control-select"
+              aria-label="Filter by language"
+            >
+              <option value="">All Languages</option>
+            </select>
+            <input
+              type="search"
+              id="repo-search"
+              class="control-input"
+              placeholder="Filter repositories..."
+              aria-label="Filter repositories"
+            >
+          </div>
         </div>
         <div class="table-scroll">
           <table id="repos-overview-table">

@@ -475,3 +475,157 @@ test("surfaces repo external links, description, and open issues", async ({
   await expect(page.locator("#repo-banner")).toBeHidden();
   await expect(page.locator("#repos-overview-section")).toBeVisible();
 });
+
+test("filters repositories overview by clickable language pill and select", async ({
+  page,
+}) => {
+  const sample = buildSampleData();
+  sample.repos["alice/gamma-cli"] = {
+    full_name: "alice/gamma-cli",
+    description: "CLI automation tool",
+    language: "Python",
+    html_url: "https://github.com/alice/gamma-cli",
+    stars: 200,
+    forks: 40,
+    open_issues: 2,
+    total_downloads: 400,
+    history: {},
+    referrers: [],
+    paths: [],
+    releases: [],
+  };
+  sample.repos["alice/no-lang"] = {
+    full_name: "alice/no-lang",
+    description: "Docs only repo",
+    language: "",
+    html_url: "",
+    stars: 10,
+    forks: 1,
+    open_issues: 0,
+    total_downloads: 0,
+    history: {},
+    referrers: [],
+    paths: [],
+    releases: [],
+  };
+
+  await page.route("**/data/stats.json", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify(sample),
+    })
+  );
+
+  await page.goto("/");
+  await expect(page.locator("#dashboard-main")).toBeVisible();
+
+  const rows = page.locator("#repos-overview-body tr");
+  await expect(rows).toHaveCount(4);
+
+  // Unlabeled repo renders non-clickable span.lang-pill; labeled repos render button.lang-pill
+  const noLangRow = rows.filter({ hasText: "alice/no-lang" });
+  await expect(noLangRow.locator("span.lang-pill")).toHaveText("—");
+  await expect(noLangRow.locator("button.lang-pill")).toHaveCount(0);
+
+  const pythonPill = rows
+    .filter({ hasText: "alice/alpha-bot" })
+    .locator("button.lang-pill");
+  await expect(pythonPill).toHaveText("Python");
+  await expect(pythonPill).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator("#lang-filter-clear")).toBeHidden();
+
+  // Clicking a language pill filters rows, marks pill active, and syncs controls
+  await pythonPill.click();
+  await expect(rows).toHaveCount(2);
+  await expect(
+    rows.nth(0).locator(".repo-link-btn")
+  ).toHaveText("alice/gamma-cli");
+  await expect(
+    rows.nth(1).locator(".repo-link-btn")
+  ).toHaveText("alice/alpha-bot");
+  await expect(
+    rows.nth(0).locator("button.lang-pill")
+  ).toHaveClass(/active/);
+  await expect(
+    rows.nth(0).locator("button.lang-pill")
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#lang-filter")).toHaveValue("Python");
+  await expect(page.locator("#lang-filter-clear")).toBeVisible();
+  await expect(page.locator("#lang-filter-clear")).toContainText(
+    "Language: Python"
+  );
+
+  // Combines with #repo-search
+  await page.locator("#repo-search").fill("alpha");
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first().locator(".repo-link-btn")).toHaveText(
+    "alice/alpha-bot"
+  );
+  await page.locator("#repo-search").fill("");
+  await expect(rows).toHaveCount(2);
+
+  // Combines with column sorting while keeping language filter active
+  await page.locator('#repos-overview-table th[data-sort="name"]').click();
+  await expect(
+    rows.nth(0).locator(".repo-link-btn")
+  ).toHaveText("alice/alpha-bot");
+  await expect(
+    rows.nth(1).locator(".repo-link-btn")
+  ).toHaveText("alice/gamma-cli");
+  await expect(page.locator("#lang-filter")).toHaveValue("Python");
+
+  // Non-matching search shows empty row while clear chip remains visible
+  await page.locator("#repo-search").fill("beta");
+  await expect(page.locator("#repos-overview-body")).toContainText(
+    "No matching repositories."
+  );
+  await expect(page.locator("#lang-filter-clear")).toBeVisible();
+  await page.locator("#repo-search").fill("");
+  await expect(rows).toHaveCount(2);
+
+  // Clicking active language pill again toggles filter off
+  await rows.first().locator("button.lang-pill").click();
+  await expect(rows).toHaveCount(4);
+  await expect(page.locator("#lang-filter")).toHaveValue("");
+  await expect(page.locator("#lang-filter-clear")).toBeHidden();
+
+  // Select dropdown filters and clear chip resets
+  await page.locator("#lang-filter").selectOption("JavaScript");
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first().locator(".repo-link-btn")).toHaveText(
+    "alice/beta-ui"
+  );
+  await expect(page.locator("#lang-filter-clear")).toContainText(
+    "Language: JavaScript"
+  );
+
+  await page.locator("#lang-filter-clear").click();
+  await expect(rows).toHaveCount(4);
+  await expect(page.locator("#lang-filter")).toHaveValue("");
+  await expect(page.locator("#lang-filter-clear")).toBeHidden();
+
+  // Keyboard accessibility: :focus-visible outline and Enter key toggle
+  await page.keyboard.press("Tab");
+  const firstPill = rows
+    .filter({ hasText: "alice/alpha-bot" })
+    .locator("button.lang-pill");
+  await firstPill.focus();
+  const focusOutline = await firstPill.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return { style: s.outlineStyle, width: s.outlineWidth };
+  });
+  expect(focusOutline.style).not.toBe("none");
+  expect(focusOutline.width).not.toBe("0px");
+
+  await page.keyboard.press("Enter");
+  await expect(rows).toHaveCount(2);
+  await expect(
+    rows.first().locator("button.lang-pill")
+  ).toHaveAttribute("aria-pressed", "true");
+
+  await rows.first().locator("button.lang-pill").focus();
+  await page.keyboard.press("Enter");
+  await expect(rows).toHaveCount(4);
+  await expect(page.locator("#lang-filter-clear")).toBeHidden();
+});

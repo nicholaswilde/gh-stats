@@ -449,6 +449,13 @@ a:hover {
   margin-bottom: 1rem;
 }
 
+.section-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .tables-two-col {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
@@ -599,9 +606,56 @@ tbody tr:hover {
   padding: 0.15rem 0.5rem;
   border-radius: 999px;
   font-size: 0.78rem;
+  font-family: inherit;
+  line-height: 1.4;
   background-color: var(--surface0);
   color: var(--subtext1);
   border: 1px solid var(--surface1);
+}
+
+button.lang-pill {
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+button.lang-pill:hover {
+  background-color: var(--surface1);
+  color: var(--text);
+  border-color: var(--mauve);
+}
+
+button.lang-pill.active {
+  background-color: var(--mauve);
+  color: var(--crust);
+  border-color: var(--mauve);
+  font-weight: 600;
+}
+
+button.lang-pill:focus-visible,
+.lang-filter-clear:focus-visible {
+  outline: 2px solid var(--mauve);
+  outline-offset: 2px;
+}
+
+.lang-filter-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  background-color: var(--mauve);
+  color: var(--crust);
+  border: 1px solid var(--mauve);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.lang-filter-clear:hover {
+  background-color: var(--lavender);
+  border-color: var(--lavender);
 }
 
 .expand-btn {
