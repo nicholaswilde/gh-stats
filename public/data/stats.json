@@ -1,6 +1,6 @@
 {
   "title": "GitHub Stats",
-  "updated_at": "2026-12-27T06:17:48Z",
+  "updated_at": "2026-12-28T07:12:22Z",
   "repos": {
     "nicholaswilde/adguardhome-mcp-rs": {
       "full_name": "nicholaswilde/adguardhome-mcp-rs",
@@ -10,7 +10,7 @@
       "stars": 0,
       "forks": 0,
       "open_issues": 14,
-      "total_downloads": 464,
+      "total_downloads": 466,
       "history": {
         "2026-11-25": {
           "views": 0,
@@ -262,13 +262,23 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 14,
-          "downloads": 462
+          "downloads": 462,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 1,
+          "unique_clones": 1
         },
         "2026-12-27": {
           "stars": 0,
           "forks": 0,
           "open_issues": 14,
           "downloads": 464
+        },
+        "2026-12-28": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 14,
+          "downloads": 466
         }
       },
       "referrers": [
@@ -291,7 +301,7 @@
           "tag": "v0.1.16",
           "name": "0.1.16",
           "published_at": "2026-02-20",
-          "downloads": 172,
+          "downloads": 174,
           "assets": [
             {
               "name": "adguardhome-mcp-rs-0.1.16-aarch64-apple-darwin.tar.gz",
@@ -343,11 +353,11 @@
             },
             {
               "name": "adguardhome-mcp-rs-0.1.16-x86_64-pc-windows-msvc.zip",
-              "downloads": 4
+              "downloads": 5
             },
             {
               "name": "adguardhome-mcp-rs-0.1.16-x86_64-pc-windows-msvc.zip.sha256",
-              "downloads": 2
+              "downloads": 3
             },
             {
               "name": "adguardhome-mcp-rs-0.1.16-x86_64-unknown-linux-musl.tar.gz",
@@ -1621,9 +1631,23 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 2,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 2,
+          "unique_clones": 2
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 2,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 2,
@@ -1631,14 +1655,7 @@
         }
       },
       "referrers": [],
-      "paths": [
-        {
-          "path": "/nicholaswilde/agy-config",
-          "title": "Overview",
-          "count": 1,
-          "uniques": 1
-        }
-      ],
+      "paths": [],
       "releases": []
     },
     "nicholaswilde/ansible-role-flux": {
@@ -1917,6 +1934,12 @@
           "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 3,
+          "forks": 2,
+          "open_issues": 1,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 3,
           "forks": 2,
           "open_issues": 1,
@@ -2200,9 +2223,23 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -2210,14 +2247,7 @@
         }
       },
       "referrers": [],
-      "paths": [
-        {
-          "path": "/nicholaswilde/ansible-role-helm-docs",
-          "title": "Overview",
-          "count": 1,
-          "uniques": 1
-        }
-      ],
+      "paths": [],
       "releases": []
     },
     "nicholaswilde/ansible-role-installer": {
@@ -2480,9 +2510,23 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -2753,9 +2797,23 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0,
+          "views": 1,
+          "unique_views": 1,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -2763,7 +2821,14 @@
         }
       },
       "referrers": [],
-      "paths": [],
+      "paths": [
+        {
+          "path": "/nicholaswilde/ansible-role-template/blob/main/.yamllint",
+          "title": "/blob/main/.yamllint",
+          "count": 1,
+          "uniques": 1
+        }
+      ],
       "releases": []
     },
     "nicholaswilde/apt": {
@@ -3026,9 +3091,19 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 5,
+          "unique_clones": 4
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -3309,9 +3384,19 @@
           "stars": 1,
           "forks": 0,
           "open_issues": 13,
-          "downloads": 447
+          "downloads": 447,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 13,
+          "downloads": 451
+        },
+        "2026-12-28": {
           "stars": 1,
           "forks": 0,
           "open_issues": 13,
@@ -3329,8 +3414,8 @@
         {
           "path": "/nicholaswilde/aria2-mcp-rs",
           "title": "Overview",
-          "count": 4,
-          "uniques": 3
+          "count": 2,
+          "uniques": 2
         }
       ],
       "releases": [
@@ -4615,6 +4700,12 @@
           "forks": 0,
           "open_issues": 0,
           "downloads": 0
+        },
+        "2026-12-28": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -4891,6 +4982,12 @@
           "unique_clones": 2
         },
         "2026-12-27": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 1
+        },
+        "2026-12-28": {
           "stars": 1,
           "forks": 0,
           "open_issues": 0,
@@ -5199,9 +5296,19 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 4,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 1,
+          "unique_clones": 1
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 4,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 4,
@@ -5239,7 +5346,7 @@
       "stars": 20,
       "forks": 0,
       "open_issues": 9,
-      "total_downloads": 2566,
+      "total_downloads": 2567,
       "history": {
         "2022-04-20": {
           "stars": 1
@@ -5556,7 +5663,17 @@
           "stars": 20,
           "forks": 0,
           "open_issues": 9,
-          "downloads": 2566
+          "downloads": 2566,
+          "views": 1,
+          "unique_views": 1,
+          "clones": 6,
+          "unique_clones": 5
+        },
+        "2026-12-28": {
+          "stars": 20,
+          "forks": 0,
+          "open_issues": 9,
+          "downloads": 2567
         }
       },
       "referrers": [],
@@ -5610,14 +5727,14 @@
           "uniques": 1
         },
         {
-          "path": "/nicholaswilde/cook-docs/issues/8",
-          "title": "/issues/8",
+          "path": "/nicholaswilde/cook-docs/issues/33",
+          "title": "/issues/33",
           "count": 1,
           "uniques": 1
         },
         {
-          "path": "/nicholaswilde/cook-docs/pull/47",
-          "title": "/pull/47",
+          "path": "/nicholaswilde/cook-docs/issues/8",
+          "title": "/issues/8",
           "count": 1,
           "uniques": 1
         }
@@ -5627,7 +5744,7 @@
           "tag": "v0.9.8",
           "name": "0.9.8",
           "published_at": "2026-12-05",
-          "downloads": 96,
+          "downloads": 97,
           "assets": [
             {
               "name": "cook-docs_0.9.8-1_amd64.deb",
@@ -5687,7 +5804,7 @@
             },
             {
               "name": "cook-docs_0.9.8_Linux_x86_64.tar.gz",
-              "downloads": 62
+              "downloads": 63
             },
             {
               "name": "cook-docs_0.9.8_Linux_x86_64.tar.gz.sha256",
@@ -7211,6 +7328,12 @@
           "forks": 0,
           "open_issues": 1,
           "downloads": 0
+        },
+        "2026-12-28": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 1,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -7500,6 +7623,16 @@
           "stars": 2,
           "forks": 1,
           "open_issues": 2,
+          "downloads": 12,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 1,
+          "unique_clones": 1
+        },
+        "2026-12-28": {
+          "stars": 2,
+          "forks": 1,
+          "open_issues": 2,
           "downloads": 12
         }
       },
@@ -7566,13 +7699,13 @@
     },
     "nicholaswilde/cpa-remote": {
       "full_name": "nicholaswilde/cpa-remote",
-      "description": "Modular universal IR + BLE HID keyboard remote firmware for M5Stack Cardputer-Adv",
+      "description": "\ud83d\udcfa Modular universal IR + BLE HID keyboard remote firmware for M5Stack Cardputer-Adv \u2328\ufe0f",
       "language": "C++",
       "html_url": "https://github.com/nicholaswilde/cpa-remote",
       "stars": 0,
       "forks": 0,
       "open_issues": 0,
-      "total_downloads": 0,
+      "total_downloads": 21,
       "history": {
         "2026-12-14": {
           "views": 0,
@@ -7649,23 +7782,163 @@
         "2026-12-26": {
           "views": 0,
           "unique_views": 0,
-          "clones": 0,
-          "unique_clones": 0
+          "clones": 35,
+          "unique_clones": 25
         },
         "2026-12-27": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
           "downloads": 0,
-          "views": 0,
-          "unique_views": 0,
-          "clones": 0,
-          "unique_clones": 0
+          "views": 14,
+          "unique_views": 14,
+          "clones": 344,
+          "unique_clones": 45
+        },
+        "2026-12-28": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 21
         }
       },
       "referrers": [],
-      "paths": [],
-      "releases": []
+      "paths": [
+        {
+          "path": "/nicholaswilde/cpa-remote/issues/14",
+          "title": "/issues/14",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/cpa-remote/issues/15",
+          "title": "/issues/15",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/cpa-remote/issues/16",
+          "title": "/issues/16",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/cpa-remote/issues/17",
+          "title": "/issues/17",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/cpa-remote/issues/18",
+          "title": "/issues/18",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/cpa-remote/issues/19",
+          "title": "/issues/19",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/cpa-remote/issues/2",
+          "title": "/issues/2",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/cpa-remote/issues/21",
+          "title": "/issues/21",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/cpa-remote/issues/22",
+          "title": "/issues/22",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/cpa-remote/issues/3",
+          "title": "/issues/3",
+          "count": 1,
+          "uniques": 1
+        }
+      ],
+      "releases": [
+        {
+          "tag": "v0.1.2",
+          "name": "v0.1.2",
+          "published_at": "2026-12-28",
+          "downloads": 7,
+          "assets": [
+            {
+              "name": "cpa-remote-v0.1.2-firmware.bin",
+              "downloads": 1
+            },
+            {
+              "name": "cpa-remote-v0.1.2-m5stack-stamps3.zip",
+              "downloads": 4
+            },
+            {
+              "name": "cpa-remote-v0.1.2-merged.bin",
+              "downloads": 1
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "downloads": 1
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.1",
+          "name": "v0.1.1",
+          "published_at": "2026-12-27",
+          "downloads": 7,
+          "assets": [
+            {
+              "name": "cpa-remote-v0.1.1-firmware.bin",
+              "downloads": 1
+            },
+            {
+              "name": "cpa-remote-v0.1.1-m5stack-stamps3.zip",
+              "downloads": 4
+            },
+            {
+              "name": "cpa-remote-v0.1.1-merged.bin",
+              "downloads": 1
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "downloads": 1
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.0",
+          "name": "v0.1.0",
+          "published_at": "2026-12-27",
+          "downloads": 7,
+          "assets": [
+            {
+              "name": "cpa-remote-v0.1.0-firmware.bin",
+              "downloads": 1
+            },
+            {
+              "name": "cpa-remote-v0.1.0-m5stack-stamps3.zip",
+              "downloads": 4
+            },
+            {
+              "name": "cpa-remote-v0.1.0-merged.bin",
+              "downloads": 1
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "downloads": 1
+            }
+          ]
+        }
+      ]
     },
     "nicholaswilde/cyd-bluetooth-tracker": {
       "full_name": "nicholaswilde/cyd-bluetooth-tracker",
@@ -7675,7 +7948,7 @@
       "stars": 4,
       "forks": 0,
       "open_issues": 2,
-      "total_downloads": 210,
+      "total_downloads": 234,
       "history": {
         "2026-10-23": {
           "stars": 1
@@ -7937,28 +8210,42 @@
           "stars": 4,
           "forks": 0,
           "open_issues": 2,
-          "downloads": 202
+          "downloads": 202,
+          "views": 3,
+          "unique_views": 3,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
           "stars": 4,
           "forks": 0,
           "open_issues": 2,
-          "downloads": 210
+          "downloads": 210,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 1,
+          "unique_clones": 1
+        },
+        "2026-12-28": {
+          "stars": 4,
+          "forks": 0,
+          "open_issues": 2,
+          "downloads": 234
         }
       },
       "referrers": [
         {
           "referrer": "github.com",
-          "count": 10,
-          "uniques": 9
+          "count": 13,
+          "uniques": 12
         }
       ],
       "paths": [
         {
           "path": "/nicholaswilde/cyd-bluetooth-tracker",
           "title": "Overview",
-          "count": 10,
-          "uniques": 9
+          "count": 13,
+          "uniques": 12
         },
         {
           "path": "/nicholaswilde/cyd-bluetooth-tracker/releases/tag/v0.1.4",
@@ -7972,39 +8259,39 @@
           "tag": "v0.1.4",
           "name": "v0.1.4",
           "published_at": "2026-10-24",
-          "downloads": 50,
+          "downloads": 58,
           "assets": [
             {
               "name": "cyd-bluetooth-tracker-v0.1.4-cyd_28c.zip",
-              "downloads": 6
+              "downloads": 7
             },
             {
               "name": "cyd-bluetooth-tracker-v0.1.4-cyd_28c_inv.zip",
-              "downloads": 6
+              "downloads": 7
             },
             {
               "name": "cyd-bluetooth-tracker-v0.1.4-cyd_28r.zip",
-              "downloads": 6
+              "downloads": 7
             },
             {
               "name": "cyd-bluetooth-tracker-v0.1.4-cyd_28r_inv.zip",
-              "downloads": 8
+              "downloads": 9
             },
             {
               "name": "cyd-bluetooth-tracker-v0.1.4-cyd_28_nm.zip",
-              "downloads": 6
+              "downloads": 7
             },
             {
               "name": "cyd-bluetooth-tracker-v0.1.4-cyd_28_nm_inv.zip",
-              "downloads": 6
+              "downloads": 7
             },
             {
               "name": "cyd-bluetooth-tracker-v0.1.4-cyd_35c.zip",
-              "downloads": 6
+              "downloads": 7
             },
             {
               "name": "cyd-bluetooth-tracker-v0.1.4-cyd_35c_inv.zip",
-              "downloads": 6
+              "downloads": 7
             }
           ]
         },
@@ -8012,39 +8299,39 @@
           "tag": "v0.1.3",
           "name": "v0.1.3",
           "published_at": "2026-10-24",
-          "downloads": 32,
+          "downloads": 40,
           "assets": [
             {
               "name": "cyd-bluetooth-tracker-v0.1.3-cyd_28c.zip",
-              "downloads": 4
+              "downloads": 5
             },
             {
               "name": "cyd-bluetooth-tracker-v0.1.3-cyd_28c_inv.zip",
-              "downloads": 4
+              "downloads": 5
             },
             {
               "name": "cyd-bluetooth-tracker-v0.1.3-cyd_28r.zip",
-              "downloads": 4
+              "downloads": 5
             },
             {
               "name": "cyd-bluetooth-tracker-v0.1.3-cyd_28r_inv.zip",
-              "downloads": 4
+              "downloads": 5
             },
             {
               "name": "cyd-bluetooth-tracker-v0.1.3-cyd_28_nm.zip",
-              "downloads": 4
+              "downloads": 5
             },
             {
               "name": "cyd-bluetooth-tracker-v0.1.3-cyd_28_nm_inv.zip",
-              "downloads": 4
+              "downloads": 5
             },
             {
               "name": "cyd-bluetooth-tracker-v0.1.3-cyd_35c.zip",
-              "downloads": 4
+              "downloads": 5
             },
             {
               "name": "cyd-bluetooth-tracker-v0.1.3-cyd_35c_inv.zip",
-              "downloads": 4
+              "downloads": 5
             }
           ]
         },
@@ -8052,39 +8339,39 @@
           "tag": "v0.1.2",
           "name": "v0.1.2",
           "published_at": "2026-10-24",
-          "downloads": 32,
+          "downloads": 40,
           "assets": [
             {
               "name": "cyd-bluetooth-tracker-v0.1.2-cyd_28c.zip",
-              "downloads": 4
+              "downloads": 5
             },
             {
               "name": "cyd-bluetooth-tracker-v0.1.2-cyd_28c_inv.zip",
-              "downloads": 4
+              "downloads": 5
             },
             {
               "name": "cyd-bluetooth-tracker-v0.1.2-cyd_28r.zip",
-              "downloads": 4
+              "downloads": 5
             },
             {
               "name": "cyd-bluetooth-tracker-v0.1.2-cyd_28r_inv.zip",
-              "downloads": 4
+              "downloads": 5
             },
             {
               "name": "cyd-bluetooth-tracker-v0.1.2-cyd_28_nm.zip",
-              "downloads": 4
+              "downloads": 5
             },
             {
               "name": "cyd-bluetooth-tracker-v0.1.2-cyd_28_nm_inv.zip",
-              "downloads": 4
+              "downloads": 5
             },
             {
               "name": "cyd-bluetooth-tracker-v0.1.2-cyd_35c.zip",
-              "downloads": 4
+              "downloads": 5
             },
             {
               "name": "cyd-bluetooth-tracker-v0.1.2-cyd_35c_inv.zip",
-              "downloads": 4
+              "downloads": 5
             }
           ]
         },
@@ -8430,9 +8717,19 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 11,
-          "downloads": 95
+          "downloads": 95,
+          "views": 3,
+          "unique_views": 3,
+          "clones": 1,
+          "unique_clones": 1
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 11,
+          "downloads": 95
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 11,
@@ -8442,26 +8739,31 @@
       "referrers": [
         {
           "referrer": "Google",
-          "count": 18,
-          "uniques": 13
+          "count": 17,
+          "uniques": 12
         },
         {
           "referrer": "github.com",
-          "count": 3,
-          "uniques": 3
+          "count": 4,
+          "uniques": 4
         },
         {
           "referrer": "nicholaswilde.io",
           "count": 3,
           "uniques": 2
+        },
+        {
+          "referrer": "iecshop.ir",
+          "count": 1,
+          "uniques": 1
         }
       ],
       "paths": [
         {
           "path": "/nicholaswilde/cyd-digital-clock",
           "title": "Overview",
-          "count": 31,
-          "uniques": 20
+          "count": 33,
+          "uniques": 22
         },
         {
           "path": "/nicholaswilde/cyd-digital-clock/releases/tag/v0.1.31",
@@ -8854,9 +9156,19 @@
           "stars": 7,
           "forks": 2,
           "open_issues": 12,
-          "downloads": 0
+          "downloads": 0,
+          "views": 13,
+          "unique_views": 6,
+          "clones": 2,
+          "unique_clones": 2
         },
         "2026-12-27": {
+          "stars": 7,
+          "forks": 2,
+          "open_issues": 12,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 7,
           "forks": 2,
           "open_issues": 12,
@@ -8866,13 +9178,13 @@
       "referrers": [
         {
           "referrer": "Google",
-          "count": 27,
-          "uniques": 23
+          "count": 29,
+          "uniques": 24
         },
         {
           "referrer": "github.com",
-          "count": 17,
-          "uniques": 14
+          "count": 18,
+          "uniques": 15
         },
         {
           "referrer": "search.brave.com",
@@ -8880,12 +9192,17 @@
           "uniques": 3
         },
         {
+          "referrer": "DuckDuckGo",
+          "count": 3,
+          "uniques": 2
+        },
+        {
           "referrer": "Bing",
           "count": 1,
           "uniques": 1
         },
         {
-          "referrer": "DuckDuckGo",
+          "referrer": "iecshop.ir",
           "count": 1,
           "uniques": 1
         },
@@ -8899,14 +9216,14 @@
         {
           "path": "/nicholaswilde/cyd-flight-radar",
           "title": "Overview",
-          "count": 57,
-          "uniques": 45
+          "count": 63,
+          "uniques": 48
         },
         {
           "path": "/nicholaswilde/cyd-flight-radar/issues",
           "title": "/issues",
-          "count": 3,
-          "uniques": 3
+          "count": 2,
+          "uniques": 2
         },
         {
           "path": "/nicholaswilde/cyd-flight-radar/blob/main/PXL_20260730_084150616.MACRO_FOCUS.jpg",
@@ -8917,6 +9234,12 @@
         {
           "path": "/nicholaswilde/cyd-flight-radar/blob/main/config/config.h",
           "title": "/blob/main/config/config.h",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/cyd-flight-radar/blob/main/src/main.cpp",
+          "title": "/blob/main/src/main.cpp",
           "count": 1,
           "uniques": 1
         },
@@ -8939,8 +9262,8 @@
           "uniques": 1
         },
         {
-          "path": "/nicholaswilde/cyd-flight-radar/tree/main/config",
-          "title": "/tree/main/config",
+          "path": "/nicholaswilde/cyd-flight-radar/tree/main/src",
+          "title": "/tree/main/src",
           "count": 1,
           "uniques": 1
         }
@@ -9225,9 +9548,23 @@
           "stars": 7,
           "forks": 1,
           "open_issues": 15,
-          "downloads": 246
+          "downloads": 246,
+          "views": 7,
+          "unique_views": 7,
+          "clones": 1,
+          "unique_clones": 1
         },
         "2026-12-27": {
+          "stars": 7,
+          "forks": 1,
+          "open_issues": 15,
+          "downloads": 250,
+          "views": 3,
+          "unique_views": 3,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 7,
           "forks": 1,
           "open_issues": 15,
@@ -9237,13 +9574,18 @@
       "referrers": [
         {
           "referrer": "Google",
-          "count": 40,
-          "uniques": 25
+          "count": 42,
+          "uniques": 26
         },
         {
           "referrer": "github.com",
-          "count": 5,
-          "uniques": 5
+          "count": 4,
+          "uniques": 4
+        },
+        {
+          "referrer": "search.brave.com",
+          "count": 2,
+          "uniques": 2
         },
         {
           "referrer": "DuckDuckGo",
@@ -9251,17 +9593,12 @@
           "uniques": 1
         },
         {
-          "referrer": "kagi.com",
+          "referrer": "iecshop.ir",
           "count": 1,
           "uniques": 1
         },
         {
           "referrer": "nicholaswilde.io",
-          "count": 1,
-          "uniques": 1
-        },
-        {
-          "referrer": "search.brave.com",
           "count": 1,
           "uniques": 1
         }
@@ -9270,8 +9607,8 @@
         {
           "path": "/nicholaswilde/cyd-photo-frame",
           "title": "Overview",
-          "count": 57,
-          "uniques": 35
+          "count": 59,
+          "uniques": 36
         },
         {
           "path": "/nicholaswilde/cyd-photo-frame/issues",
@@ -9304,26 +9641,20 @@
           "uniques": 1
         },
         {
-          "path": "/nicholaswilde/cyd-photo-frame/pulls",
-          "title": "/pulls",
-          "count": 1,
-          "uniques": 1
-        },
-        {
           "path": "/nicholaswilde/cyd-photo-frame/releases/tag/v0.1.13",
           "title": "/releases/tag/v0.1.13",
           "count": 1,
           "uniques": 1
         },
         {
-          "path": "/nicholaswilde/cyd-photo-frame/tree/main/.agents",
-          "title": "/tree/main/.agents",
+          "path": "/nicholaswilde/cyd-photo-frame/tree/main/lib",
+          "title": "/tree/main/lib",
           "count": 1,
           "uniques": 1
         },
         {
-          "path": "/nicholaswilde/cyd-photo-frame/tree/main/.github",
-          "title": "/tree/main/.github",
+          "path": "/nicholaswilde/cyd-photo-frame/tree/main/tests",
+          "title": "/tree/main/tests",
           "count": 1,
           "uniques": 1
         }
@@ -9595,7 +9926,7 @@
       "stars": 27,
       "forks": 4,
       "open_issues": 6,
-      "total_downloads": 1539,
+      "total_downloads": 1567,
       "history": {
         "2026-07-19": {
           "stars": 1
@@ -9920,30 +10251,44 @@
           "stars": 27,
           "forks": 4,
           "open_issues": 6,
-          "downloads": 1531
+          "downloads": 1531,
+          "views": 50,
+          "unique_views": 24,
+          "clones": 7,
+          "unique_clones": 7
         },
         "2026-12-27": {
           "stars": 27,
           "forks": 4,
           "open_issues": 6,
-          "downloads": 1539
+          "downloads": 1539,
+          "views": 35,
+          "unique_views": 26,
+          "clones": 5,
+          "unique_clones": 5
+        },
+        "2026-12-28": {
+          "stars": 27,
+          "forks": 4,
+          "open_issues": 6,
+          "downloads": 1567
         }
       },
       "referrers": [
         {
           "referrer": "Google",
-          "count": 138,
-          "uniques": 95
+          "count": 139,
+          "uniques": 92
         },
         {
           "referrer": "howtogeek.com",
-          "count": 53,
-          "uniques": 43
+          "count": 62,
+          "uniques": 48
         },
         {
           "referrer": "github.com",
           "count": 42,
-          "uniques": 36
+          "uniques": 37
         },
         {
           "referrer": "search.brave.com",
@@ -9952,8 +10297,8 @@
         },
         {
           "referrer": "esp32s.com",
-          "count": 7,
-          "uniques": 6
+          "count": 9,
+          "uniques": 7
         },
         {
           "referrer": "yandex.ru",
@@ -9967,16 +10312,16 @@
         },
         {
           "referrer": "Bing",
-          "count": 4,
-          "uniques": 4
-        },
-        {
-          "referrer": "nicholaswilde.io",
-          "count": 4,
-          "uniques": 3
+          "count": 5,
+          "uniques": 5
         },
         {
           "referrer": "reddit.com",
+          "count": 3,
+          "uniques": 3
+        },
+        {
+          "referrer": "tech.yahoo.com",
           "count": 3,
           "uniques": 3
         }
@@ -9985,61 +10330,61 @@
         {
           "path": "/nicholaswilde/cyd-weather-station",
           "title": "Overview",
-          "count": 379,
-          "uniques": 251
-        },
-        {
-          "path": "/nicholaswilde/cyd-weather-station/releases/tag/v0.1.44",
-          "title": "/releases/tag/v0.1.44",
-          "count": 20,
-          "uniques": 12
+          "count": 387,
+          "uniques": 254
         },
         {
           "path": "/nicholaswilde/cyd-weather-station/blob/main/README.md",
           "title": "/blob/main/README.md",
-          "count": 20,
+          "count": 21,
           "uniques": 9
+        },
+        {
+          "path": "/nicholaswilde/cyd-weather-station/releases/tag/v0.1.44",
+          "title": "/releases/tag/v0.1.44",
+          "count": 19,
+          "uniques": 12
         },
         {
           "path": "/nicholaswilde/cyd-weather-station/releases",
           "title": "/releases",
-          "count": 15,
-          "uniques": 9
+          "count": 16,
+          "uniques": 10
         },
         {
           "path": "/nicholaswilde/cyd-weather-station/tree/main/screenshots",
           "title": "/tree/main/screenshots",
-          "count": 12,
-          "uniques": 8
+          "count": 10,
+          "uniques": 7
+        },
+        {
+          "path": "/nicholaswilde/cyd-weather-station/tree/main/assets/fonts",
+          "title": "/tree/main/assets/fonts",
+          "count": 6,
+          "uniques": 3
         },
         {
           "path": "/nicholaswilde/cyd-weather-station/blob/main/screenshots/landscape_current.png",
           "title": "/blob/main/screenshots/landscape_current.png",
-          "count": 8,
-          "uniques": 8
-        },
-        {
-          "path": "/nicholaswilde/cyd-weather-station/releases/tag/v0.1.40",
-          "title": "/releases/tag/v0.1.40",
-          "count": 6,
-          "uniques": 6
+          "count": 5,
+          "uniques": 5
         },
         {
           "path": "/nicholaswilde/cyd-weather-station/issues",
           "title": "/issues",
           "count": 5,
-          "uniques": 5
-        },
-        {
-          "path": "/nicholaswilde/cyd-weather-station/blob/main/screenshots/agent_current.png",
-          "title": "/blob/main/screenshots/agent_current.png",
-          "count": 5,
           "uniques": 4
         },
         {
-          "path": "/nicholaswilde/cyd-weather-station/tree/main/src",
-          "title": "/tree/main/src",
-          "count": 5,
+          "path": "/nicholaswilde/cyd-weather-station/blob/main/screenshots/landscape_forecast.png",
+          "title": "/blob/main/screenshots/landscape_forecast.png",
+          "count": 4,
+          "uniques": 4
+        },
+        {
+          "path": "/nicholaswilde/cyd-weather-station/blob/main/screenshots/portrait_current.png",
+          "title": "/blob/main/screenshots/portrait_current.png",
+          "count": 4,
           "uniques": 4
         }
       ],
@@ -10048,7 +10393,7 @@
           "tag": "v0.1.44",
           "name": "v0.1.44",
           "published_at": "2026-12-13",
-          "downloads": 90,
+          "downloads": 94,
           "assets": [
             {
               "name": "cyd-weather-station-v0.1.44-cyd_28c.zip",
@@ -10060,11 +10405,11 @@
             },
             {
               "name": "cyd-weather-station-v0.1.44-cyd_28r.zip",
-              "downloads": 22
+              "downloads": 24
             },
             {
               "name": "cyd-weather-station-v0.1.44-cyd_28r_inv.zip",
-              "downloads": 8
+              "downloads": 10
             },
             {
               "name": "cyd-weather-station-v0.1.44-cyd_28_nm.zip",
@@ -10088,39 +10433,39 @@
           "tag": "v0.1.43",
           "name": "v0.1.43",
           "published_at": "2026-12-13",
-          "downloads": 24,
+          "downloads": 32,
           "assets": [
             {
               "name": "cyd-weather-station-v0.1.43-cyd_28c.zip",
-              "downloads": 3
+              "downloads": 4
             },
             {
               "name": "cyd-weather-station-v0.1.43-cyd_28c_inv.zip",
-              "downloads": 3
+              "downloads": 4
             },
             {
               "name": "cyd-weather-station-v0.1.43-cyd_28r.zip",
-              "downloads": 3
+              "downloads": 4
             },
             {
               "name": "cyd-weather-station-v0.1.43-cyd_28r_inv.zip",
-              "downloads": 3
+              "downloads": 4
             },
             {
               "name": "cyd-weather-station-v0.1.43-cyd_28_nm.zip",
-              "downloads": 3
+              "downloads": 4
             },
             {
               "name": "cyd-weather-station-v0.1.43-cyd_28_nm_inv.zip",
-              "downloads": 3
+              "downloads": 4
             },
             {
               "name": "cyd-weather-station-v0.1.43-cyd_35c.zip",
-              "downloads": 3
+              "downloads": 4
             },
             {
               "name": "cyd-weather-station-v0.1.43-cyd_35c_inv.zip",
-              "downloads": 3
+              "downloads": 4
             }
           ]
         },
@@ -10128,39 +10473,39 @@
           "tag": "v0.1.42",
           "name": "v0.1.42",
           "published_at": "2026-11-16",
-          "downloads": 158,
+          "downloads": 166,
           "assets": [
             {
               "name": "cyd-weather-station-v0.1.42-cyd_28c.zip",
-              "downloads": 35
+              "downloads": 36
             },
             {
               "name": "cyd-weather-station-v0.1.42-cyd_28c_inv.zip",
-              "downloads": 10
+              "downloads": 11
             },
             {
               "name": "cyd-weather-station-v0.1.42-cyd_28r.zip",
-              "downloads": 35
+              "downloads": 36
             },
             {
               "name": "cyd-weather-station-v0.1.42-cyd_28r_inv.zip",
-              "downloads": 17
+              "downloads": 18
             },
             {
               "name": "cyd-weather-station-v0.1.42-cyd_28_nm.zip",
-              "downloads": 30
+              "downloads": 31
             },
             {
               "name": "cyd-weather-station-v0.1.42-cyd_28_nm_inv.zip",
-              "downloads": 12
+              "downloads": 13
             },
             {
               "name": "cyd-weather-station-v0.1.42-cyd_35c.zip",
-              "downloads": 12
+              "downloads": 13
             },
             {
               "name": "cyd-weather-station-v0.1.42-cyd_35c_inv.zip",
-              "downloads": 7
+              "downloads": 8
             }
           ]
         },
@@ -10168,39 +10513,39 @@
           "tag": "v0.1.41",
           "name": "v0.1.41",
           "published_at": "2026-11-09",
-          "downloads": 63,
+          "downloads": 71,
           "assets": [
             {
               "name": "cyd-weather-station-v0.1.41-cyd_28c.zip",
-              "downloads": 11
+              "downloads": 12
             },
             {
               "name": "cyd-weather-station-v0.1.41-cyd_28c_inv.zip",
-              "downloads": 4
-            },
-            {
-              "name": "cyd-weather-station-v0.1.41-cyd_28r.zip",
-              "downloads": 15
-            },
-            {
-              "name": "cyd-weather-station-v0.1.41-cyd_28r_inv.zip",
-              "downloads": 3
-            },
-            {
-              "name": "cyd-weather-station-v0.1.41-cyd_28_nm.zip",
-              "downloads": 6
-            },
-            {
-              "name": "cyd-weather-station-v0.1.41-cyd_28_nm_inv.zip",
               "downloads": 5
             },
             {
+              "name": "cyd-weather-station-v0.1.41-cyd_28r.zip",
+              "downloads": 16
+            },
+            {
+              "name": "cyd-weather-station-v0.1.41-cyd_28r_inv.zip",
+              "downloads": 4
+            },
+            {
+              "name": "cyd-weather-station-v0.1.41-cyd_28_nm.zip",
+              "downloads": 7
+            },
+            {
+              "name": "cyd-weather-station-v0.1.41-cyd_28_nm_inv.zip",
+              "downloads": 6
+            },
+            {
               "name": "cyd-weather-station-v0.1.41-cyd_35c.zip",
-              "downloads": 15
+              "downloads": 16
             },
             {
               "name": "cyd-weather-station-v0.1.41-cyd_35c_inv.zip",
-              "downloads": 4
+              "downloads": 5
             }
           ]
         },
@@ -11471,9 +11816,23 @@
           "stars": 6,
           "forks": 0,
           "open_issues": 1,
-          "downloads": 78
+          "downloads": 78,
+          "views": 10,
+          "unique_views": 5,
+          "clones": 6,
+          "unique_clones": 5
         },
         "2026-12-27": {
+          "stars": 7,
+          "forks": 0,
+          "open_issues": 1,
+          "downloads": 86,
+          "views": 8,
+          "unique_views": 6,
+          "clones": 1,
+          "unique_clones": 1
+        },
+        "2026-12-28": {
           "stars": 7,
           "forks": 0,
           "open_issues": 1,
@@ -11482,24 +11841,14 @@
       },
       "referrers": [
         {
-          "referrer": "Google",
-          "count": 33,
-          "uniques": 21
-        },
-        {
           "referrer": "github.com",
-          "count": 25,
-          "uniques": 23
+          "count": 34,
+          "uniques": 31
         },
         {
-          "referrer": "search.brave.com",
-          "count": 2,
-          "uniques": 2
-        },
-        {
-          "referrer": "DuckDuckGo",
-          "count": 1,
-          "uniques": 1
+          "referrer": "Google",
+          "count": 29,
+          "uniques": 20
         },
         {
           "referrer": "chatgpt.com",
@@ -11510,20 +11859,25 @@
           "referrer": "nicholaswilde.io",
           "count": 1,
           "uniques": 1
+        },
+        {
+          "referrer": "search.brave.com",
+          "count": 1,
+          "uniques": 1
         }
       ],
       "paths": [
         {
           "path": "/nicholaswilde/cyd-wifi-analyzer",
           "title": "Overview",
-          "count": 72,
-          "uniques": 56
+          "count": 74,
+          "uniques": 59
         },
         {
           "path": "/nicholaswilde/cyd-wifi-analyzer/releases/tag/v0.1.1",
           "title": "/releases/tag/v0.1.1",
           "count": 5,
-          "uniques": 4
+          "uniques": 3
         },
         {
           "path": "/nicholaswilde/cyd-wifi-analyzer/tree/main/screenshots",
@@ -11556,20 +11910,20 @@
           "uniques": 1
         },
         {
-          "path": "/nicholaswilde/cyd-wifi-analyzer/blob/main/src/main.cpp",
-          "title": "/blob/main/src/main.cpp",
-          "count": 1,
-          "uniques": 1
-        },
-        {
-          "path": "/nicholaswilde/cyd-wifi-analyzer/commits/main",
-          "title": "/commits/main",
+          "path": "/nicholaswilde/cyd-wifi-analyzer/issues",
+          "title": "/issues",
           "count": 1,
           "uniques": 1
         },
         {
           "path": "/nicholaswilde/cyd-wifi-analyzer/issues/1",
           "title": "/issues/1",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/cyd-wifi-analyzer/releases",
+          "title": "/releases",
           "count": 1,
           "uniques": 1
         }
@@ -11927,6 +12281,16 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 5,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 1,
+          "unique_clones": 1
+        },
+        "2026-12-28": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 5,
           "downloads": 0
         }
       },
@@ -12216,9 +12580,19 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 6,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 6,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 6,
@@ -12509,6 +12883,12 @@
           "unique_clones": 1
         },
         "2026-12-27": {
+          "stars": 2,
+          "forks": 3,
+          "open_issues": 5,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 2,
           "forks": 3,
           "open_issues": 5,
@@ -12862,9 +13242,19 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -13181,6 +13571,16 @@
           "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 14,
+          "forks": 2,
+          "open_issues": 7,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 2,
+          "unique_clones": 1
+        },
+        "2026-12-28": {
           "stars": 14,
           "forks": 2,
           "open_issues": 7,
@@ -13638,6 +14038,12 @@
           "forks": 0,
           "open_issues": 1,
           "downloads": 0
+        },
+        "2026-12-28": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 1,
+          "downloads": 0
         }
       },
       "referrers": [
@@ -13932,9 +14338,19 @@
           "stars": 3,
           "forks": 3,
           "open_issues": 6,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 1,
+          "unique_clones": 1
         },
         "2026-12-27": {
+          "stars": 3,
+          "forks": 3,
+          "open_issues": 6,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 3,
           "forks": 3,
           "open_issues": 6,
@@ -14327,9 +14743,19 @@
           "stars": 2,
           "forks": 0,
           "open_issues": 16,
-          "downloads": 0
+          "downloads": 0,
+          "views": 1,
+          "unique_views": 1,
+          "clones": 13,
+          "unique_clones": 5
         },
         "2026-12-27": {
+          "stars": 2,
+          "forks": 0,
+          "open_issues": 16,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 2,
           "forks": 0,
           "open_issues": 16,
@@ -14371,6 +14797,12 @@
         {
           "path": "/nicholaswilde/docker-fossil/issues/28",
           "title": "/issues/28",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/docker-fossil/pull/1",
+          "title": "/pull/1",
           "count": 1,
           "uniques": 1
         },
@@ -14678,9 +15110,19 @@
           "stars": 0,
           "forks": 1,
           "open_issues": 5,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 1,
+          "open_issues": 5,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 1,
           "open_issues": 5,
@@ -14987,6 +15429,12 @@
           "unique_clones": 1
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 5,
@@ -15323,6 +15771,12 @@
           "forks": 1,
           "open_issues": 5,
           "downloads": 0
+        },
+        "2026-12-28": {
+          "stars": 0,
+          "forks": 1,
+          "open_issues": 5,
+          "downloads": 0
         }
       },
       "referrers": [
@@ -15643,9 +16097,19 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 5,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 5,
@@ -15986,17 +16450,21 @@
           "stars": 1,
           "forks": 0,
           "open_issues": 5,
+          "downloads": 0,
+          "views": 1,
+          "unique_views": 1,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 5,
           "downloads": 0
         }
       },
       "referrers": [],
       "paths": [
-        {
-          "path": "/nicholaswilde/docker-kimai/blob/main/.dockerignore",
-          "title": "/blob/main/.dockerignore",
-          "count": 1,
-          "uniques": 1
-        },
         {
           "path": "/nicholaswilde/docker-kimai/blob/main/Dockerfile",
           "title": "/blob/main/Dockerfile",
@@ -16048,6 +16516,12 @@
         {
           "path": "/nicholaswilde/docker-kimai/pull/44",
           "title": "/pull/44",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/docker-kimai/pull/45",
+          "title": "/pull/45",
           "count": 1,
           "uniques": 1
         }
@@ -16343,9 +16817,19 @@
           "stars": 0,
           "forks": 1,
           "open_issues": 6,
-          "downloads": 0
+          "downloads": 0,
+          "views": 1,
+          "unique_views": 1,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 1,
+          "open_issues": 6,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 1,
           "open_issues": 6,
@@ -16354,6 +16838,12 @@
       },
       "referrers": [],
       "paths": [
+        {
+          "path": "/nicholaswilde/docker-leantime/blob/main/Taskfile.yml",
+          "title": "/blob/main/Taskfile.yml",
+          "count": 2,
+          "uniques": 2
+        },
         {
           "path": "/nicholaswilde/docker-leantime/issues",
           "title": "/issues",
@@ -16369,12 +16859,6 @@
         {
           "path": "/nicholaswilde/docker-leantime/blob/main/LICENSE",
           "title": "/blob/main/LICENSE",
-          "count": 1,
-          "uniques": 1
-        },
-        {
-          "path": "/nicholaswilde/docker-leantime/blob/main/Taskfile.yml",
-          "title": "/blob/main/Taskfile.yml",
           "count": 1,
           "uniques": 1
         },
@@ -16723,9 +17207,19 @@
           "stars": 1,
           "forks": 0,
           "open_issues": 6,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 1,
+          "unique_clones": 1
         },
         "2026-12-27": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 6,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 1,
           "forks": 0,
           "open_issues": 6,
@@ -17034,9 +17528,19 @@
           "stars": 3,
           "forks": 1,
           "open_issues": 6,
-          "downloads": 0
+          "downloads": 0,
+          "views": 1,
+          "unique_views": 1,
+          "clones": 1,
+          "unique_clones": 1
         },
         "2026-12-27": {
+          "stars": 3,
+          "forks": 1,
+          "open_issues": 6,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 3,
           "forks": 1,
           "open_issues": 6,
@@ -17045,6 +17549,12 @@
       },
       "referrers": [],
       "paths": [
+        {
+          "path": "/nicholaswilde/docker-novnc",
+          "title": "Overview",
+          "count": 1,
+          "uniques": 1
+        },
         {
           "path": "/nicholaswilde/docker-novnc/blob/main/CHECKSUM",
           "title": "/blob/main/CHECKSUM",
@@ -17376,9 +17886,19 @@
           "stars": 1,
           "forks": 1,
           "open_issues": 6,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 1,
+          "unique_clones": 1
         },
         "2026-12-27": {
+          "stars": 1,
+          "forks": 1,
+          "open_issues": 6,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 1,
           "forks": 1,
           "open_issues": 6,
@@ -17392,12 +17912,6 @@
           "title": "Overview",
           "count": 3,
           "uniques": 3
-        },
-        {
-          "path": "/nicholaswilde/docker-odoo/issues/27",
-          "title": "/issues/27",
-          "count": 1,
-          "uniques": 1
         }
       ],
       "releases": [
@@ -17687,9 +18201,19 @@
           "stars": 2,
           "forks": 0,
           "open_issues": 5,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 2,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 2,
           "forks": 0,
           "open_issues": 5,
@@ -17989,9 +18513,19 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 5,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 5,
@@ -18301,9 +18835,23 @@
           "stars": 13,
           "forks": 1,
           "open_issues": 6,
-          "downloads": 0
+          "downloads": 0,
+          "views": 1,
+          "unique_views": 1,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 13,
+          "forks": 1,
+          "open_issues": 6,
+          "downloads": 0,
+          "views": 1,
+          "unique_views": 1,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 13,
           "forks": 1,
           "open_issues": 6,
@@ -18336,6 +18884,12 @@
           "uniques": 1
         },
         {
+          "path": "/nicholaswilde/docker-shiori/actions/workflows/labels.yml",
+          "title": "/actions/workflows/labels.yml",
+          "count": 1,
+          "uniques": 1
+        },
+        {
           "path": "/nicholaswilde/docker-shiori/actions/workflows/lint.yaml",
           "title": "/actions/workflows/lint.yaml",
           "count": 1,
@@ -18360,6 +18914,12 @@
           "uniques": 1
         },
         {
+          "path": "/nicholaswilde/docker-shiori/blob/main/docker-compose.mysql.yaml",
+          "title": "/blob/main/docker-compose.mysql.yaml",
+          "count": 1,
+          "uniques": 1
+        },
+        {
           "path": "/nicholaswilde/docker-shiori/blob/main/docker-compose.postgres.yaml",
           "title": "/blob/main/docker-compose.postgres.yaml",
           "count": 1,
@@ -18368,12 +18928,6 @@
         {
           "path": "/nicholaswilde/docker-shiori/pull/61",
           "title": "/pull/61",
-          "count": 1,
-          "uniques": 1
-        },
-        {
-          "path": "/nicholaswilde/docker-shiori/pull/63",
-          "title": "/pull/63",
           "count": 1,
           "uniques": 1
         }
@@ -18662,9 +19216,19 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 5,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 2,
+          "unique_clones": 1
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 5,
@@ -18964,9 +19528,23 @@
           "stars": 0,
           "forks": 1,
           "open_issues": 6,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 1,
+          "open_issues": 6,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 1,
           "open_issues": 6,
@@ -19262,9 +19840,23 @@
           "stars": 1,
           "forks": 0,
           "open_issues": 20,
-          "downloads": 0
+          "downloads": 0,
+          "views": 3,
+          "unique_views": 3,
+          "clones": 14,
+          "unique_clones": 6
         },
         "2026-12-27": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 20,
+          "downloads": 0,
+          "views": 1,
+          "unique_views": 1,
+          "clones": 6,
+          "unique_clones": 3
+        },
+        "2026-12-28": {
           "stars": 1,
           "forks": 0,
           "open_issues": 20,
@@ -19276,6 +19868,12 @@
         {
           "path": "/nicholaswilde/docker-template/blob/738bf7ea0553a359f47f5bb9571968cdb7bf955b/.github/CODEOWNERS",
           "title": "/blob/738bf7ea0553a359f47f5bb9571968cdb7bf955b/.github/CODEOWNERS",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "path": "/nicholaswilde/docker-template/issues/4",
+          "title": "/issues/4",
           "count": 2,
           "uniques": 2
         },
@@ -19316,20 +19914,14 @@
           "uniques": 1
         },
         {
+          "path": "/nicholaswilde/docker-template/blob/main/Dockerfile.alpine",
+          "title": "/blob/main/Dockerfile.alpine",
+          "count": 1,
+          "uniques": 1
+        },
+        {
           "path": "/nicholaswilde/docker-template/blob/main/LICENSE",
           "title": "/blob/main/LICENSE",
-          "count": 1,
-          "uniques": 1
-        },
-        {
-          "path": "/nicholaswilde/docker-template/blob/main/VERSION",
-          "title": "/blob/main/VERSION",
-          "count": 1,
-          "uniques": 1
-        },
-        {
-          "path": "/nicholaswilde/docker-template/blob/main/task.env",
-          "title": "/blob/main/task.env",
           "count": 1,
           "uniques": 1
         }
@@ -19596,9 +20188,23 @@
           "stars": 0,
           "forks": 1,
           "open_issues": 6,
-          "downloads": 0
+          "downloads": 0,
+          "views": 2,
+          "unique_views": 2,
+          "clones": 1,
+          "unique_clones": 1
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 1,
+          "open_issues": 6,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 1,
           "open_issues": 6,
@@ -19626,6 +20232,12 @@
           "uniques": 1
         },
         {
+          "path": "/nicholaswilde/docker-todo/blob/main/Dockerfile",
+          "title": "/blob/main/Dockerfile",
+          "count": 1,
+          "uniques": 1
+        },
+        {
           "path": "/nicholaswilde/docker-todo/blob/main/README.md",
           "title": "/blob/main/README.md",
           "count": 1,
@@ -19634,6 +20246,12 @@
         {
           "path": "/nicholaswilde/docker-todo/blob/main/docker-compose.yaml",
           "title": "/blob/main/docker-compose.yaml",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/docker-todo/blob/main/goss.yaml",
+          "title": "/blob/main/goss.yaml",
           "count": 1,
           "uniques": 1
         }
@@ -19929,6 +20547,12 @@
           "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 5,
@@ -20270,9 +20894,23 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 5,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0,
+          "views": 1,
+          "unique_views": 1,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 5,
@@ -20281,6 +20919,12 @@
       },
       "referrers": [],
       "paths": [
+        {
+          "path": "/nicholaswilde/docker-ubuntu-server/blob/e02cbe3db84e792d62a0fb6e063902b1d38a4310/.github/workflows/ci.yaml",
+          "title": "/blob/e02cbe3db84e792d62a0fb6e063902b1d38a4310/.github/workflows/ci.yaml",
+          "count": 1,
+          "uniques": 1
+        },
         {
           "path": "/nicholaswilde/docker-ubuntu-server/pull/61",
           "title": "/pull/61",
@@ -20559,9 +21203,23 @@
           "stars": 1,
           "forks": 0,
           "open_issues": 5,
-          "downloads": 0
+          "downloads": 0,
+          "views": 1,
+          "unique_views": 1,
+          "clones": 2,
+          "unique_clones": 1
         },
         "2026-12-27": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0,
+          "views": 3,
+          "unique_views": 3,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 1,
           "forks": 0,
           "open_issues": 5,
@@ -20577,14 +21235,14 @@
           "uniques": 4
         },
         {
-          "path": "/nicholaswilde/docker-wiki/blob/main/LS",
-          "title": "/blob/main/LS",
-          "count": 3,
-          "uniques": 3
-        },
-        {
           "path": "/nicholaswilde/docker-wiki/pulls",
           "title": "/pulls",
+          "count": 4,
+          "uniques": 4
+        },
+        {
+          "path": "/nicholaswilde/docker-wiki/blob/main/LS",
+          "title": "/blob/main/LS",
           "count": 3,
           "uniques": 3
         },
@@ -20601,14 +21259,26 @@
           "uniques": 1
         },
         {
-          "path": "/nicholaswilde/docker-wiki/blob/main/.gitignore",
-          "title": "/blob/main/.gitignore",
+          "path": "/nicholaswilde/docker-wiki/blob/main/Dockerfile",
+          "title": "/blob/main/Dockerfile",
           "count": 1,
           "uniques": 1
         },
         {
-          "path": "/nicholaswilde/docker-wiki/blob/main/Dockerfile",
-          "title": "/blob/main/Dockerfile",
+          "path": "/nicholaswilde/docker-wiki/blob/main/README.md",
+          "title": "/blob/main/README.md",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/docker-wiki/releases/tag/900b76a-ls3",
+          "title": "/releases/tag/900b76a-ls3",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/docker-wiki/tree/main/.taskfiles",
+          "title": "/tree/main/.taskfiles",
           "count": 1,
           "uniques": 1
         }
@@ -20910,6 +21580,16 @@
           "stars": 1,
           "forks": 0,
           "open_issues": 7,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 2,
+          "unique_clones": 1
+        },
+        "2026-12-28": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 7,
           "downloads": 0
         }
       },
@@ -21199,6 +21879,16 @@
           "unique_clones": 3
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 11,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 4,
+          "unique_clones": 4
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 11,
@@ -21500,9 +22190,23 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 8,
-          "downloads": 0
+          "downloads": 0,
+          "views": 2,
+          "unique_views": 2,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 8,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 8,
@@ -21510,7 +22214,14 @@
         }
       },
       "referrers": [],
-      "paths": [],
+      "paths": [
+        {
+          "path": "/nicholaswilde/dotfiles2/blob/main/.antigravity/settings.json",
+          "title": "/blob/main/.antigravity/settings.json",
+          "count": 2,
+          "uniques": 2
+        }
+      ],
       "releases": []
     },
     "nicholaswilde/dotfiles3": {
@@ -21773,9 +22484,23 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 4,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 4,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 4,
@@ -22046,9 +22771,19 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -22067,7 +22802,7 @@
       "stars": 0,
       "forks": 0,
       "open_issues": 3,
-      "total_downloads": 347,
+      "total_downloads": 348,
       "history": {
         "2026-11-25": {
           "views": 0,
@@ -22319,13 +23054,27 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 3,
-          "downloads": 344
+          "downloads": 344,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
           "stars": 0,
           "forks": 0,
           "open_issues": 3,
-          "downloads": 347
+          "downloads": 347,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 3,
+          "downloads": 348
         }
       },
       "referrers": [],
@@ -22430,7 +23179,7 @@
           "tag": "v0.1.16",
           "name": "0.1.16",
           "published_at": "2026-11-22",
-          "downloads": 71,
+          "downloads": 72,
           "assets": [
             {
               "name": "enstow-0.1.16-aarch64-apple-darwin.tar.gz",
@@ -22490,7 +23239,7 @@
             },
             {
               "name": "enstow-0.1.16-x86_64-unknown-linux-musl.tar.gz",
-              "downloads": 31
+              "downloads": 32
             },
             {
               "name": "enstow-0.1.16-x86_64-unknown-linux-musl.tar.gz.sha256",
@@ -23440,9 +24189,19 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 17,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 17,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 17,
@@ -23760,6 +24519,12 @@
           "forks": 0,
           "open_issues": 5,
           "downloads": 0
+        },
+        "2026-12-28": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0
         }
       },
       "referrers": [
@@ -24058,14 +24823,24 @@
           "stars": 2,
           "forks": 0,
           "open_issues": 2,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 21,
+          "unique_clones": 9
+        },
+        "2026-12-28": {
+          "stars": 2,
+          "forks": 0,
+          "open_issues": 2,
           "downloads": 0
         }
       },
       "referrers": [
         {
           "referrer": "Google",
-          "count": 19,
-          "uniques": 19
+          "count": 18,
+          "uniques": 18
         },
         {
           "referrer": "yandex.ru",
@@ -24092,8 +24867,8 @@
         {
           "path": "/nicholaswilde/esp32-web-flasher",
           "title": "Overview",
-          "count": 37,
-          "uniques": 32
+          "count": 36,
+          "uniques": 31
         },
         {
           "path": "/nicholaswilde/esp32-web-flasher/releases/tag/v0.1.7",
@@ -24441,9 +25216,19 @@
           "stars": 1,
           "forks": 0,
           "open_issues": 6,
-          "downloads": 2
+          "downloads": 2,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 2,
+          "unique_clones": 2
         },
         "2026-12-27": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 6,
+          "downloads": 2
+        },
+        "2026-12-28": {
           "stars": 1,
           "forks": 0,
           "open_issues": 6,
@@ -24746,9 +25531,23 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -25032,6 +25831,16 @@
           "stars": 1,
           "forks": 2,
           "open_issues": 22,
+          "downloads": 231,
+          "views": 2,
+          "unique_views": 2,
+          "clones": 1,
+          "unique_clones": 1
+        },
+        "2026-12-28": {
+          "stars": 1,
+          "forks": 2,
+          "open_issues": 22,
           "downloads": 231
         }
       },
@@ -25056,8 +25865,8 @@
         {
           "path": "/nicholaswilde/frame-fi",
           "title": "Overview",
-          "count": 12,
-          "uniques": 10
+          "count": 11,
+          "uniques": 9
         },
         {
           "path": "/nicholaswilde/frame-fi/blob/main/AGENTS.md",
@@ -25749,9 +26558,19 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 2,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 2,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 2,
@@ -26036,6 +26855,12 @@
           "unique_clones": 3
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 10,
+          "downloads": 151
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 10,
@@ -26536,6 +27361,16 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 15,
+          "unique_clones": 11
+        },
+        "2026-12-28": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
           "downloads": 0
         }
       },
@@ -26550,8 +27385,8 @@
         {
           "path": "/nicholaswilde/gh-stats",
           "title": "Overview",
-          "count": 4,
-          "uniques": 3
+          "count": 2,
+          "uniques": 1
         },
         {
           "path": "/nicholaswilde/gh-stats/issues",
@@ -26569,7 +27404,7 @@
       "html_url": "https://github.com/nicholaswilde/hbctl",
       "stars": 0,
       "forks": 0,
-      "open_issues": 0,
+      "open_issues": 1,
       "total_downloads": 248,
       "history": {
         "2026-11-25": {
@@ -26832,6 +27667,16 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
+          "downloads": 248,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 2,
+          "unique_clones": 2
+        },
+        "2026-12-28": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 1,
           "downloads": 248
         }
       },
@@ -27477,7 +28322,7 @@
       "stars": 77,
       "forks": 36,
       "open_issues": 32,
-      "total_downloads": 3428166,
+      "total_downloads": 3428226,
       "history": {
         "2020-12-18": {
           "stars": 1
@@ -27968,6 +28813,12 @@
           "forks": 36,
           "open_issues": 32,
           "downloads": 3428166
+        },
+        "2026-12-28": {
+          "stars": 77,
+          "forks": 36,
+          "open_issues": 32,
+          "downloads": 3428226
         }
       },
       "referrers": [
@@ -28049,11 +28900,11 @@
           "tag": "common-0.1.14",
           "name": "common-0.1.14",
           "published_at": "2022-03-01",
-          "downloads": 4478,
+          "downloads": 4480,
           "assets": [
             {
               "name": "common-0.1.14.tgz",
-              "downloads": 4478
+              "downloads": 4480
             }
           ]
         },
@@ -28073,11 +28924,11 @@
           "tag": "hedgedoc-1.1.0",
           "name": "hedgedoc-1.1.0",
           "published_at": "2021-09-26",
-          "downloads": 393940,
+          "downloads": 393947,
           "assets": [
             {
               "name": "hedgedoc-1.1.0.tgz",
-              "downloads": 393940
+              "downloads": 393947
             }
           ]
         },
@@ -28121,11 +28972,11 @@
           "tag": "mstream-2.1.2",
           "name": "mstream-2.1.2",
           "published_at": "2021-08-18",
-          "downloads": 3028,
+          "downloads": 3029,
           "assets": [
             {
               "name": "mstream-2.1.2.tgz",
-              "downloads": 3028
+              "downloads": 3029
             }
           ]
         },
@@ -28145,11 +28996,11 @@
           "tag": "mariadb-1.0.6",
           "name": "mariadb-1.0.6",
           "published_at": "2021-08-18",
-          "downloads": 46917,
+          "downloads": 46927,
           "assets": [
             {
               "name": "mariadb-1.0.6.tgz",
-              "downloads": 46917
+              "downloads": 46927
             }
           ]
         },
@@ -28157,11 +29008,11 @@
           "tag": "cryptpad-2.3.0",
           "name": "cryptpad-2.3.0",
           "published_at": "2021-08-18",
-          "downloads": 3515,
+          "downloads": 3516,
           "assets": [
             {
               "name": "cryptpad-2.3.0.tgz",
-              "downloads": 3515
+              "downloads": 3516
             }
           ]
         },
@@ -28169,11 +29020,11 @@
           "tag": "code-server-1.1.1",
           "name": "code-server-1.1.1",
           "published_at": "2021-08-18",
-          "downloads": 58296,
+          "downloads": 58300,
           "assets": [
             {
               "name": "code-server-1.1.1.tgz",
-              "downloads": 58296
+              "downloads": 58300
             }
           ]
         },
@@ -28313,11 +29164,11 @@
           "tag": "grav-0.1.6",
           "name": "grav-0.1.6",
           "published_at": "2021-07-20",
-          "downloads": 4443,
+          "downloads": 4444,
           "assets": [
             {
               "name": "grav-0.1.6.tgz",
-              "downloads": 4443
+              "downloads": 4444
             }
           ]
         },
@@ -28457,11 +29308,11 @@
           "tag": "smokeping-0.1.24",
           "name": "smokeping-0.1.24",
           "published_at": "2021-07-05",
-          "downloads": 73036,
+          "downloads": 73042,
           "assets": [
             {
               "name": "smokeping-0.1.24.tgz",
-              "downloads": 73036
+              "downloads": 73042
             }
           ]
         },
@@ -28505,11 +29356,11 @@
           "tag": "etherpad-1.0.2",
           "name": "etherpad-1.0.2",
           "published_at": "2021-07-04",
-          "downloads": 634057,
+          "downloads": 634063,
           "assets": [
             {
               "name": "etherpad-1.0.2.tgz",
-              "downloads": 634057
+              "downloads": 634063
             }
           ]
         },
@@ -28529,11 +29380,11 @@
           "tag": "gotify-1.0.0",
           "name": "gotify-1.0.0",
           "published_at": "2021-06-30",
-          "downloads": 68382,
+          "downloads": 68384,
           "assets": [
             {
               "name": "gotify-1.0.0.tgz",
-              "downloads": 68382
+              "downloads": 68384
             }
           ]
         },
@@ -28541,11 +29392,11 @@
           "tag": "diun-1.0.0",
           "name": "diun-1.0.0",
           "published_at": "2021-06-30",
-          "downloads": 7187,
+          "downloads": 7189,
           "assets": [
             {
               "name": "diun-1.0.0.tgz",
-              "downloads": 7187
+              "downloads": 7189
             }
           ]
         },
@@ -28577,11 +29428,11 @@
           "tag": "snipe-it-1.0.5",
           "name": "snipe-it-1.0.5",
           "published_at": "2021-06-29",
-          "downloads": 28204,
+          "downloads": 28206,
           "assets": [
             {
               "name": "snipe-it-1.0.5.tgz",
-              "downloads": 28204
+              "downloads": 28206
             }
           ]
         },
@@ -28625,11 +29476,11 @@
           "tag": "odoo-1.0.0",
           "name": "odoo-1.0.0",
           "published_at": "2021-06-29",
-          "downloads": 39011,
+          "downloads": 39013,
           "assets": [
             {
               "name": "odoo-1.0.0.tgz",
-              "downloads": 39011
+              "downloads": 39013
             }
           ]
         },
@@ -28649,11 +29500,11 @@
           "tag": "novnc-1.0.0",
           "name": "novnc-1.0.0",
           "published_at": "2021-06-28",
-          "downloads": 3214,
+          "downloads": 3215,
           "assets": [
             {
               "name": "novnc-1.0.0.tgz",
-              "downloads": 3214
+              "downloads": 3215
             }
           ]
         },
@@ -28697,11 +29548,11 @@
           "tag": "installer-1.0.0",
           "name": "installer-1.0.0",
           "published_at": "2021-06-27",
-          "downloads": 2912,
+          "downloads": 2914,
           "assets": [
             {
               "name": "installer-1.0.0.tgz",
-              "downloads": 2912
+              "downloads": 2914
             }
           ]
         },
@@ -28745,11 +29596,11 @@
           "tag": "projectsend-2.0.0",
           "name": "projectsend-2.0.0",
           "published_at": "2021-06-26",
-          "downloads": 21759,
+          "downloads": 21760,
           "assets": [
             {
               "name": "projectsend-2.0.0.tgz",
-              "downloads": 21759
+              "downloads": 21760
             }
           ]
         },
@@ -28913,11 +29764,11 @@
           "tag": "papermerge-1.0.2",
           "name": "papermerge-1.0.2",
           "published_at": "2021-06-18",
-          "downloads": 3272,
+          "downloads": 3274,
           "assets": [
             {
               "name": "papermerge-1.0.2.tgz",
-              "downloads": 3272
+              "downloads": 3274
             }
           ]
         },
@@ -29633,11 +30484,11 @@
           "tag": "friendica-1.0.0",
           "name": "friendica-1.0.0",
           "published_at": "2021-06-05",
-          "downloads": 2963,
+          "downloads": 2964,
           "assets": [
             {
               "name": "friendica-1.0.0.tgz",
-              "downloads": 2963
+              "downloads": 2964
             }
           ]
         },
@@ -29645,11 +30496,11 @@
           "tag": "fossil-1.0.0",
           "name": "fossil-1.0.0",
           "published_at": "2021-06-05",
-          "downloads": 2957,
+          "downloads": 2958,
           "assets": [
             {
               "name": "fossil-1.0.0.tgz",
-              "downloads": 2957
+              "downloads": 2958
             }
           ]
         },
@@ -32933,11 +33784,11 @@
           "tag": "formalms-0.1.2",
           "name": "formalms-0.1.2",
           "published_at": "2021-01-27",
-          "downloads": 3196,
+          "downloads": 3200,
           "assets": [
             {
               "name": "formalms-0.1.2.tgz",
-              "downloads": 3196
+              "downloads": 3200
             }
           ]
         },
@@ -32957,11 +33808,11 @@
           "tag": "firefox-syncserver-0.1.3",
           "name": "firefox-syncserver-0.1.3",
           "published_at": "2021-01-27",
-          "downloads": 7589,
+          "downloads": 7591,
           "assets": [
             {
               "name": "firefox-syncserver-0.1.3.tgz",
-              "downloads": 7589
+              "downloads": 7591
             }
           ]
         },
@@ -35447,9 +36298,19 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
-          "downloads": 0
+          "downloads": 0,
+          "views": 1,
+          "unique_views": 1,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -35463,6 +36324,12 @@
           "title": "/commit/d191240b1ad63c17683cf5c7e1b7be7fd630ea02",
           "count": 3,
           "uniques": 3
+        },
+        {
+          "path": "/nicholaswilde/helm-template",
+          "title": "Overview",
+          "count": 1,
+          "uniques": 1
         },
         {
           "path": "/nicholaswilde/helm-template/commit/056cc3336e33b1416ab041a82c23517ddcb0243b",
@@ -35757,9 +36624,19 @@
           "stars": 2,
           "forks": 0,
           "open_issues": 57,
-          "downloads": 0
+          "downloads": 0,
+          "views": 4,
+          "unique_views": 4,
+          "clones": 4,
+          "unique_clones": 3
         },
         "2026-12-27": {
+          "stars": 2,
+          "forks": 0,
+          "open_issues": 57,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 2,
           "forks": 0,
           "open_issues": 57,
@@ -36180,9 +37057,23 @@
           "stars": 26,
           "forks": 1,
           "open_issues": 20,
-          "downloads": 0
+          "downloads": 0,
+          "views": 3,
+          "unique_views": 3,
+          "clones": 14,
+          "unique_clones": 5
         },
         "2026-12-27": {
+          "stars": 26,
+          "forks": 1,
+          "open_issues": 20,
+          "downloads": 0,
+          "views": 2,
+          "unique_views": 2,
+          "clones": 4,
+          "unique_clones": 2
+        },
+        "2026-12-28": {
           "stars": 26,
           "forks": 1,
           "open_issues": 20,
@@ -36194,6 +37085,12 @@
         {
           "path": "/nicholaswilde/home-cluster/blob/7e440ab89fd41be2ea9ee8860524891e2d505cfe/.github/CODEOWNERS",
           "title": "/blob/7e440ab89fd41be2ea9ee8860524891e2d505cfe/.github/CODEOWNERS",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "path": "/nicholaswilde/home-cluster/blob/caf7f9ce03abf7a5000ba51990f255a637ce1a82/.github/CODEOWNERS",
+          "title": "/blob/caf7f9ce03abf7a5000ba51990f255a637ce1a82/.github/CODEOWNERS",
           "count": 2,
           "uniques": 2
         },
@@ -36222,16 +37119,10 @@
           "uniques": 2
         },
         {
-          "path": "/nicholaswilde/home-cluster/commit/80aaa358ead3031e1e42145b10e0adbf7d428a04",
-          "title": "/commit/80aaa358ead3031e1e42145b10e0adbf7d428a04",
-          "count": 2,
-          "uniques": 2
-        },
-        {
-          "path": "/nicholaswilde/home-cluster/commit/c40d37cf6b694b892258dc732ea1493838d33f88",
-          "title": "/commit/c40d37cf6b694b892258dc732ea1493838d33f88",
-          "count": 2,
-          "uniques": 2
+          "path": "/nicholaswilde/home-cluster/actions/workflows/lint.yaml",
+          "title": "/actions/workflows/lint.yaml",
+          "count": 1,
+          "uniques": 1
         },
         {
           "path": "/nicholaswilde/home-cluster/actions/workflows/validate.yaml",
@@ -36246,8 +37137,8 @@
           "uniques": 1
         },
         {
-          "path": "/nicholaswilde/home-cluster/blob/caf7f9ce03abf7a5000ba51990f255a637ce1a82/.github/CODEOWNERS",
-          "title": "/blob/caf7f9ce03abf7a5000ba51990f255a637ce1a82/.github/CODEOWNERS",
+          "path": "/nicholaswilde/home-cluster/blob/main/LICENSE",
+          "title": "/blob/main/LICENSE",
           "count": 1,
           "uniques": 1
         }
@@ -36521,6 +37412,12 @@
           "unique_clones": 11
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 1,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 1,
@@ -36820,6 +37717,16 @@
           "stars": 7,
           "forks": 1,
           "open_issues": 174,
+          "downloads": 0,
+          "views": 19,
+          "unique_views": 17,
+          "clones": 13,
+          "unique_clones": 8
+        },
+        "2026-12-28": {
+          "stars": 7,
+          "forks": 1,
+          "open_issues": 174,
           "downloads": 0
         }
       },
@@ -36844,8 +37751,8 @@
         {
           "path": "/nicholaswilde/homelab/blob/5e38c74659b3564f8afe6c21755753f37bebc71a/pve/traefik/conf.d/.template.yaml.j2",
           "title": "/blob/5e38c74659b3564f8afe6c21755753f37bebc71a/pve/traefik/conf.d/.template.yaml.j2",
-          "count": 11,
-          "uniques": 7
+          "count": 8,
+          "uniques": 6
         },
         {
           "path": "/nicholaswilde/homelab",
@@ -36858,6 +37765,18 @@
           "title": "/issues/371",
           "count": 3,
           "uniques": 3
+        },
+        {
+          "path": "/nicholaswilde/homelab/blob/ac96404208ec939035011dfcba7788519f147bfa/pve/traefik/conf.d/.template.yaml.j2",
+          "title": "/blob/ac96404208ec939035011dfcba7788519f147bfa/pve/traefik/conf.d/.template.yaml.j2",
+          "count": 3,
+          "uniques": 2
+        },
+        {
+          "path": "/nicholaswilde/homelab/blob/HEAD/about/development.md",
+          "title": "/blob/HEAD/about/development.md",
+          "count": 1,
+          "uniques": 1
         },
         {
           "path": "/nicholaswilde/homelab/blob/HEAD/docs/tools/rclone.md",
@@ -36878,26 +37797,14 @@
           "uniques": 1
         },
         {
+          "path": "/nicholaswilde/homelab/issues/1",
+          "title": "/issues/1",
+          "count": 1,
+          "uniques": 1
+        },
+        {
           "path": "/nicholaswilde/homelab/issues/100",
           "title": "/issues/100",
-          "count": 1,
-          "uniques": 1
-        },
-        {
-          "path": "/nicholaswilde/homelab/issues/107",
-          "title": "/issues/107",
-          "count": 1,
-          "uniques": 1
-        },
-        {
-          "path": "/nicholaswilde/homelab/issues/11",
-          "title": "/issues/11",
-          "count": 1,
-          "uniques": 1
-        },
-        {
-          "path": "/nicholaswilde/homelab/issues/111",
-          "title": "/issues/111",
           "count": 1,
           "uniques": 1
         }
@@ -37199,6 +38106,12 @@
           "forks": 0,
           "open_issues": 0,
           "downloads": 0
+        },
+        "2026-12-28": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -37475,9 +38388,23 @@
           "stars": 1,
           "forks": 0,
           "open_issues": 21,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 21,
+          "downloads": 0,
+          "views": 1,
+          "unique_views": 1,
+          "clones": 1,
+          "unique_clones": 1
+        },
+        "2026-12-28": {
           "stars": 1,
           "forks": 0,
           "open_issues": 21,
@@ -37503,6 +38430,12 @@
           "title": "/blob/main/README.md",
           "count": 2,
           "uniques": 2
+        },
+        {
+          "path": "/nicholaswilde/homelab-playbooks/actions/workflows/ci.yaml",
+          "title": "/actions/workflows/ci.yaml",
+          "count": 1,
+          "uniques": 1
         },
         {
           "path": "/nicholaswilde/homelab-playbooks/commits/main/README.md",
@@ -37543,12 +38476,6 @@
         {
           "path": "/nicholaswilde/homelab-playbooks/tree/main",
           "title": "/tree/main",
-          "count": 1,
-          "uniques": 1
-        },
-        {
-          "path": "/nicholaswilde/homelab-playbooks/tree/main/playbooks",
-          "title": "/tree/main/playbooks",
           "count": 1,
           "uniques": 1
         }
@@ -37825,6 +38752,16 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 10,
+          "downloads": 0,
+          "views": 1,
+          "unique_views": 1,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 10,
           "downloads": 0
         }
       },
@@ -37833,7 +38770,7 @@
         {
           "path": "/nicholaswilde/homelab-pull/blob/29f9b030e8881af0f681c141819a693ca7733689/host_vars/.template.yaml.tmpl",
           "title": "/blob/29f9b030e8881af0f681c141819a693ca7733689/host_vars/.template.yaml.tmpl",
-          "count": 15,
+          "count": 13,
           "uniques": 6
         },
         {
@@ -38106,6 +39043,12 @@
           "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -38383,6 +39326,12 @@
           "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 1,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 1,
@@ -38667,6 +39616,12 @@
           "unique_clones": 11
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 7,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 7,
@@ -38995,9 +39950,19 @@
           "stars": 5,
           "forks": 0,
           "open_issues": 3,
-          "downloads": 78
+          "downloads": 78,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 2,
+          "unique_clones": 2
         },
         "2026-12-27": {
+          "stars": 5,
+          "forks": 0,
+          "open_issues": 3,
+          "downloads": 78
+        },
+        "2026-12-28": {
           "stars": 5,
           "forks": 0,
           "open_issues": 3,
@@ -39370,6 +40335,16 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
           "downloads": 0
         }
       },
@@ -39637,9 +40612,23 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -39910,9 +40899,23 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -40183,9 +41186,19 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 3,
-          "downloads": 0
+          "downloads": 0,
+          "views": 1,
+          "unique_views": 1,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 3,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 3,
@@ -40205,6 +41218,12 @@
           "title": "/blob/main/README.md",
           "count": 2,
           "uniques": 2
+        },
+        {
+          "path": "/nicholaswilde/lastpass-clean/blob/main/formulas",
+          "title": "/blob/main/formulas",
+          "count": 1,
+          "uniques": 1
         },
         {
           "path": "/nicholaswilde/lastpass-clean/issues/2",
@@ -40481,9 +41500,19 @@
           "stars": 0,
           "forks": 2,
           "open_issues": 3,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 2,
+          "unique_clones": 2
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 2,
+          "open_issues": 3,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 2,
           "open_issues": 3,
@@ -40825,22 +41854,32 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 1,
+          "downloads": 0,
+          "views": 1,
+          "unique_views": 1,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 1,
           "downloads": 0
         }
       },
-      "referrers": [],
+      "referrers": [
+        {
+          "referrer": "github.com",
+          "count": 1,
+          "uniques": 1
+        }
+      ],
       "paths": [
         {
           "path": "/nicholaswilde/lpass-to-pass-snapshot",
           "title": "Overview",
-          "count": 1,
-          "uniques": 1
-        },
-        {
-          "path": "/nicholaswilde/lpass-to-pass-snapshot/blob/main/README.md",
-          "title": "/blob/main/README.md",
-          "count": 1,
-          "uniques": 1
+          "count": 2,
+          "uniques": 2
         }
       ],
       "releases": []
@@ -41118,11 +42157,27 @@
           "stars": 1,
           "forks": 1,
           "open_issues": 0,
+          "downloads": 0,
+          "views": 1,
+          "unique_views": 1,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
+          "stars": 1,
+          "forks": 1,
+          "open_issues": 0,
           "downloads": 0
         }
       },
       "referrers": [],
       "paths": [
+        {
+          "path": "/nicholaswilde/mac-address-monitor",
+          "title": "Overview",
+          "count": 1,
+          "uniques": 1
+        },
         {
           "path": "/nicholaswilde/mac-address-monitor/blob/master/README.md",
           "title": "/blob/master/README.md",
@@ -41412,6 +42467,12 @@
           "forks": 0,
           "open_issues": 12,
           "downloads": 0
+        },
+        "2026-12-28": {
+          "stars": 3,
+          "forks": 0,
+          "open_issues": 12,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -41475,7 +42536,7 @@
       "stars": 0,
       "forks": 0,
       "open_issues": 1,
-      "total_downloads": 270,
+      "total_downloads": 271,
       "history": {
         "2026-11-25": {
           "views": 0,
@@ -41727,13 +42788,23 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 1,
-          "downloads": 267
+          "downloads": 267,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
           "stars": 0,
           "forks": 0,
           "open_issues": 1,
           "downloads": 270
+        },
+        "2026-12-28": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 1,
+          "downloads": 271
         }
       },
       "referrers": [],
@@ -41750,7 +42821,7 @@
           "tag": "v0.1.3",
           "name": "0.1.3",
           "published_at": "2026-11-25",
-          "downloads": 137,
+          "downloads": 138,
           "assets": [
             {
               "name": "mdfm-0.1.3-aarch64-apple-darwin.tar.gz",
@@ -41810,7 +42881,7 @@
             },
             {
               "name": "mdfm-0.1.3-x86_64-unknown-linux-musl.tar.gz",
-              "downloads": 86
+              "downloads": 87
             },
             {
               "name": "mdfm-0.1.3-x86_64-unknown-linux-musl.tar.gz.sha256",
@@ -42360,9 +43431,23 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -42646,9 +43731,19 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 5,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 5,
@@ -42926,9 +44021,23 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
-          "downloads": 0
+          "downloads": 0,
+          "views": 1,
+          "unique_views": 1,
+          "clones": 26,
+          "unique_clones": 16
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 52,
+          "unique_clones": 26
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -43221,9 +44330,23 @@
           "stars": 1,
           "forks": 0,
           "open_issues": 3,
-          "downloads": 0
+          "downloads": 0,
+          "views": 1,
+          "unique_views": 1,
+          "clones": 1,
+          "unique_clones": 1
         },
         "2026-12-27": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 3,
+          "downloads": 0,
+          "views": 1,
+          "unique_views": 1,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 1,
           "forks": 0,
           "open_issues": 3,
@@ -43247,6 +44370,18 @@
         {
           "path": "/nicholaswilde/nicholaswilde.github.io/blob/source/README.md",
           "title": "/blob/source/README.md",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/nicholaswilde.github.io/blob/source/index.md",
+          "title": "/blob/source/index.md",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/nicholaswilde.github.io/issues/116",
+          "title": "/issues/116",
           "count": 1,
           "uniques": 1
         }
@@ -43513,9 +44648,19 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 1,
+          "unique_clones": 1
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -43811,6 +44956,12 @@
           "unique_clones": 4
         },
         "2026-12-27": {
+          "stars": 6,
+          "forks": 0,
+          "open_issues": 14,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 6,
           "forks": 0,
           "open_issues": 14,
@@ -44124,9 +45275,23 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
-          "downloads": 6
+          "downloads": 6,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 1,
+          "unique_clones": 1
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 6,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -44149,8 +45314,8 @@
         {
           "path": "/nicholaswilde/photo-frame-sync",
           "title": "Overview",
-          "count": 6,
-          "uniques": 6
+          "count": 4,
+          "uniques": 4
         }
       ],
       "releases": [
@@ -44459,9 +45624,23 @@
           "stars": 1,
           "forks": 1,
           "open_issues": 16,
-          "downloads": 852
+          "downloads": 852,
+          "views": 5,
+          "unique_views": 2,
+          "clones": 4,
+          "unique_clones": 4
         },
         "2026-12-27": {
+          "stars": 1,
+          "forks": 1,
+          "open_issues": 16,
+          "downloads": 855,
+          "views": 6,
+          "unique_views": 1,
+          "clones": 6,
+          "unique_clones": 5
+        },
+        "2026-12-28": {
           "stars": 1,
           "forks": 1,
           "open_issues": 16,
@@ -44470,13 +45649,13 @@
       },
       "referrers": [
         {
-          "referrer": "github.com",
-          "count": 2,
-          "uniques": 1
+          "referrer": "Google",
+          "count": 4,
+          "uniques": 3
         },
         {
-          "referrer": "Google",
-          "count": 1,
+          "referrer": "github.com",
+          "count": 2,
           "uniques": 1
         }
       ],
@@ -44484,8 +45663,8 @@
         {
           "path": "/nicholaswilde/proxmox-mcp-rs",
           "title": "Overview",
-          "count": 8,
-          "uniques": 6
+          "count": 12,
+          "uniques": 7
         },
         {
           "path": "/nicholaswilde/proxmox-mcp-rs/releases",
@@ -44494,8 +45673,32 @@
           "uniques": 2
         },
         {
-          "path": "/nicholaswilde/proxmox-mcp-rs/blob/main/.github/LICENSE",
-          "title": "/blob/main/.github/LICENSE",
+          "path": "/nicholaswilde/proxmox-mcp-rs/issues",
+          "title": "/issues",
+          "count": 2,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/proxmox-mcp-rs/issues/19",
+          "title": "/issues/19",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/proxmox-mcp-rs/issues/29",
+          "title": "/issues/29",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/proxmox-mcp-rs/pulls",
+          "title": "/pulls",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/proxmox-mcp-rs/releases/tag/v0.3.35",
+          "title": "/releases/tag/v0.3.35",
           "count": 1,
           "uniques": 1
         }
@@ -46995,9 +48198,23 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
-          "downloads": 561
+          "downloads": 561,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 6,
+          "unique_clones": 3
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 563,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 3,
+          "unique_clones": 3
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -47011,12 +48228,6 @@
           "title": "/issues/124",
           "count": 2,
           "uniques": 2
-        },
-        {
-          "path": "/nicholaswilde/pvectl",
-          "title": "Overview",
-          "count": 1,
-          "uniques": 1
         },
         {
           "path": "/nicholaswilde/pvectl/issues/103",
@@ -47063,6 +48274,12 @@
         {
           "path": "/nicholaswilde/pvectl/issues/125",
           "title": "/issues/125",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/pvectl/issues/128",
+          "title": "/issues/128",
           "count": 1,
           "uniques": 1
         }
@@ -48750,7 +49967,7 @@
       "stars": 17,
       "forks": 6,
       "open_issues": 13,
-      "total_downloads": 983,
+      "total_downloads": 997,
       "history": {
         "2026-03-29": {
           "stars": 1
@@ -49039,30 +50256,44 @@
           "stars": 17,
           "forks": 6,
           "open_issues": 13,
-          "downloads": 975
+          "downloads": 975,
+          "views": 8,
+          "unique_views": 7,
+          "clones": 8,
+          "unique_clones": 6
         },
         "2026-12-27": {
           "stars": 17,
           "forks": 6,
           "open_issues": 13,
-          "downloads": 983
+          "downloads": 983,
+          "views": 2,
+          "unique_views": 2,
+          "clones": 6,
+          "unique_clones": 6
+        },
+        "2026-12-28": {
+          "stars": 17,
+          "forks": 6,
+          "open_issues": 13,
+          "downloads": 997
         }
       },
       "referrers": [
         {
           "referrer": "Google",
-          "count": 12,
-          "uniques": 9
+          "count": 15,
+          "uniques": 12
         },
         {
           "referrer": "duck.ai",
-          "count": 7,
+          "count": 6,
           "uniques": 1
         },
         {
           "referrer": "github.com",
-          "count": 2,
-          "uniques": 2
+          "count": 3,
+          "uniques": 3
         },
         {
           "referrer": "Bing",
@@ -49074,44 +50305,14 @@
         {
           "path": "/nicholaswilde/qbittorrent-mcp-rs",
           "title": "Overview",
-          "count": 36,
-          "uniques": 23
+          "count": 38,
+          "uniques": 26
         },
         {
           "path": "/nicholaswilde/qbittorrent-mcp-rs/releases/tag/v0.3.11",
           "title": "/releases/tag/v0.3.11",
-          "count": 8,
-          "uniques": 8
-        },
-        {
-          "path": "/nicholaswilde/qbittorrent-mcp-rs/pull/26",
-          "title": "/pull/26",
-          "count": 5,
-          "uniques": 5
-        },
-        {
-          "path": "/nicholaswilde/qbittorrent-mcp-rs/compare/v0.3.10...v0.3.11",
-          "title": "/compare/v0.3.10...v0.3.11",
-          "count": 4,
-          "uniques": 4
-        },
-        {
-          "path": "/nicholaswilde/qbittorrent-mcp-rs/compare/v0.3.9...v0.3.10",
-          "title": "/compare/v0.3.9...v0.3.10",
-          "count": 4,
-          "uniques": 4
-        },
-        {
-          "path": "/nicholaswilde/qbittorrent-mcp-rs/releases/tag/v0.3.10",
-          "title": "/releases/tag/v0.3.10",
-          "count": 4,
-          "uniques": 4
-        },
-        {
-          "path": "/nicholaswilde/qbittorrent-mcp-rs/tree/main/src",
-          "title": "/tree/main/src",
-          "count": 2,
-          "uniques": 2
+          "count": 3,
+          "uniques": 3
         },
         {
           "path": "/nicholaswilde/qbittorrent-mcp-rs/blob/799dee3/.agents/skills/release-summary/SKILL.md",
@@ -49120,14 +50321,44 @@
           "uniques": 1
         },
         {
-          "path": "/nicholaswilde/qbittorrent-mcp-rs/blob/main/Taskfile.yml",
-          "title": "/blob/main/Taskfile.yml",
+          "path": "/nicholaswilde/qbittorrent-mcp-rs/blob/main/AGENTS.md",
+          "title": "/blob/main/AGENTS.md",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/qbittorrent-mcp-rs/blob/main/config.toml.example",
+          "title": "/blob/main/config.toml.example",
           "count": 1,
           "uniques": 1
         },
         {
           "path": "/nicholaswilde/qbittorrent-mcp-rs/blob/main/src/server/mcp.rs",
           "title": "/blob/main/src/server/mcp.rs",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/qbittorrent-mcp-rs/blob/v0.3.11/src/client.rs",
+          "title": "/blob/v0.3.11/src/client.rs",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/qbittorrent-mcp-rs/commit/f2c68023e5dbeb44c357c860166aa7962b92738f",
+          "title": "/commit/f2c68023e5dbeb44c357c860166aa7962b92738f",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/qbittorrent-mcp-rs/pull/17",
+          "title": "/pull/17",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/qbittorrent-mcp-rs/pull/26",
+          "title": "/pull/26",
           "count": 1,
           "uniques": 1
         }
@@ -49137,7 +50368,7 @@
           "tag": "v0.3.11",
           "name": "0.3.11",
           "published_at": "2026-12-07",
-          "downloads": 106,
+          "downloads": 120,
           "assets": [
             {
               "name": "qbittorrent-mcp-rs-0.3.11-aarch64-apple-darwin.tar.gz",
@@ -49189,15 +50420,15 @@
             },
             {
               "name": "qbittorrent-mcp-rs-0.3.11-x86_64-pc-windows-msvc.zip",
-              "downloads": 11
+              "downloads": 12
             },
             {
               "name": "qbittorrent-mcp-rs-0.3.11-x86_64-pc-windows-msvc.zip.sha256",
-              "downloads": 4
+              "downloads": 5
             },
             {
               "name": "qbittorrent-mcp-rs-0.3.11-x86_64-unknown-linux-musl.tar.gz",
-              "downloads": 41
+              "downloads": 53
             },
             {
               "name": "qbittorrent-mcp-rs-0.3.11-x86_64-unknown-linux-musl.tar.gz.sha256",
@@ -50444,9 +51675,19 @@
           "stars": 4,
           "forks": 1,
           "open_issues": 0,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 1,
+          "unique_clones": 1
         },
         "2026-12-27": {
+          "stars": 4,
+          "forks": 1,
+          "open_issues": 0,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 4,
           "forks": 1,
           "open_issues": 0,
@@ -50880,6 +52121,16 @@
           "stars": 51,
           "forks": 11,
           "open_issues": 325,
+          "downloads": 0,
+          "views": 41,
+          "unique_views": 40,
+          "clones": 27,
+          "unique_clones": 11
+        },
+        "2026-12-28": {
+          "stars": 51,
+          "forks": 11,
+          "open_issues": 325,
           "downloads": 0
         }
       },
@@ -50899,8 +52150,8 @@
         {
           "path": "/nicholaswilde/recipes/discussions",
           "title": "/discussions",
-          "count": 9,
-          "uniques": 8
+          "count": 8,
+          "uniques": 7
         },
         {
           "path": "/nicholaswilde/recipes/tree/main/cook",
@@ -50927,6 +52178,12 @@
           "uniques": 2
         },
         {
+          "path": "/nicholaswilde/recipes/issues",
+          "title": "/issues",
+          "count": 2,
+          "uniques": 2
+        },
+        {
           "path": "/nicholaswilde/recipes/blame/main/cook/main/Baked Sweet Potatoes With Chili Beans.cook",
           "title": "/blame/main/cook/main/Baked Sweet Potatoes With Chili Beans.cook",
           "count": 2,
@@ -50947,12 +52204,6 @@
         {
           "path": "/nicholaswilde/recipes/tree/main/docs",
           "title": "/tree/main/docs",
-          "count": 2,
-          "uniques": 1
-        },
-        {
-          "path": "/nicholaswilde/recipes/tree/main/docs/assets",
-          "title": "/tree/main/docs/assets",
           "count": 2,
           "uniques": 1
         }
@@ -51229,6 +52480,12 @@
           "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 1,
+          "forks": 0,
+          "open_issues": 11,
+          "downloads": 90
+        },
+        "2026-12-28": {
           "stars": 1,
           "forks": 0,
           "open_issues": 11,
@@ -51604,6 +52861,12 @@
           "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 134
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 0,
@@ -52234,9 +53497,19 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 15,
-          "downloads": 320
+          "downloads": 320,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 15,
+          "downloads": 322
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 15,
@@ -53038,6 +54311,12 @@
           "forks": 5,
           "open_issues": 1,
           "downloads": 0
+        },
+        "2026-12-28": {
+          "stars": 8,
+          "forks": 5,
+          "open_issues": 1,
+          "downloads": 0
         }
       },
       "referrers": [],
@@ -53321,6 +54600,16 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 11,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 8,
+          "unique_clones": 8
+        },
+        "2026-12-28": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 11,
           "downloads": 0
         }
       },
@@ -53601,9 +54890,19 @@
           "stars": 2,
           "forks": 0,
           "open_issues": 5,
-          "downloads": 516
+          "downloads": 516,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 2,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 534
+        },
+        "2026-12-28": {
           "stars": 2,
           "forks": 0,
           "open_issues": 5,
@@ -53618,8 +54917,8 @@
         },
         {
           "referrer": "Google",
-          "count": 2,
-          "uniques": 2
+          "count": 1,
+          "uniques": 1
         },
         {
           "referrer": "Yahoo",
@@ -53631,14 +54930,8 @@
         {
           "path": "/nicholaswilde/side-eye",
           "title": "Overview",
-          "count": 6,
-          "uniques": 6
-        },
-        {
-          "path": "/nicholaswilde/side-eye/releases/tag/v0.2.5",
-          "title": "/releases/tag/v0.2.5",
-          "count": 1,
-          "uniques": 1
+          "count": 5,
+          "uniques": 5
         }
       ],
       "releases": [
@@ -54828,9 +56121,23 @@
           "stars": 44,
           "forks": 32,
           "open_issues": 6,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 44,
+          "forks": 32,
+          "open_issues": 6,
+          "downloads": 0,
+          "views": 3,
+          "unique_views": 3,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 44,
           "forks": 32,
           "open_issues": 6,
@@ -54842,6 +56149,18 @@
         {
           "path": "/nicholaswilde/smartthings/issues/2",
           "title": "/issues/2",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "path": "/nicholaswilde/smartthings/blob/master/README.md",
+          "title": "/blob/master/README.md",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/smartthings/blob/master/smartapps/thingspeak-logger-ii/thingspeak-logger-ii.app.groovy",
+          "title": "/blob/master/smartapps/thingspeak-logger-ii/thingspeak-logger-ii.app.groovy",
           "count": 1,
           "uniques": 1
         },
@@ -55133,6 +56452,12 @@
           "unique_clones": 2
         },
         "2026-12-27": {
+          "stars": 2,
+          "forks": 0,
+          "open_issues": 21,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 2,
           "forks": 0,
           "open_issues": 21,
@@ -55619,9 +56944,19 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 10,
-          "downloads": 169
+          "downloads": 169,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 10,
+          "unique_clones": 5
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 10,
+          "downloads": 171
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 10,
@@ -56148,9 +57483,23 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 3,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 1,
+          "unique_clones": 1
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 3,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 3,
@@ -56428,6 +57777,16 @@
           "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 3,
+          "downloads": 161,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 3,
@@ -58024,20 +59383,58 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 5,
-          "downloads": 385
+          "downloads": 385,
+          "views": 6,
+          "unique_views": 2,
+          "clones": 50,
+          "unique_clones": 21
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 387,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 14,
+          "unique_clones": 8
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 5,
           "downloads": 387
         }
       },
-      "referrers": [],
+      "referrers": [
+        {
+          "referrer": "Google",
+          "count": 1,
+          "uniques": 1
+        }
+      ],
       "paths": [
         {
           "path": "/nicholaswilde/tfa",
           "title": "Overview",
+          "count": 2,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/tfa/pulls",
+          "title": "/pulls",
+          "count": 2,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/tfa/commits/main",
+          "title": "/commits/main",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/nicholaswilde/tfa/issues/48",
+          "title": "/issues/48",
           "count": 1,
           "uniques": 1
         },
@@ -59427,9 +60824,19 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 6,
-          "downloads": 183
+          "downloads": 183,
+          "views": 1,
+          "unique_views": 1,
+          "clones": 4,
+          "unique_clones": 4
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 6,
+          "downloads": 183
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 6,
@@ -59452,8 +60859,8 @@
         {
           "path": "/nicholaswilde/the-amazing-race",
           "title": "Overview",
-          "count": 7,
-          "uniques": 4
+          "count": 6,
+          "uniques": 3
         },
         {
           "path": "/nicholaswilde/the-amazing-race/blob/main/docs/data_dictionary.md",
@@ -60597,9 +62004,19 @@
           "stars": 2,
           "forks": 0,
           "open_issues": 5,
-          "downloads": 87
+          "downloads": 87,
+          "views": 2,
+          "unique_views": 1,
+          "clones": 2,
+          "unique_clones": 1
         },
         "2026-12-27": {
+          "stars": 2,
+          "forks": 0,
+          "open_issues": 5,
+          "downloads": 87
+        },
+        "2026-12-28": {
           "stars": 2,
           "forks": 0,
           "open_issues": 5,
@@ -60619,6 +62036,12 @@
           "title": "Overview",
           "count": 2,
           "uniques": 2
+        },
+        {
+          "path": "/nicholaswilde/the-great-british-bake-off/tree/main",
+          "title": "/tree/main",
+          "count": 2,
+          "uniques": 1
         }
       ],
       "releases": [
@@ -61310,9 +62733,19 @@
           "stars": 2,
           "forks": 1,
           "open_issues": 8,
-          "downloads": 0
+          "downloads": 0,
+          "views": 3,
+          "unique_views": 1,
+          "clones": 14,
+          "unique_clones": 8
         },
         "2026-12-27": {
+          "stars": 2,
+          "forks": 1,
+          "open_issues": 8,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 2,
           "forks": 1,
           "open_issues": 8,
@@ -61326,6 +62759,11 @@
           "uniques": 1
         },
         {
+          "referrer": "github.com",
+          "count": 1,
+          "uniques": 1
+        },
+        {
           "referrer": "trmnl.com",
           "count": 1,
           "uniques": 1
@@ -61335,7 +62773,7 @@
         {
           "path": "/nicholaswilde/trmnl-google-sheet-quote",
           "title": "Overview",
-          "count": 4,
+          "count": 5,
           "uniques": 3
         },
         {
@@ -61345,14 +62783,8 @@
           "uniques": 3
         },
         {
-          "path": "/nicholaswilde/trmnl-google-sheet-quote/actions/workflows/trmnlp-pull.yml",
-          "title": "/actions/workflows/trmnlp-pull.yml",
-          "count": 1,
-          "uniques": 1
-        },
-        {
-          "path": "/nicholaswilde/trmnl-google-sheet-quote/blob/main/README.md",
-          "title": "/blob/main/README.md",
+          "path": "/nicholaswilde/trmnl-google-sheet-quote/blob/main/LICENSE",
+          "title": "/blob/main/LICENSE",
           "count": 1,
           "uniques": 1
         },
@@ -61420,6 +62852,109 @@
           "assets": []
         }
       ]
+    },
+    "nicholaswilde/tscircuit-boards": {
+      "full_name": "nicholaswilde/tscircuit-boards",
+      "description": "TDD-driven PCB and schematic designs built with tscircuit",
+      "language": "TypeScript",
+      "html_url": "https://github.com/nicholaswilde/tscircuit-boards",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "total_downloads": 0,
+      "history": {
+        "2026-12-15": {
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-16": {
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-17": {
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-18": {
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-19": {
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-20": {
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-21": {
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-22": {
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-23": {
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-24": {
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-25": {
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-26": {
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-27": {
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        }
+      },
+      "referrers": [],
+      "paths": [],
+      "releases": []
     },
     "nicholaswilde/turing-pi-scripts": {
       "full_name": "nicholaswilde/turing-pi-scripts",
@@ -61771,9 +63306,23 @@
           "stars": 31,
           "forks": 3,
           "open_issues": 1,
-          "downloads": 0
+          "downloads": 0,
+          "views": 2,
+          "unique_views": 2,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 31,
+          "forks": 3,
+          "open_issues": 1,
+          "downloads": 0,
+          "views": 4,
+          "unique_views": 4,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 31,
           "forks": 3,
           "open_issues": 1,
@@ -61785,18 +63334,30 @@
         {
           "path": "/nicholaswilde/turing-pi-scripts",
           "title": "Overview",
-          "count": 7,
-          "uniques": 3
+          "count": 6,
+          "uniques": 2
         },
         {
           "path": "/nicholaswilde/turing-pi-scripts/blob/main/listen-for-shutdown.py",
           "title": "/blob/main/listen-for-shutdown.py",
-          "count": 3,
-          "uniques": 3
+          "count": 5,
+          "uniques": 5
+        },
+        {
+          "path": "/nicholaswilde/turing-pi-scripts/blob/504f19c75be851eb45370694c5d434c41d4d683b/.github/workflows/main.yml",
+          "title": "/blob/504f19c75be851eb45370694c5d434c41d4d683b/.github/workflows/main.yml",
+          "count": 2,
+          "uniques": 2
         },
         {
           "path": "/nicholaswilde/turing-pi-scripts/issues",
           "title": "/issues",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "path": "/nicholaswilde/turing-pi-scripts/issues/2",
+          "title": "/issues/2",
           "count": 2,
           "uniques": 2
         },
@@ -61807,8 +63368,8 @@
           "uniques": 1
         },
         {
-          "path": "/nicholaswilde/turing-pi-scripts/issues/2",
-          "title": "/issues/2",
+          "path": "/nicholaswilde/turing-pi-scripts/blob/main/listen-for-shutdown.service",
+          "title": "/blob/main/listen-for-shutdown.service",
           "count": 1,
           "uniques": 1
         }
@@ -62092,9 +63653,23 @@
           "stars": 3,
           "forks": 0,
           "open_issues": 0,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 1,
+          "unique_clones": 1
         },
         "2026-12-27": {
+          "stars": 3,
+          "forks": 0,
+          "open_issues": 0,
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
+        },
+        "2026-12-28": {
           "stars": 3,
           "forks": 0,
           "open_issues": 0,
@@ -62372,9 +63947,19 @@
           "stars": 0,
           "forks": 0,
           "open_issues": 1,
-          "downloads": 0
+          "downloads": 0,
+          "views": 0,
+          "unique_views": 0,
+          "clones": 0,
+          "unique_clones": 0
         },
         "2026-12-27": {
+          "stars": 0,
+          "forks": 0,
+          "open_issues": 1,
+          "downloads": 0
+        },
+        "2026-12-28": {
           "stars": 0,
           "forks": 0,
           "open_issues": 1,
@@ -62406,7 +63991,7 @@
     }
   },
   "flasher": {
-    "total_flashes": 167,
+    "total_flashes": 168,
     "daily": {
       "2026-12-11": 2,
       "2026-12-12": 14,
@@ -62424,7 +64009,7 @@
       "2026-12-24": 18,
       "2026-12-25": 3,
       "2026-12-26": 15,
-      "2026-12-27": 3
+      "2026-12-27": 4
     },
     "by_repo": {
       "nicholaswilde/cyd-bluetooth-tracker": {
@@ -62480,7 +64065,7 @@
         }
       },
       "nicholaswilde/cyd-weather-station": {
-        "total": 86,
+        "total": 87,
         "daily": {
           "2026-12-11": 2,
           "2026-12-12": 7,
@@ -62498,11 +64083,11 @@
           "2026-12-24": 6,
           "2026-12-25": 2,
           "2026-12-26": 9,
-          "2026-12-27": 1
+          "2026-12-27": 2
         },
         "versions": {
           "v0.1.42": 9,
-          "v0.1.44": 71,
+          "v0.1.44": 72,
           "v0.1.12": 2,
           "v0.1.40": 2,
           "v0.1.43": 2
