@@ -117,6 +117,23 @@ def test_sort_flasher_stats() -> None:
   ]
 
 
+def test_sort_profile_views() -> None:
+  unsorted = {
+    "total_views": "15",
+    "daily": {"2026-01-03": "10", "2026-01-01": 5},
+    "by_user": {
+      "Zoe": {"total": 4, "daily": {"2026-01-03": 4}},
+      "alice": {"total": "11", "daily": {"2026-01-03": 6, "2026-01-01": 5}},
+    },
+  }
+  sorted_pv = collect.sort_profile_views(unsorted)
+  assert sorted_pv["total_views"] == 15
+  assert list(sorted_pv["daily"].keys()) == ["2026-01-01", "2026-01-03"]
+  assert list(sorted_pv["by_user"].keys()) == ["alice", "Zoe"]
+  assert list(sorted_pv["by_user"]["alice"]["daily"].keys()) == ["2026-01-01", "2026-01-03"]
+  assert sorted_pv["by_user"]["alice"]["total"] == 11
+
+
 def test_encrypt_decrypt_roundtrip() -> None:
   payload = {
     "title": "GitHub Stats",
@@ -160,6 +177,10 @@ def test_mock_data_generation(tmp_path: Path) -> None:
   plain = json.loads(out_plain.read_text(encoding="utf-8"))
   assert len(plain["repos"]) == 4
   assert "flasher" in plain
+  assert "profile_views" in plain
+  assert len(plain["profile_views"]["daily"]) == 30
+  assert plain["profile_views"]["total_views"] == sum(plain["profile_views"]["daily"].values())
+  assert "nicholaswilde" in plain["profile_views"]["by_user"]
   first_repo = next(iter(plain["repos"].values()))
   assert len(first_repo["history"]) == 30
 
@@ -575,6 +596,28 @@ def test_fetch_flasher_stats(monkeypatch: pytest.MonkeyPatch) -> None:
   }
   assert list(res["daily"].keys()) == ["2026-01-01", "2026-01-02"]
 
+  assert "profile_views" not in res
+
+  def fake_http_get_with_pv(
+    url: str, token: str | None = None, accept: str = "application/vnd.github+json", is_github: bool = True
+  ) -> Any:
+    return {
+      "total_flashes": 1,
+      "daily": {"2026-01-01": 1},
+      "by_repo": {},
+      "profile_views": {
+        "total_views": 9,
+        "daily": {"2026-01-02": 5, "2026-01-01": 4},
+        "by_user": {"alice": {"total": 9, "daily": {"2026-01-02": 5, "2026-01-01": 4}}},
+      },
+    }
+
+  monkeypatch.setattr(collect, "http_get_json", fake_http_get_with_pv)
+  res_pv = collect.fetch_flasher_stats("https://worker.example/stats", token="ftok")
+  assert list(res_pv["profile_views"]["daily"].keys()) == ["2026-01-01", "2026-01-02"]
+  assert res_pv["profile_views"]["total_views"] == 9
+
+  monkeypatch.setattr(collect, "http_get_json", fake_http_get)
   with pytest.raises(ValueError, match="non-object JSON"):
     collect.fetch_flasher_stats("https://worker.example/bad")
 
@@ -881,15 +924,31 @@ def test_collect_main_flasher_fetch_success_and_failure(
 
   def ok_flasher(url: str, token: str | None = None) -> dict[str, Any]:
     seen.append((url, token))
-    return {"total_flashes": 42, "daily": {"2026-01-01": 42}, "by_repo": {}}
+    return {
+      "total_flashes": 42,
+      "daily": {"2026-01-01": 42},
+      "by_repo": {},
+      "profile_views": {
+        "total_views": 18,
+        "daily": {"2026-01-01": 18},
+        "by_user": {"alice": {"total": 18, "daily": {"2026-01-01": 18}}},
+      },
+    }
 
   monkeypatch.setattr(collect, "fetch_flasher_stats", ok_flasher)
   assert collect.main(["--config", str(cfg), "--output", str(out)]) == 0
   assert seen == [("https://worker.example/stats", "ftok")]
-  assert json.loads(out.read_text(encoding="utf-8"))["flasher"]["total_flashes"] == 42
+  written_ok = json.loads(out.read_text(encoding="utf-8"))
+  assert written_ok["flasher"]["total_flashes"] == 42
+  assert "profile_views" not in written_ok["flasher"]
+  assert written_ok["profile_views"]["total_views"] == 18
 
   out.write_text(
-    json.dumps({"repos": {}, "flasher": {"total_flashes": 7, "daily": {}, "by_repo": {}}}),
+    json.dumps({
+      "repos": {},
+      "flasher": {"total_flashes": 7, "daily": {}, "by_repo": {}},
+      "profile_views": {"total_views": 11, "daily": {"2026-01-01": 11}, "by_user": {}},
+    }),
     encoding="utf-8",
   )
 
@@ -899,7 +958,9 @@ def test_collect_main_flasher_fetch_success_and_failure(
   monkeypatch.setattr(collect, "fetch_flasher_stats", fail_flasher)
   assert collect.main(["--config", str(cfg), "--output", str(out)]) == 0
   assert "Warning: failed to fetch flasher stats" in capsys.readouterr().err
-  assert json.loads(out.read_text(encoding="utf-8"))["flasher"]["total_flashes"] == 7
+  written_fail = json.loads(out.read_text(encoding="utf-8"))
+  assert written_fail["flasher"]["total_flashes"] == 7
+  assert written_fail["profile_views"]["total_views"] == 11
 
 
 def test_collect_main_encrypted_and_backfill_flag(

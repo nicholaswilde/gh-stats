@@ -17,7 +17,13 @@ ROOT_DIR = SCRIPT_DIR.parent
 if str(SCRIPT_DIR) not in sys.path:
   sys.path.insert(0, str(SCRIPT_DIR))
 
-from collect import DEFAULT_OUTPUT_PATH, encrypt_payload, sort_flasher_stats, utc_now_iso
+from collect import (
+  DEFAULT_OUTPUT_PATH,
+  encrypt_payload,
+  sort_flasher_stats,
+  sort_profile_views,
+  utc_now_iso,
+)
 
 MOCK_REPO_SPECS = [
   {
@@ -195,11 +201,28 @@ def generate_mock_data(days: int = 90) -> dict[str, Any]:
     "by_repo": flasher_by_repo,
   })
 
+  profile_daily: dict[str, int] = {}
+  for day in dates:
+    base_views = rng.randint(8, 38)
+    profile_daily[day] = base_views * 2 if rng.random() < 0.08 else base_views
+  profile_total = sum(profile_daily.values())
+  profile_views = sort_profile_views({
+    "total_views": profile_total,
+    "daily": profile_daily,
+    "by_user": {
+      "nicholaswilde": {
+        "total": profile_total,
+        "daily": profile_daily,
+      }
+    },
+  })
+
   return {
     "title": "GitHub Stats",
     "updated_at": utc_now_iso(),
     "repos": repos,
     "flasher": flasher,
+    "profile_views": profile_views,
   }
 
 

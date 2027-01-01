@@ -25,6 +25,7 @@
       traffic: null,
       growth: null,
       flasher: null,
+      profileViews: null,
     },
   };
 
@@ -65,8 +66,12 @@
     els.kpiFlashesCard = document.getElementById("kpi-flashes-card");
     els.kpiFlashesVal = document.getElementById("kpi-flashes-val");
     els.kpiFlashesDelta = document.getElementById("kpi-flashes-delta");
+    els.kpiProfileViewsCard = document.getElementById("kpi-profile-views-card");
+    els.kpiProfileViewsVal = document.getElementById("kpi-profile-views-val");
+    els.kpiProfileViewsDelta = document.getElementById("kpi-profile-views-delta");
 
     els.flasherChartCard = document.getElementById("flasher-chart-card");
+    els.profileViewsChartCard = document.getElementById("profile-views-chart-card");
     els.reposOverviewSection = document.getElementById("repos-overview-section");
     els.langFilterClear = document.getElementById("lang-filter-clear");
     els.langFilter = document.getElementById("lang-filter");
@@ -220,6 +225,13 @@
     return allRepos;
   }
 
+  function hasActiveProfileViews() {
+    if (state.selectedRepo !== "all") return false;
+    const pv = state.data && state.data.profile_views;
+    if (!pv) return false;
+    return Number(pv.total_views) > 0 || Object.keys(pv.daily || {}).length > 0;
+  }
+
   function getSortedDates(reposMap) {
     const dateSet = new Set();
     for (const repo of Object.values(reposMap)) {
@@ -229,6 +241,16 @@
     }
     if (state.data && state.data.flasher && state.data.flasher.daily) {
       for (const day of Object.keys(state.data.flasher.daily)) {
+        dateSet.add(day);
+      }
+    }
+    if (
+      state.selectedRepo === "all" &&
+      state.data &&
+      state.data.profile_views &&
+      state.data.profile_views.daily
+    ) {
+      for (const day of Object.keys(state.data.profile_views.daily)) {
         dateSet.add(day);
       }
     }
@@ -260,6 +282,7 @@
     }
 
     const flasher = state.data && state.data.flasher;
+    const pv = state.selectedRepo === "all" && state.data && state.data.profile_views;
 
     return dates.map((day) => {
       let stars = 0;
@@ -302,6 +325,8 @@
         }
       }
 
+      const profileViews = pv ? Number((pv.daily || {})[day]) || 0 : 0;
+
       return {
         day,
         stars,
@@ -312,6 +337,7 @@
         clones,
         uniqueClones,
         flashes,
+        profileViews,
       };
     });
   }
@@ -384,11 +410,23 @@
       kpis.flashes_delta = prevFlashes !== null ? sumFlashes - prevFlashes : null;
     }
 
-    return { currentSeries, hasFlasher, kpis };
+    const hasProfileViews = hasActiveProfileViews();
+    if (hasProfileViews) {
+      const sumProfileViews = currentSeries.reduce((acc, p) => acc + p.profileViews, 0);
+      const prevProfileViews = prevSeries.length
+        ? prevSeries.reduce((acc, p) => acc + p.profileViews, 0)
+        : null;
+      kpis.profile_views = sumProfileViews;
+      kpis.profile_views_delta =
+        prevProfileViews !== null ? sumProfileViews - prevProfileViews : null;
+      kpis.profile_views_total = Number(state.data.profile_views.total_views) || 0;
+    }
+
+    return { currentSeries, hasFlasher, hasProfileViews, kpis };
   }
 
   function renderKpis(reposMap, allDates, currentDates, prevDates) {
-    const { currentSeries, hasFlasher, kpis } = computeKpiSummary(
+    const { currentSeries, hasFlasher, hasProfileViews, kpis } = computeKpiSummary(
       reposMap,
       allDates,
       currentDates,
@@ -413,6 +451,12 @@
       renderDelta(els.kpiFlashesDelta, kpis.flashes_delta);
     }
 
+    els.kpiProfileViewsCard.hidden = !hasProfileViews;
+    if (hasProfileViews) {
+      els.kpiProfileViewsVal.textContent = formatNumber(kpis.profile_views);
+      renderDelta(els.kpiProfileViewsDelta, kpis.profile_views_delta);
+    }
+
     return currentSeries;
   }
 
@@ -425,7 +469,9 @@
 
   function renderCharts(currentSeries) {
     const hasFlasher = Boolean(state.data && state.data.flasher);
+    const hasProfileViews = hasActiveProfileViews();
     els.flasherChartCard.hidden = !hasFlasher;
+    els.profileViewsChartCard.hidden = !hasProfileViews;
 
     if (typeof Chart === "undefined") {
       return;
@@ -437,6 +483,7 @@
     const lavender = cssVar("--lavender") || "#b4befe";
     const green = cssVar("--green") || "#a6e3a1";
     const teal = cssVar("--teal") || "#94e2d5";
+    const pink = cssVar("--pink") || "#f5c2e7";
     const yellow = cssVar("--yellow") || "#f9e2af";
     const blue = cssVar("--blue") || "#89b4fa";
     const peach = cssVar("--peach") || "#fab387";
@@ -558,6 +605,26 @@
               label: "Web Flashes",
               data: currentSeries.map((p) => p.flashes),
               backgroundColor: teal,
+              borderRadius: 4,
+            },
+          ],
+        },
+        options: commonOptions,
+      });
+    }
+
+    destroyChart("profileViews");
+    if (hasProfileViews) {
+      const profileViewsCanvas = document.getElementById("profile-views-chart");
+      state.charts.profileViews = new Chart(profileViewsCanvas, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "Profile Views",
+              data: currentSeries.map((p) => p.profileViews),
+              backgroundColor: pink,
               borderRadius: 4,
             },
           ],
@@ -711,6 +778,7 @@
 
   function renderFlasherTable() {
     const flasher = state.data && state.data.flasher;
+    const pv = state.selectedRepo === "all" && state.data && state.data.profile_views;
     if (!flasher || !flasher.by_repo) {
       els.flasherTableSection.hidden = true;
       return;

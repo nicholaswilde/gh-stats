@@ -768,3 +768,83 @@ test("exports decrypted dashboard data after unlocking encrypted payload", async
   await expect(page.locator("#unlock-overlay")).toBeVisible();
   await expect(page.locator("#export-group")).toBeHidden();
 });
+
+test("renders profile views KPI, chart, and export only on all repos when data exists", async ({
+  page,
+}) => {
+  const sample = buildSampleData();
+  const profileDaily = {};
+  let totalViews = 0;
+  for (let i = 1; i <= 40; i += 1) {
+    const d = i <= 31 ? `2026-01-${String(i).padStart(2, "0")}` : `2026-02-${String(i - 31).padStart(2, "0")}`;
+    const count = i <= 10 ? 5 : 10;
+    profileDaily[d] = count;
+    totalViews += count;
+  }
+  sample.profile_views = {
+    total_views: totalViews,
+    daily: profileDaily,
+    by_user: {
+      alice: { total: totalViews, daily: profileDaily },
+    },
+  };
+
+  await page.route("**/data/stats.json", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify(sample),
+    })
+  );
+
+  await page.goto("/");
+  await expect(page.locator("#kpi-profile-views-card")).toBeVisible();
+  await expect(page.locator("#profile-views-chart-card")).toBeVisible();
+  await expect(page.locator("#kpi-profile-views-val")).toHaveText("300");
+  await expect(page.locator("#kpi-profile-views-delta")).toHaveText("+250 vs prev period");
+
+  const jsonDownload = await triggerExport(page, "#export-json-btn");
+  const parsed = JSON.parse(jsonDownload.content);
+  expect(parsed.kpis.profile_views).toBe(300);
+  expect(parsed.kpis.profile_views_delta).toBe(250);
+  expect(parsed.kpis.profile_views_total).toBe(totalViews);
+
+  await page.locator("#repo-select").selectOption("alice/alpha-bot");
+  await expect(page.locator("#kpi-profile-views-card")).toBeHidden();
+  await expect(page.locator("#profile-views-chart-card")).toBeHidden();
+
+  await page.locator("#repo-select").selectOption("all");
+  await expect(page.locator("#kpi-profile-views-card")).toBeVisible();
+  await expect(page.locator("#profile-views-chart-card")).toBeVisible();
+});
+
+test("hides profile views KPI and chart when profile_views is absent or empty", async ({
+  page,
+}) => {
+  const sampleAbsent = buildSampleData();
+  await page.route("**/data/stats.json", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify(sampleAbsent),
+    })
+  );
+
+  await page.goto("/");
+  await expect(page.locator("#kpi-profile-views-card")).toBeHidden();
+  await expect(page.locator("#profile-views-chart-card")).toBeHidden();
+
+  const sampleEmpty = buildSampleData();
+  sampleEmpty.profile_views = { total_views: 0, daily: {}, by_user: {} };
+  await page.route("**/data/stats.json", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify(sampleEmpty),
+    })
+  );
+
+  await page.goto("/");
+  await expect(page.locator("#kpi-profile-views-card")).toBeHidden();
+  await expect(page.locator("#profile-views-chart-card")).toBeHidden();
+});

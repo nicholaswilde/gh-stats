@@ -6,7 +6,7 @@
 [![Coverage](https://img.shields.io/coveralls/github/nicholaswilde/gh-stats?style=for-the-badge&logo=coveralls)](https://coveralls.io/github/nicholaswilde/gh-stats)
 [![Task](https://img.shields.io/badge/Task-Enabled-brightgreen?style=for-the-badge&logo=task&logoColor=white)](https://taskfile.dev/#/)
 
-Zero-build static GitHub Pages analytics dashboard styled with Catppuccin Mocha and Latte. Tracks long-term repository stars, forks, release downloads, traffic views/clones, referrers, popular paths, and ESP32 Web Flasher install metrics.
+Zero-build static GitHub Pages analytics dashboard styled with Catppuccin Mocha and Latte. Tracks long-term repository stars, forks, release downloads, traffic views/clones, referrers, popular paths, ESP32 Web Flasher install metrics, and GitHub profile views.
 
 ## :sparkles: Features
 
@@ -14,6 +14,7 @@ Zero-build static GitHub Pages analytics dashboard styled with Catppuccin Mocha 
 - **Optional AES-256-GCM Encryption**: Encrypts `public/data/stats.json` with PBKDF2-SHA256 (250,000 iterations) so private traffic metrics can be unlocked client-side in the browser.
 - **Historical Star Backfill**: Supports `--backfill-stars` to populate historical cumulative star counts from stargazer timestamps.
 - **ESP32 Web Flasher Tracking**: Includes a Cloudflare Worker + D1 backend (`worker/`) to record firmware flash counts by repository and version.
+- **GitHub Profile Views Badge**: Serves a no-cache SVG counter badge (`GET /badge`) backed by D1 and displays daily profile views alongside repository metrics.
 - **Catppuccin Theme**: Mocha default with persistent Latte light-mode toggle, sortable/searchable overview table, expandable release assets and flasher versions, period-over-period KPI deltas, and URL state sync.
 
 ## :rocket: Quick Start
@@ -44,7 +45,7 @@ task test
 - `task lint` — Run Markdown (`rumdl`), YAML (`yamllint-rs`), and TOML (`taplo`) linters.
 - `task llms` — Regenerate `llms-full.txt` from `llms.txt` and project Markdown docs.
 - `task docker:up` / `task docker:down` / `task docker:test` — Build, run, and test the `nginx:alpine` container on port `8080`.
-- `task worker:dev` / `task worker:deploy` — Run or deploy the Cloudflare Worker.
+- `task worker:dev` / `task worker:deploy` / `task worker:migrate` — Run, deploy, or migrate the remote D1 schema for the Cloudflare Worker.
 
 ## :gear: GitHub Actions & Pages Setup
 
@@ -100,6 +101,37 @@ navigator.sendBeacon(
   JSON.stringify({ repo: "nicholaswilde/esp32-web-flasher", version: "v1.4.2" })
 );
 ```
+
+### GitHub Profile Views Badge
+
+The Worker also serves a `yhype.me/ghpvc`-style SVG counter badge at `GET /badge` and includes `profile_views` history in `GET /stats` (no extra GitHub Actions secrets required):
+
+```bash
+# Apply the updated D1 schema (adds profile_views table)
+task worker:migrate
+
+# Deploy Worker
+task worker:deploy
+```
+
+Embed the badge in your profile `README.md` (e.g., `nicholaswilde/nicholaswilde/README.md`):
+
+```markdown
+![Profile views](https://flash-stats.nicholaswilde.io/badge?username=nicholaswilde)
+```
+
+Supported query parameters:
+
+- `username` — GitHub username (defaults to `ALLOWED_OWNER`; restricted to `ALLOWED_OWNER` when set).
+- `label` — Left badge text (default: `Profile views`, max 64 chars).
+- `color` — Named color (`blue`, `brightgreen`, `green`, `yellow`, `orange`, `red`, `purple`, `pink`, `mauve`, `teal`, `lavender`, `peach`, `lightgrey`, `gray`, `grey`) or 3-/6-digit hex (default: `8839ef`).
+- `labelColor` — Left background color; named color or 3-/6-digit hex (default: `555555`).
+- `style` — `for-the-badge` (default), `flat`, or `flat-square`.
+- `base` — Non-negative integer offset added to the stored count (default: `0`).
+- `abbreviated` — `true` or `1` for compact notation (`1.2K`, `3.4M`).
+- `increment` — `false` or `0` to read the badge without incrementing the counter.
+
+Because GitHub serves embedded README images through its `camo` proxy, counts reflect total badge loads (including reloads and bots) rather than unique visitors. The badge returns `Cache-Control: max-age=0, no-cache, no-store, must-revalidate`, `Pragma: no-cache`, `Expires: 0`, and a count-based `ETag` to prevent proxy caching.
 
 ### Abuse Protection & Rate Limiting
 

@@ -389,6 +389,10 @@ a:hover {
   --accent: var(--teal);
 }
 
+.kpi-card[data-kpi="profile-views"] {
+  --accent: var(--pink);
+}
+
 .kpi-label {
   font-size: 0.82rem;
   font-weight: 600;

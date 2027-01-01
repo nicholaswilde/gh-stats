@@ -1,9 +1,43 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import worker, { MAX_EVENT_BODY_BYTES, constantTimeEqual } from "../src/index.js";
+import worker, {
+  MAX_EVENT_BODY_BYTES,
+  constantTimeEqual,
+  formatBadgeCount,
+  renderBadgeSvg,
+} from "../src/index.js";
 
-function createMockDB(rows = []) {
+function createMockDB(rowsOrOptions = []) {
+  const opts = Array.isArray(rowsOrOptions)
+    ? { flash_events: rowsOrOptions, profile_views: [] }
+    : rowsOrOptions === null
+      ? { flash_events: null, profile_views: null }
+      : rowsOrOptions;
   const calls = [];
+  function queryRows(sql, args) {
+    if (/COALESCE\(SUM\(count\)/i.test(sql)) {
+      if (opts.profileTotalError) {
+        throw opts.profileTotalError;
+      }
+      const total =
+        opts.profileTotal !== undefined
+          ? opts.profileTotal
+          : (opts.profile_views || []).reduce((acc, row) => {
+              if (!args.length || row.username === args[0]) {
+                return acc + (Number(row.count) || 0);
+              }
+              return acc;
+            }, 0);
+      return { results: [{ total }] };
+    }
+    if (/FROM profile_views/i.test(sql)) {
+      if (opts.profileViewsError) {
+        throw opts.profileViewsError;
+      }
+      return { results: opts.profile_views };
+    }
+    return { results: opts.flash_events };
+  }
   return {
     calls,
     prepare(sql) {
@@ -14,11 +48,15 @@ function createMockDB(rows = []) {
               calls.push({ sql, args });
               return { success: true };
             },
+            async all() {
+              calls.push({ sql, args });
+              return queryRows(sql, args);
+            },
           };
         },
         async all() {
           calls.push({ sql, args: [] });
-          return { results: rows };
+          return queryRows(sql, []);
         },
       };
     },
@@ -390,18 +428,30 @@ describe("GET /stats", () => {
       total_flashes: 0,
       daily: {},
       by_repo: {},
+      profile_views: {
+        total_views: 0,
+        daily: {},
+        by_user: {},
+      },
     });
   });
 
   it("aggregates D1 rows into total_flashes, daily, and by_repo", async () => {
-    const db = createMockDB([
-      { day: "2026-12-01", repo: "nicholaswilde/alpha", version: "v1.0.0", count: 3 },
-      { day: "2026-12-01", repo: "nicholaswilde/alpha", version: "v1.1.0", count: "2" },
-      { day: "2026-12-01", repo: "nicholaswilde/beta", version: "v2.0.0", count: 4 },
-      { day: "2026-12-02", repo: "nicholaswilde/alpha", version: "v1.1.0", count: 5 },
-      { day: "2026-12-02", repo: "nicholaswilde/beta", version: "v2.0.0", count: 0 },
-      { day: "2026-12-02", repo: "nicholaswilde/beta", version: "v2.0.1", count: null },
-    ]);
+    const db = createMockDB({
+      flash_events: [
+        { day: "2026-12-01", repo: "nicholaswilde/alpha", version: "v1.0.0", count: 3 },
+        { day: "2026-12-01", repo: "nicholaswilde/alpha", version: "v1.1.0", count: "2" },
+        { day: "2026-12-01", repo: "nicholaswilde/beta", version: "v2.0.0", count: 4 },
+        { day: "2026-12-02", repo: "nicholaswilde/alpha", version: "v1.1.0", count: 5 },
+        { day: "2026-12-02", repo: "nicholaswilde/beta", version: "v2.0.0", count: 0 },
+        { day: "2026-12-02", repo: "nicholaswilde/beta", version: "v2.0.1", count: null },
+      ],
+      profile_views: [
+        { day: "2026-12-01", username: "nicholaswilde", count: 12 },
+        { day: "2026-12-02", username: "nicholaswilde", count: "8" },
+        { day: "2026-12-02", username: "nicholaswilde", count: null },
+      ],
+    });
     const req = new Request("https://flash-stats.nicholaswilde.io/stats", {
       method: "GET",
       headers: {
@@ -443,6 +493,191 @@ describe("GET /stats", () => {
           },
         },
       },
+      profile_views: {
+        total_views: 20,
+        daily: {
+          "2026-12-01": 12,
+          "2026-12-02": 8,
+        },
+        by_user: {
+          nicholaswilde: {
+            total: 20,
+            daily: {
+              "2026-12-01": 12,
+              "2026-12-02": 8,
+            },
+          },
+        },
+      },
     });
+  });
+
+  it("falls back to empty profile_views when table does not exist yet", async () => {
+    const db = createMockDB({
+      flash_events: [{ day: "2026-12-01", repo: "nicholaswilde/alpha", version: "v1.0.0", count: 2 }],
+      profileViewsError: new Error("D1_ERROR: no such table: profile_views"),
+    });
+    const req = new Request("https://flash-stats.nicholaswilde.io/stats", {
+      method: "GET",
+      headers: { Authorization: "Bearer test-secret-token" },
+    });
+    const res = await worker.fetch(req, makeEnv({ DB: db }));
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.total_flashes, 2);
+    assert.deepEqual(body.profile_views, {
+      total_views: 0,
+      daily: {},
+      by_user: {},
+    });
+  });
+
+  it("rethrows unexpected errors querying profile_views", async () => {
+    const db = createMockDB({
+      flash_events: [],
+      profileViewsError: new Error("D1_ERROR: database unavailable"),
+    });
+    const req = new Request("https://flash-stats.nicholaswilde.io/stats", {
+      method: "GET",
+      headers: { Authorization: "Bearer test-secret-token" },
+    });
+    await assert.rejects(() => worker.fetch(req, makeEnv({ DB: db })), /database unavailable/);
+  });
+});
+
+describe("formatBadgeCount & renderBadgeSvg", () => {
+  it("formats regular and abbreviated counts", () => {
+    assert.equal(formatBadgeCount(0), "0");
+    assert.equal(formatBadgeCount(999, true), "999");
+    assert.equal(formatBadgeCount(1000, true), "1K");
+    assert.equal(formatBadgeCount(1250, true), "1.3K");
+    assert.equal(formatBadgeCount(1500, false), "1,500");
+    assert.equal(formatBadgeCount(3400000, true), "3.4M");
+    assert.equal(formatBadgeCount(2000000000, true), "2B");
+  });
+
+  it("renders valid SVG with XML escaping and style variants", () => {
+    const forBadge = renderBadgeSvg({ label: "<script>&\"'", value: "42", color: "#abc" });
+    assert.match(forBadge, /^<svg /);
+    assert.ok(forBadge.includes('height="28"'));
+    assert.ok(forBadge.includes('shape-rendering="crispEdges"'));
+    assert.ok(forBadge.includes('text-rendering="geometricPrecision"'));
+    assert.ok(forBadge.includes('letter-spacing="1.1"'));
+    assert.ok(forBadge.includes('fill="#555555"'));
+    assert.ok(forBadge.includes('fill="#aabbcc"'));
+    assert.ok(!forBadge.includes("<script>"));
+    assert.ok(forBadge.includes("&lt;SCRIPT&gt;&amp;&quot;&#39;"));
+    assert.match(forBadge, /<text [^>]*>&lt;SCRIPT&gt;&amp;&quot;&#39;<\/text>/);
+    assert.ok(!/<text [^>]*font-weight="bold"[^>]*>&lt;SCRIPT&gt;/.test(forBadge));
+    assert.match(forBadge, /<text [^>]*font-weight="bold"[^>]*>42<\/text>/);
+
+    const customLabelBg = renderBadgeSvg({
+      label: "Views",
+      value: "10k",
+      color: "teal",
+      labelColor: "1e1e2e",
+    });
+    assert.ok(customLabelBg.includes('fill="#1e1e2e"'));
+    assert.ok(customLabelBg.includes('fill="#179299"'));
+    assert.ok(customLabelBg.includes(">VIEWS<"));
+    assert.ok(customLabelBg.includes(">10K<"));
+
+    const flat = renderBadgeSvg({
+      label: "Profile views",
+      value: "42",
+      color: "7C3AED",
+      style: "flat",
+    });
+    assert.ok(flat.includes('height="20"'));
+    assert.ok(flat.includes('clip-path="url(#r)"'));
+    assert.ok(flat.includes('linearGradient id="s"'));
+    assert.ok(flat.includes(">Profile views<"));
+    assert.ok(flat.includes('fill="#7c3aed"'));
+
+    const square = renderBadgeSvg({
+      label: "Views",
+      value: "7",
+      color: "invalid",
+      style: "flat-square",
+    });
+    assert.ok(square.includes('height="20"'));
+    assert.ok(square.includes('shape-rendering="crispEdges"'));
+    assert.ok(!square.includes("clipPath"));
+    assert.ok(square.includes('fill="#8839ef"'));
+  });
+});
+
+describe("GET /badge", () => {
+  it("defaults username to ALLOWED_OWNER, upserts D1, and returns no-cache SVG", async () => {
+    const db = createMockDB({ profileTotal: 42 });
+    const req = new Request("https://flash-stats.nicholaswilde.io/badge", { method: "GET" });
+    const res = await worker.fetch(req, makeEnv({ DB: db }));
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get("Content-Type"), "image/svg+xml; charset=utf-8");
+    assert.equal(
+      res.headers.get("Cache-Control"),
+      "max-age=0, no-cache, no-store, must-revalidate"
+    );
+    assert.equal(res.headers.get("Pragma"), "no-cache");
+    assert.equal(res.headers.get("Expires"), "0");
+    assert.equal(res.headers.get("ETag"), 'W/"nicholaswilde-42"');
+
+    assert.equal(db.calls.length, 2);
+    assert.match(db.calls[0].sql, /INSERT INTO profile_views/);
+    assert.equal(db.calls[0].args[1], "nicholaswilde");
+    assert.match(db.calls[1].sql, /SELECT COALESCE\(SUM\(count\), 0\)/);
+    assert.equal(db.calls[1].args[0], "nicholaswilde");
+
+    const svg = await res.text();
+    assert.ok(svg.includes('height="28"'));
+    assert.ok(svg.includes("PROFILE VIEWS"));
+    assert.ok(svg.includes(">42<"));
+    assert.ok(svg.includes('fill="#555555"'));
+    assert.ok(svg.includes('fill="#8839ef"'));
+    assert.ok(svg.includes('font-weight="bold"'));
+  });
+
+  it("supports base, abbreviated, label escaping, color, labelColor, style, and increment=false", async () => {
+    const db = createMockDB({ profileTotal: 250 });
+    const url =
+      "https://flash-stats.nicholaswilde.io/badge" +
+      "?username=NicholasWilde&base=1000&abbreviated=true" +
+      "&label=%3Cscript%3E%26%22%27&color=7C3AED&labelColor=1e1e2e&style=flat&increment=false";
+    const res = await worker.fetch(new Request(url), makeEnv({ DB: db }));
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get("ETag"), 'W/"nicholaswilde-1250"');
+    assert.equal(db.calls.length, 1);
+    assert.match(db.calls[0].sql, /SELECT COALESCE\(SUM\(count\), 0\)/);
+
+    const svg = await res.text();
+    assert.ok(svg.includes("&lt;script&gt;&amp;&quot;&#39;"));
+    assert.ok(svg.includes(">1.3K<"));
+    assert.ok(svg.includes('fill="#7c3aed"'));
+    assert.ok(svg.includes('fill="#1e1e2e"'));
+    assert.ok(svg.includes('height="20"'));
+  });
+
+  it("rejects invalid/missing usernames with 400 and disallowed owners with 403", async () => {
+    const badReq = new Request("https://flash-stats.nicholaswilde.io/badge?username=-bad", {
+      method: "GET",
+    });
+    const badRes = await worker.fetch(badReq, makeEnv());
+    assert.equal(badRes.status, 400);
+
+    const emptyReq = new Request("https://flash-stats.nicholaswilde.io/badge", { method: "GET" });
+    const emptyRes = await worker.fetch(emptyReq, makeEnv({ ALLOWED_OWNER: "" }));
+    assert.equal(emptyRes.status, 400);
+
+    const otherReq = new Request("https://flash-stats.nicholaswilde.io/badge?username=someoneelse", {
+      method: "GET",
+    });
+    const otherRes = await worker.fetch(otherReq, makeEnv());
+    assert.equal(otherRes.status, 403);
+  });
+
+  it("returns 404 for POST /badge", async () => {
+    const req = new Request("https://flash-stats.nicholaswilde.io/badge", { method: "POST" });
+    const res = await worker.fetch(req, makeEnv());
+    assert.equal(res.status, 404);
   });
 });

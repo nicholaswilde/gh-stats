@@ -127,6 +127,27 @@ def sort_flasher_stats(flasher: dict[str, Any]) -> dict[str, Any]:
   }
 
 
+def sort_profile_views(profile_views: dict[str, Any]) -> dict[str, Any]:
+  """Normalize profile views stats with chronologically sorted daily keys."""
+  daily = {
+    day: int(profile_views["daily"][day])
+    for day in sorted(profile_views.get("daily", {}).keys())
+  }
+  by_user: dict[str, Any] = {}
+  for username in sorted(profile_views.get("by_user", {}).keys(), key=str.lower):
+    entry = profile_views["by_user"][username]
+    by_user[username] = {
+      "total": int(entry.get("total", 0)),
+      "daily": {day: int(entry["daily"][day]) for day in sorted(entry.get("daily", {}).keys())},
+    }
+
+  return {
+    "total_views": int(profile_views.get("total_views", 0)),
+    "daily": daily,
+    "by_user": by_user,
+  }
+
+
 def _derive_key(passphrase: str, salt: bytes, iterations: int = PBKDF2_ITERATIONS) -> bytes:
   kdf = PBKDF2HMAC(
     algorithm=hashes.SHA256(),
@@ -471,7 +492,10 @@ def fetch_flasher_stats(url: str, token: str | None = None) -> dict[str, Any]:
   )
   if not isinstance(raw, dict):
     raise ValueError("Flasher stats endpoint returned non-object JSON")
-  return sort_flasher_stats(raw)
+  result = sort_flasher_stats(raw)
+  if isinstance(raw.get("profile_views"), dict):
+    result["profile_views"] = sort_profile_views(raw["profile_views"])
+  return result
 
 
 def load_existing_stats(output_path: Path, passphrase: str | None) -> dict[str, Any]:
@@ -606,9 +630,16 @@ def main(argv: list[str] | None = None) -> int:
   if "flasher" in existing_data:
     payload["flasher"] = sort_flasher_stats(existing_data["flasher"])
 
+  if "profile_views" in existing_data:
+    payload["profile_views"] = sort_profile_views(existing_data["profile_views"])
+
   if flasher_url:
     try:
-      payload["flasher"] = fetch_flasher_stats(flasher_url, token=flasher_token)
+      worker_stats = dict(fetch_flasher_stats(flasher_url, token=flasher_token))
+      profile_views = worker_stats.pop("profile_views", None)
+      payload["flasher"] = sort_flasher_stats(worker_stats)
+      if isinstance(profile_views, dict):
+        payload["profile_views"] = sort_profile_views(profile_views)
     except Exception as exc:
       print(f"Warning: failed to fetch flasher stats: {exc}", file=sys.stderr)
 
